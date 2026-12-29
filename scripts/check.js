@@ -343,6 +343,24 @@ if (!html.includes('id="app-version">2.4.8</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
+/* 21. Six-pillar navigation must exist and route to real learner features. */
+const pillarIds = ["learn", "listen", "speak", "understand", "practise", "improve"];
+for (const pillar of pillarIds) {
+  if (!html.includes('data-learning-pillar="' + pillar + '"')) {
+    errors.push("learner hub: missing " + pillar + " pillar entry");
+  }
+}
+const pillarApp = read("js/app.js");
+if (!pillarApp.includes('document.querySelectorAll("[data-learning-pillar]")')) {
+  errors.push("learner hub: pillar controls must have an event handler");
+}
+for (const action of ['case "learn":', 'case "listen":', 'case "speak":', 'case "understand":', 'case "practise":', 'case "improve":']) {
+  if (!pillarApp.includes(action)) errors.push("learner hub: missing action route " + action);
+}
+if (!/\.learning-pillars-grid\s*\{/.test(read("css/style.css"))) {
+  errors.push("learner hub: responsive pillar grid styles are missing");
+}
+
 /* Report only after every repository and product regression check has run. */
 if (notes.length) {
   console.log("Notes:");
