@@ -83,9 +83,11 @@ All 21 scenes currently use the same four-turn, two-choice structure. This is pr
 
 The **At the Pharmacy** scene includes a partner line that tells the learner to take a medicine at a specific frequency and amount (one tablet morning and evening). The **At the Doctor** scene includes a test suggestion and a prompt about fasting before a test. These are fictional dialogue examples, but without a prominent role-play disclaimer they could be mistaken for real medical instructions.
 
-The doctor scene also contains a tip asserting that fasting before a test changes the result. That is too broad to present as general medical guidance.
+The original doctor-scene tip made a broad claim that fasting before a test changes the result. That claim has been replaced on this branch with neutral wording that encourages the learner to ask whether preparation is required. The scene's remaining medical dialogue still needs specialist review.
 
-**Required before public release:**
+**Implemented safeguard on this branch:** health-related guided scenes now display a clear language-role-play disclaimer, and the overbroad fasting tip has been replaced with neutral wording. This reduces ambiguity but does not certify the medical dialogue as safe or accurate.
+
+**Still required before public release:**
 - Have a qualified Arabic educator review the language and a qualified health professional review the clinical framing.
 - Rewrite the exchange to avoid specifying a dose, test, diagnosis or preparation instruction as generally applicable.
 - Clearly label the scenario as language role-play, not medical advice.
