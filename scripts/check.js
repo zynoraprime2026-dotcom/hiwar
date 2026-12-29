@@ -36,6 +36,7 @@ function walk(dir, filter) {
 const jsonFiles = [
   "package.json",
   "manifest.json",
+  "docs/lesson-curriculum.json",
   ...walk(".github", (p) => p.endsWith(".json")),
 ];
 const parsed = {};
@@ -236,6 +237,49 @@ if (!guidedSource.includes("guided-safety-note") ||
 }
 if (guidedSource.includes("fasting before a test changes the result")) {
   errors.push("health role-play: broad fasting claim must not be presented as general advice");
+}
+
+/* 17. Structured curriculum metadata covers every scene without implying human approval */
+const curriculum = parsed["docs/lesson-curriculum.json"];
+if (!curriculum || curriculum.schema_version !== "1.0.0" || !Array.isArray(curriculum.scenes)) {
+  errors.push("curriculum metadata: versioned scene array is required");
+} else {
+  const curriculumIds = curriculum.scenes.map((scene) => scene.id);
+  if (curriculumIds.length !== 21 || new Set(curriculumIds).size !== 21 ||
+      sceneKeys.some((key) => !curriculumIds.includes(key)) ||
+      curriculumIds.some((key) => !sceneKeys.includes(key))) {
+    errors.push("curriculum metadata: it must contain exactly one record for each of the 21 guided scenes");
+  }
+  for (const scene of curriculum.scenes) {
+    if (!scene.label || !scene.current_goal || !Array.isArray(scene.draft_outcomes) ||
+        scene.outcome_status !== "draft_inferred_from_existing_goal") {
+      errors.push(`curriculum metadata: scene "${scene.id}" needs traceable draft outcomes and existing lesson context`);
+    }
+    for (const field of ["vocabulary_targets", "grammar_and_function_targets", "prerequisites", "skill_objectives"]) {
+      if (!Array.isArray(scene[field])) errors.push(`curriculum metadata: scene "${scene.id}" field ${field} must be an array`);
+    }
+    if (scene.dialect_register?.status !== "not_assessed" ||
+        scene.review?.status !== "pending_educator_review") {
+      errors.push(`curriculum metadata: scene "${scene.id}" must remain explicitly unassessed pending human review`);
+    }
+    if (scene.review?.reviewer_name || scene.review?.reviewed_at || scene.review?.approval_scope) {
+      errors.push(`curriculum metadata: scene "${scene.id}" must not claim review evidence that has not been recorded`);
+    }
+  }
+  const reviewableStatuses = ["language_reviewed", "specialist_reviewed", "approved_for_release"];
+  for (const scene of curriculum.scenes) {
+    if (reviewableStatuses.includes(scene.review?.status) &&
+        (!scene.review?.reviewer_name || !scene.review?.reviewed_at ||
+         Number.isNaN(Date.parse(scene.review.reviewed_at)))) {
+      errors.push(`curriculum metadata: scene "${scene.id}" cannot be promoted without a named reviewer and valid review date`);
+    }
+    if (scene.review?.status === "approved_for_release" && !scene.review?.approval_scope) {
+      errors.push(`curriculum metadata: scene "${scene.id}" cannot be approved for release without an approval scope`);
+    }
+  }
+}
+if (!curriculum?.promotion_rule?.includes("Automated checks never grant editorial approval")) {
+  errors.push("curriculum metadata: the human-approval boundary must be documented");
 }
 
 /* Report after every regression check so late checks cannot be skipped. */
