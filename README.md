@@ -20,9 +20,9 @@ Hiwar's serverless tutor endpoint and then to the configured AI provider.
 
 ## Screenshots
 
-| Guided practice | Your reply, scored on device | Scene complete |
+| Guided practice | Your reply, compared on device | Scene complete |
 |---|---|---|
-| ![Welcome screen offering free practice or the AI tutor](docs/screenshots/welcome.png) | ![A guided reply with a pronunciation score](docs/screenshots/guided-reply.png) | ![Finishing a scene](docs/screenshots/guided-complete.png) |
+| ![Welcome screen offering free practice or the AI tutor](docs/screenshots/welcome.png) | ![A guided reply with a transcript-match score](docs/screenshots/guided-reply.png) | ![Finishing a scene](docs/screenshots/guided-complete.png) |
 
 ![Built-in dictionary](docs/screenshots/dictionary.png)
 
@@ -50,8 +50,8 @@ interfaces and must not make Hiwar dependent on those products for core operatio
 | 💬 **Real conversation** | Modern Standard Arabic, or Egyptian and Levantine dialect |
 | 🎤 **Voice in, voice out** | Speak your reply with the mic; tap any bubble to hear it read aloud |
 | ✏️ **Gentle corrections** | Mistakes explained in simple English with the corrected Arabic |
-| 🎧 **Listen & repeat** | The tutor speaks a phrase, you repeat it, and your pronunciation is scored |
-| 🎤 **Speak your guided replies** | Tap *Say it* on any guided line and get a score, on device, with no key |
+| 🎧 **Listen & repeat** | The tutor speaks a phrase, you repeat it, and Hiwar compares the speech-recognition transcript with the target phrase. This is not a validated pronunciation assessment. |
+| 🎤 **Speak your guided replies** | Tap *Say it* on any guided line and compare the recognised transcript with the expected reply, on device, with no key |
 | 👆 **Tap to learn** | Tap any word for its meaning, then save it to your vocabulary |
 | 📖 **Built-in dictionary** | Browse alif to yāʾ, search in Arabic or English, works offline |
 | 🎯 **Study hub** | Vocabulary quiz and mistakes flashcards built from your own practice |
