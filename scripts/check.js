@@ -220,6 +220,24 @@ if (!html.includes('id="btn-vocab-review"')) errors.push("index.html: vocabulary
 if (!reviewApp.includes('recordVocabularyReview(item.word, known)')) errors.push("vocabulary review: learner recall rating must update the local schedule");
 
 
+/* 16. Guided content audit covers every scene; health role-play is clearly framed */
+const guidedSource = read("js/guided.js");
+const auditDoc = read("docs/LESSON-CONTENT-AUDIT.md");
+const metaStart = guidedSource.indexOf("const SCENE_META = {");
+const metaEnd = guidedSource.indexOf("\\n};", metaStart);
+const metaBlock = metaStart >= 0 && metaEnd > metaStart ? guidedSource.slice(metaStart, metaEnd) : "";
+const sceneKeys = [...metaBlock.matchAll(/^\\s{2}(\\w+): \\{ label:/gm)].map((match) => match[1]);
+if (sceneKeys.length !== 21 || sceneKeys.some((key) => !auditDoc.includes("`" + key + "`"))) {
+  errors.push("lesson content audit: document must cover every current guided scene");
+}
+if (!guidedSource.includes('guided-safety-note') ||
+    !guidedSource.includes('guided.scenario === "pharmacy" || guided.scenario === "doctor"')) {
+  errors.push("health role-play: pharmacy and doctor scenes must show a clear medical disclaimer");
+}
+if (guidedSource.includes("fasting before a test changes the result")) {
+  errors.push("health role-play: broad fasting claim must not be presented as general advice");
+}
+
 /* Report after every regression check so late checks cannot be skipped. */
 if (notes.length) {
   console.log("Notes:");
