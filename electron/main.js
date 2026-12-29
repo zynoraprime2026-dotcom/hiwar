@@ -44,7 +44,7 @@ function resolveAssetPath(requestUrl) {
   }
   let relative;
   try {
-    relative = decodeURIComponent(pathname).replace(/^\\/+/, "");
+    relative = decodeURIComponent(pathname).replace(/^\/+/, "");
   } catch {
     // Malformed percent-encoding must not escape the protocol handler.
     return null;
