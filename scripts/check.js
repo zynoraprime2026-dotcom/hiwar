@@ -37,6 +37,7 @@ const jsonFiles = [
   "package.json",
   "manifest.json",
   "docs/lesson-curriculum.json",
+  "docs/curriculum-pathway.json",
   ...walk(".github", (p) => p.endsWith(".json")),
 ];
 const parsed = {};
@@ -295,8 +296,46 @@ if (curriculum?.scenes?.filter((scene) => scene.review_packet?.id === "GREETINGS
   errors.push("curriculum pilot: exactly the greetings scene must link to an explicitly unreviewed pilot packet");
 }
 
+/* 19. Structured pathway integrity: unique units, valid scene links and human review gates. */
+const pathway = parsed["docs/curriculum-pathway.json"];
+const pathwayUnits = (pathway?.stages || []).flatMap((stage) => stage.units || []);
+const unitIds = pathwayUnits.map((unit) => unit.id);
+if (!pathway || pathway.schema_version !== "1.0.0" || pathway.product !== "Hiwar") {
+  errors.push("curriculum pathway: schema version and product identity are required");
+}
+if (new Set(unitIds).size !== unitIds.length || unitIds.some((id) => !id)) {
+  errors.push("curriculum pathway: every unit must have a unique non-empty id");
+}
+const sourceSceneIds = new Set((curriculum?.scenes || []).map((scene) => scene.id));
+const mappedSceneIds = pathwayUnits.flatMap((unit) => unit.mapped_scene_ids || []);
+for (const sceneId of mappedSceneIds) {
+  if (!sourceSceneIds.has(sceneId)) errors.push("curriculum pathway: unknown guided scene mapping '" + sceneId + "'");
+}
+if (new Set(mappedSceneIds).size !== mappedSceneIds.length) {
+  errors.push("curriculum pathway: a guided scene must not be mapped to multiple pathway units without an explicit reuse design");
+}
+for (const sceneId of sourceSceneIds) {
+  if (!mappedSceneIds.includes(sceneId)) errors.push("curriculum pathway: existing guided scene is not mapped — " + sceneId);
+}
+for (const unit of pathwayUnits) {
+  if (!Array.isArray(unit.draft_outcomes) || !unit.draft_outcomes.length || unit.draft_outcomes.some((outcome) => typeof outcome !== "string" || !outcome.trim())) {
+    errors.push("curriculum pathway: unit '" + unit.id + "' needs draft learning outcomes");
+  }
+  if (!Array.isArray(unit.skill_focus) || !unit.skill_focus.length) {
+    errors.push("curriculum pathway: unit '" + unit.id + "' needs at least one skill focus");
+  }
+  if (unit.status === "planned" && (unit.mapped_scene_ids || []).length) {
+    errors.push("curriculum pathway: planned unit '" + unit.id + "' cannot claim an existing scene mapping");
+  }
+  if (unit.status === "review_required" && !unit.release_gate) {
+    errors.push("curriculum pathway: review-gated unit '" + unit.id + "' needs a release gate");
+  }
+}
+if (!pathway?.review_policy?.includes("Automated checks") || !pathway?.assessment_policy?.includes("transcript similarity")) {
+  errors.push("curriculum pathway: human review and assessment limitations must remain explicit");
+}
 
-/* 19. Public-facing product identity and visual theme stay consistent. */
+/* 20. Public-facing product identity and visual theme stay consistent. */
 if (!html.includes("Hiwar (حوار) — Arabic Learning &amp; Conversation") &&
     !html.includes("Hiwar (حوار) — Arabic Learning & Conversation")) {
   errors.push("branding: page title must describe Hiwar as an Arabic learning and conversation platform");
@@ -315,7 +354,7 @@ if (!read("css/style.css").includes("--bg: #FBF9F4") ||
   errors.push("visual theme: Hiwar light neutral and green design tokens are required");
 }
 
-/* 20. Privacy, AI disclosure and provider identity must not contradict actual data flows. */
+/* 21. Privacy, AI disclosure and provider identity must not contradict actual data flows. */
 const tutorSource = read("api/tutor.js");
 const i18nSource = read("js/i18n.js");
 for (const misleading of ["nothing uploaded", "Free, private, works offline"]) {
@@ -343,7 +382,7 @@ if (!html.includes('id="app-version">2.4.8</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
-/* 21. Six-pillar navigation must exist and route to real learner features. */
+/* 22. Six-pillar navigation must exist and route to real learner features. */
 const pillarIds = ["learn", "listen", "speak", "understand", "practise", "improve"];
 for (const pillar of pillarIds) {
   if (!html.includes('data-learning-pillar="' + pillar + '"')) {
