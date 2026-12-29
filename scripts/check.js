@@ -38,6 +38,7 @@ const jsonFiles = [
   "manifest.json",
   "docs/lesson-curriculum.json",
   "docs/curriculum-pathway.json",
+  "docs/lessons/stage-0-writing-direction-and-letter-shapes.json",
   ...walk(".github", (p) => p.endsWith(".json")),
 ];
 const parsed = {};
@@ -333,6 +334,39 @@ for (const unit of pathwayUnits) {
 }
 if (!pathway?.review_policy?.includes("Automated checks") || !pathway?.assessment_policy?.includes("transcript similarity")) {
   errors.push("curriculum pathway: human review and assessment limitations must remain explicit");
+}
+
+/* 20. Stage 0 pilot lesson has a usable structure but remains safely unpublished. */
+const stage0Path = "docs/lessons/stage-0-writing-direction-and-letter-shapes.json";
+const stage0 = parsed[stage0Path];
+const stage0PacketPath = "docs/reviews/STAGE0-WRITING-DIRECTION-PILOT.md";
+if (!stage0 || stage0.product !== "Hiwar" ||
+    stage0.lesson_id !== "stage-0-writing-direction-and-letter-shapes" ||
+    stage0.pathway_unit_id !== "arabic-direction-and-shapes") {
+  errors.push("Stage 0 pilot: lesson identity and pathway link are required");
+}
+if (stage0?.content_status !== "draft_structure_only" ||
+    stage0?.publication?.enabled !== false ||
+    stage0?.review_record?.status !== "not_reviewed") {
+  errors.push("Stage 0 pilot: unreviewed lesson content must remain unpublished");
+}
+if (!Array.isArray(stage0?.lesson_flow) || stage0.lesson_flow.length < 4 ||
+    !Array.isArray(stage0?.content_slots) || !stage0.content_slots.length) {
+  errors.push("Stage 0 pilot: a sequenced lesson flow and explicit content slots are required");
+}
+for (const slot of stage0?.content_slots || []) {
+  if (slot.required && !["empty_pending_review", "draft_requires_review"].includes(slot.status)) {
+    errors.push("Stage 0 pilot: required content slot '" + slot.id + "' has an unsafe status");
+  }
+}
+if (!stage0?.release_gates?.some((gate) => gate.includes("qualified Arabic educator"))) {
+  errors.push("Stage 0 pilot: qualified Arabic educator review must be a release gate");
+}
+if (!exists(stage0PacketPath) || !read(stage0PacketPath).includes("NOT APPROVED FOR LEARNER RELEASE")) {
+  errors.push("Stage 0 pilot: educator review packet must exist and state its release restriction");
+}
+if (!stage0?.implementation_note?.includes("does not contain approved Arabic teaching content")) {
+  errors.push("Stage 0 pilot: implementation boundary must explicitly reject claims of approved Arabic content");
 }
 
 /* 20. Public-facing product identity and visual theme stay consistent. */
