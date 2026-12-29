@@ -412,7 +412,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">2.4.8</span>')) {
+if (!html.includes('id="app-version">2.4.9</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -432,6 +432,41 @@ for (const action of ['case "learn":', 'case "listen":', 'case "speak":', 'case 
 }
 if (!/\.learning-pillars-grid\s*\{/.test(read("css/style.css"))) {
   errors.push("learner hub: responsive pillar grid styles are missing");
+}
+
+
+/* 23. Stage 0 player must load the structured lesson, fail closed and keep preview separate from completion. */
+const stage0Player = read("js/stage0.js");
+if (!html.includes('id="stage0-launch"') || !html.includes('id="stage0-player"') ||
+    !html.includes('id="btn-stage0-open"') || !html.includes('id="btn-stage0-close"')) {
+  errors.push("Stage 0 player: learner entry point and player view must exist");
+}
+if (!html.includes('<script src="js/stage0.js"></script>') ||
+    !sw.includes('"./js/stage0.js"') ||
+    !sw.includes('"./docs/lessons/stage-0-writing-direction-and-letter-shapes.json"')) {
+  errors.push("Stage 0 player: player script and lesson JSON must be loaded and precached for offline use");
+}
+if (!stage0Player.includes('data.content_status !== "draft_structure_only"') ||
+    !stage0Player.includes('data.publication?.enabled !== false') ||
+    !stage0Player.includes('data.review_record?.status !== "not_reviewed"')) {
+  errors.push("Stage 0 player: it must fail closed if lesson review/publication state changes unexpectedly");
+}
+if (!stage0Player.includes("preview_only_not_lesson_completion") ||
+    !stage0Player.includes("does not count as completing the Arabic lesson")) {
+  errors.push("Stage 0 player: preview exploration must never be reported as completed lesson progress");
+}
+if (!stage0Player.includes("localStorage.setItem(PROGRESS_KEY") ||
+    !stage0Player.includes("visited: [...visited]")) {
+  errors.push("Stage 0 player: preview position and explored steps must be saved locally");
+}
+if (!html.includes('id="controls-bar"') ||
+    !/\.stage0-player\s*\{/.test(read("css/style.css")) ||
+    !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
+  errors.push("Stage 0 player: stable panel controls and responsive styles are required");
+}
+if (pkg?.version !== "2.4.9" || !read("js/app.js").includes('const APP_VERSION = "2.4.9"') ||
+    !sw.includes('const CACHE = "hiwar-v2.4.9"')) {
+  errors.push("version drift: Stage 0 player release must align package, app and service worker at 2.4.9");
 }
 
 /* Report only after every repository and product regression check has run. */
