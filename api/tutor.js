@@ -23,6 +23,7 @@
  *   GEMINI_API_KEY      a Google AI Studio key, the fastest of the free options
  *   OPENROUTER_API_KEY  an OpenRouter key, used when Gemini cannot answer
  *   TUTOR_MODEL         optional, forces one model instead of the default list
+ *   HIWAR_PUBLIC_URL    optional public site URL used as the OpenRouter referrer
  *   TUTOR_DAILY_PER_IP  optional, default 40
  *   TUTOR_DAILY_TOTAL   optional, default 1500
  */
@@ -174,7 +175,7 @@ function cleanMessages(input) {
 async function askProvider(provider, model, messages, maxTokens, temperature) {
   const headers = { "Content-Type": "application/json", Authorization: "Bearer " + provider.key };
   if (provider.name === "openrouter") {
-    headers["HTTP-Referer"] = "https://hiwar-zynora1.vercel.app";
+    headers["HTTP-Referer"] = process.env.HIWAR_PUBLIC_URL || "https://github.com/zynoraprime2026-dotcom/hiwar";
     headers["X-Title"] = "Hiwar Arabic Tutor";
   }
   const body = JSON.stringify({
