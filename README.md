@@ -86,10 +86,7 @@ Any one of them is enough. A Google key is recognised by its prefix (`AQ.` or `A
 stored under `OPENROUTER_API_KEY`, which is how this deployment is set up. If neither exists, the
 Vercel AI Gateway is used when the project has an OIDC token.
 
-Optional: `TUTOR_MODEL` (defaults to `gemini-flash-lite-latest`, or
-`meta-llama/llama-3.3-70b-instruct:free` on OpenRouter), `TUTOR_DAILY_PER_IP` (default 40) and
-`TUTOR_DAILY_TOTAL` (default 1500). Without a key the endpoint reports `configured: false` and Hiwar
-stays on guided practice, which needs nothing.
+Optional: `TUTOR_MODEL` forces a single model across configured providers; otherwise the endpoint tries its ordered provider/model fallback list. `TUTOR_DAILY_PER_IP` (default 40) and `TUTOR_DAILY_TOTAL` (default 1500) are best-effort in-memory limits only and are not durable spending controls across serverless instances. Configure provider-side budgets and alerts. `HIWAR_PUBLIC_URL` sets the public site URL sent as the OpenRouter HTTP referrer; until a canonical domain is configured, the GitHub repository URL is used as a fallback. Without a configured provider the endpoint reports `configured: false` and Hiwar stays on guided practice, which works offline.
 
 `vercel.json` pins the deployment to plain static files: no install step and no build step, so
 Vercel serves `index.html` and the assets as they are.
