@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "2.4.1";
+const APP_VERSION = "2.4.2";
 
 const LS = {
   settings: "hiwar_settings",
@@ -18,6 +18,7 @@ const LS = {
   history: "hiwar_history",
   vocab: "hiwar_vocab",
   goal: "hiwar_goal",
+  learningPath: "hiwar_learning_path",
 };
 
 const state = {
@@ -137,6 +138,50 @@ function renderGoalChip() {
   const p = getGoalProgress();
   $("goal-count").textContent = Math.min(p.count, state.settings.goal) + "/" + state.settings.goal;
   $("goal-chip")?.classList.toggle("done", p.count >= state.settings.goal);
+}
+
+/* ---------------- Personal learning path ---------------- */
+function getLearningPath() {
+  const saved = loadLS(LS.learningPath, { completed: [] });
+  const completed = Array.isArray(saved?.completed)
+    ? [...new Set(saved.completed.filter((key) => typeof key === "string" && SCENARIOS[key] && window.HiwarGuided?.scenes?.[key]))]
+    : [];
+  return { completed };
+}
+
+function recordGuidedCompletion(sceneKey) {
+  if (!SCENARIOS[sceneKey] || !window.HiwarGuided?.scenes?.[sceneKey]) return;
+  const progress = getLearningPath();
+  if (!progress.completed.includes(sceneKey)) {
+    progress.completed.push(sceneKey);
+    saveLS(LS.learningPath, progress);
+  }
+  renderLearningPath();
+}
+
+function renderLearningPath() {
+  const panel = $("learning-path");
+  if (!panel) return;
+  const lessons = Object.entries(SCENARIOS).filter(([key, scene]) =>
+    key !== "free" && scene.level === state.level && window.HiwarGuided?.scenes?.[key]
+  );
+  const progress = getLearningPath();
+  const completed = lessons.filter(([key]) => progress.completed.includes(key)).length;
+  const next = lessons.find(([key]) => !progress.completed.includes(key)) || lessons[0];
+  const total = lessons.length;
+  const percent = total ? Math.round((completed / total) * 100) : 0;
+  $("learning-path-level").textContent = state.level[0].toUpperCase() + state.level.slice(1) + " learning path";
+  $("learning-path-count").textContent = completed + " of " + total + " lessons completed";
+  $("learning-path-fill").style.width = percent + "%";
+  $("learning-path-bar").setAttribute("aria-valuenow", String(percent));
+  $("learning-path-next").textContent = completed === total && total
+    ? "Review: " + (next?.[1].label || "a lesson")
+    : "Continue: " + (next?.[1].label || "choose a lesson");
+  $("learning-path-next").disabled = !next;
+  $("learning-path-next").dataset.scene = next?.[0] || "";
+  $("learning-path-status").textContent = total
+    ? (completed === total ? "You have completed this level's guided lessons. Revisit any lesson to keep practising." : "Your next recommended lesson is ready. You can still choose any scene from the menu.")
+    : "No guided lessons are available for this level yet.";
 }
 function touchGoal() {
   const p = getGoalProgress();
@@ -1380,6 +1425,7 @@ async function init() {
     );
   }
   syncWelcomePreferences();
+  renderLearningPath();
   renderStreak();
   renderGoalChip();
 
@@ -1499,6 +1545,13 @@ if (window.HiwarI18n) {
   });
 
   // Controls
+  $("learning-path-next").addEventListener("click", (e) => {
+    const scene = e.currentTarget.dataset.scene;
+    if (!scene || !SCENARIOS[scene]) return;
+    state.scenario = scene;
+    $("scenario-select").value = scene;
+    startGuidedMode();
+  });
   $("scenario-select").addEventListener("change", (e) => {
     state.scenario = e.target.value;
     if (window.HiwarGuided && window.HiwarGuided.isActive()) window.HiwarGuided.start(state.scenario);
@@ -1511,6 +1564,7 @@ if (window.HiwarI18n) {
       state.level = b.dataset.level;
       saveLS("hiwar_level", state.level);
       syncWelcomePreferences();
+      renderLearningPath();
     })
   );
   $("dialect-select").addEventListener("change", (e) => {
