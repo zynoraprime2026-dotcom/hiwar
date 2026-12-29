@@ -1,0 +1,687 @@
+{
+  "schema_version": "1.0.0",
+  "product": "Hiwar",
+  "purpose": "Structured editorial metadata for the existing guided conversation scenes. This is a planning and review record, not a validated Arabic curriculum.",
+  "status_definitions": {
+    "draft": "Metadata scaffold exists; no qualified review is recorded.",
+    "pending_educator_review": "Awaiting review by a qualified Arabic educator.",
+    "language_reviewed": "A qualified Arabic language reviewer has recorded a review.",
+    "specialist_reviewed": "A relevant specialist has recorded a review for specialist-sensitive content.",
+    "approved_for_release": "Human editorial approval is recorded for the stated release scope."
+  },
+  "promotion_rule": "A scene may not move beyond draft or pending_educator_review without reviewer_name and reviewed_at evidence. approved_for_release additionally requires approval_scope. Automated checks never grant editorial approval.",
+  "scenes": [
+    {
+      "id": "greetings",
+      "label": "Greetings & Introductions",
+      "current_level": "beginner",
+      "current_goal": "Greet someone, give your name, say where you are from and what you do.",
+      "draft_outcomes": [
+        "Draft: exchange a greeting and introduce yourself.",
+        "Draft: ask or answer a question about origin or occupation."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping & Bargaining",
+      "current_level": "beginner",
+      "current_goal": "Ask for what you want, ask the price, and bargain politely.",
+      "draft_outcomes": [
+        "Draft: ask for an item and understand a quoted price.",
+        "Draft: express a preference or negotiate politely."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "travel",
+      "label": "Travel & Directions",
+      "current_level": "intermediate",
+      "current_goal": "Ask for directions, understand the answer, and ask about the bus.",
+      "draft_outcomes": [
+        "Draft: ask where a destination or transport stop is.",
+        "Draft: understand a simple direction or transport detail."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "cafe",
+      "label": "Café & Restaurant",
+      "current_level": "beginner",
+      "current_goal": "Order a drink and food, comment on it, and ask for the bill.",
+      "draft_outcomes": [
+        "Draft: order a drink or food politely.",
+        "Draft: respond to a simple service question and request the bill."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "family",
+      "label": "Family & Small Talk",
+      "current_level": "intermediate",
+      "current_goal": "Answer warm questions about family the way people actually do.",
+      "draft_outcomes": [
+        "Draft: answer basic questions about family.",
+        "Draft: ask or respond to a simple follow-up question."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "work",
+      "label": "Work & Appointments",
+      "current_level": "intermediate",
+      "current_goal": "Arrive for a meeting, explain your business, and agree the next step.",
+      "draft_outcomes": [
+        "Draft: state or arrange an appointment.",
+        "Draft: explain a meeting topic and agree a next step."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "free",
+      "label": "Free Conversation",
+      "current_level": "intermediate",
+      "current_goal": "Talk about your day, your plans and what you find hard.",
+      "draft_outcomes": [
+        "Draft: describe part of a daily routine or current plan.",
+        "Draft: express a difficulty in a short exchange."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "numbers",
+      "label": "Numbers & Prices",
+      "current_level": "beginner",
+      "current_goal": "Use numbers for age, family and money without freezing.",
+      "draft_outcomes": [
+        "Draft: understand and use selected numbers in everyday contexts.",
+        "Draft: ask or answer a simple question involving quantity or price."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "time",
+      "label": "Time & Days",
+      "current_level": "beginner",
+      "current_goal": "Ask and tell the time, and agree when to meet.",
+      "draft_outcomes": [
+        "Draft: ask for and state a time.",
+        "Draft: agree on a simple meeting time or day."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "taxi",
+      "label": "Taking a Taxi",
+      "current_level": "beginner",
+      "current_goal": "Name your destination, agree a fare, and pay without confusion.",
+      "draft_outcomes": [
+        "Draft: state a destination and ask about a fare.",
+        "Draft: respond to a simple payment or journey question."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "pharmacy",
+      "label": "At the Pharmacy",
+      "current_level": "beginner",
+      "current_goal": "Describe a simple symptom and understand the instructions.",
+      "draft_outcomes": [
+        "Draft: practise neutral phrases for describing a concern and asking for clarification.",
+        "Draft: ask a language-practice partner to repeat or explain information; not to select or use medication."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "school",
+      "label": "At School",
+      "current_level": "beginner",
+      "current_goal": "Introduce yourself as a student and ask what you need for class.",
+      "draft_outcomes": [
+        "Draft: introduce yourself in a school setting.",
+        "Draft: ask for basic classroom or course information."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "mosque",
+      "label": "At the Mosque",
+      "current_level": "beginner",
+      "current_goal": "Greet people properly and ask your way around the mosque.",
+      "draft_outcomes": [
+        "Draft: practise a greeting and ask for directions in a mosque setting.",
+        "Draft: understand simple location-related responses."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "weather",
+      "label": "Weather & Seasons",
+      "current_level": "beginner",
+      "current_goal": "Make small talk about heat, rain and the seasons.",
+      "draft_outcomes": [
+        "Draft: describe simple weather conditions.",
+        "Draft: ask or answer a short weather-related question."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "doctor",
+      "label": "At the Doctor",
+      "current_level": "intermediate",
+      "current_goal": "Explain a complaint, answer the doctor's questions and follow the plan.",
+      "draft_outcomes": [
+        "Draft: practise neutral phrases for describing a concern and asking a clinician to clarify information.",
+        "Draft: ask what preparation or follow-up information a clinician wants to explain; not to interpret or follow medical instructions from this exercise."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "hotel",
+      "label": "Hotel Check-in",
+      "current_level": "intermediate",
+      "current_goal": "Check in, ask about breakfast and wifi, and sort out the room.",
+      "draft_outcomes": [
+        "Draft: provide basic check-in information.",
+        "Draft: ask about a room service or facility and respond to a hotel staff member."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "airport",
+      "label": "At the Airport",
+      "current_level": "intermediate",
+      "current_goal": "Handle the check-in desk: documents, bags, excess weight.",
+      "draft_outcomes": [
+        "Draft: respond to basic check-in questions about travel documents and luggage.",
+        "Draft: ask for clarification about a simple airport procedure."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "phone",
+      "label": "On the Phone",
+      "current_level": "intermediate",
+      "current_goal": "Make a call, give your details and leave a message.",
+      "draft_outcomes": [
+        "Draft: introduce yourself and state the purpose of a call.",
+        "Draft: leave or respond to a short message."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "invitation",
+      "label": "Invitations & Visiting",
+      "current_level": "intermediate",
+      "current_goal": "Accept an invitation, offer to bring something and reply graciously.",
+      "draft_outcomes": [
+        "Draft: accept or decline an invitation politely.",
+        "Draft: discuss a simple arrangement for a visit."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "news",
+      "label": "News & Opinions",
+      "current_level": "advanced",
+      "current_goal": "Give an opinion, support it, and answer a counter-argument politely.",
+      "draft_outcomes": [
+        "Draft: state an opinion and provide a supporting reason.",
+        "Draft: respond politely to a differing view."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    },
+    {
+      "id": "story",
+      "label": "Telling a Story",
+      "current_level": "advanced",
+      "current_goal": "Narrate something that happened, in order and with feeling.",
+      "draft_outcomes": [
+        "Draft: recount a personal event in a comprehensible sequence.",
+        "Draft: describe a reaction or lesson from the event."
+      ],
+      "outcome_status": "draft_inferred_from_existing_goal",
+      "vocabulary_targets": [],
+      "grammar_and_function_targets": [],
+      "prerequisites": [],
+      "skill_objectives": [],
+      "dialect_register": {
+        "status": "not_assessed",
+        "label": null
+      },
+      "content_provenance": {
+        "source": "Existing Hiwar guided scene and current lesson goal",
+        "author": null,
+        "source_references": []
+      },
+      "review": {
+        "status": "pending_educator_review",
+        "reviewer_name": null,
+        "reviewer_qualification": null,
+        "reviewed_at": null,
+        "approval_scope": null,
+        "notes": "No qualified human review is recorded in this metadata scaffold."
+      }
+    }
+  ]
+}
