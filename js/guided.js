@@ -1567,6 +1567,41 @@ function guidedFinishCard() {
 
   card.appendChild(actions);
 
+  // A private, device-only reflection helps learners decide what to revisit.
+  const reflection = guidedEl("section", "guided-reflection");
+  reflection.setAttribute("aria-label", "Your lesson reflection");
+  reflection.appendChild(guidedEl("p", "guided-reflection-title", "How did this lesson feel?"));
+  reflection.appendChild(guidedEl("p", "guided-reflection-note", "Choose your own next step. This is not a test score."));
+  const choices = [
+    ["confident", "😊 I feel confident"],
+    ["practise", "🙂 I need more practice"],
+    ["review", "🌱 I want to review this"],
+  ];
+  const saved = typeof getGuidedReflection === "function"
+    ? getGuidedReflection(guided.scenario)
+    : null;
+  const choiceRow = guidedEl("div", "guided-reflection-choices");
+  const status = guidedEl("p", "guided-reflection-status", saved ? "Your previous reflection is selected." : "Your choice is saved only on this device.");
+  status.setAttribute("aria-live", "polite");
+  for (const [value, label] of choices) {
+    const button = guidedEl("button", "guided-reflection-choice" + (saved === value ? " selected" : ""), label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(saved === value));
+    button.addEventListener("click", () => {
+      if (typeof recordGuidedReflection === "function") recordGuidedReflection(guided.scenario, value);
+      for (const sibling of choiceRow.querySelectorAll("button")) {
+        const active = sibling === button;
+        sibling.classList.toggle("selected", active);
+        sibling.setAttribute("aria-pressed", String(active));
+      }
+      status.textContent = "Your reflection was saved on this device.";
+    });
+    choiceRow.appendChild(button);
+  }
+  reflection.appendChild(choiceRow);
+  reflection.appendChild(status);
+  card.appendChild(reflection);
+
   const upgrade = guidedEl("p", "guided-upgrade");
   upgrade.innerHTML =
     "Guided practice scores how clearly you say each line, but it will not hold a free conversation. " +
