@@ -27,6 +27,9 @@ jobs:
       - name: Run repository checks
         run: node scripts/check.js
 
+      - name: Run automated tests
+        run: npm test
+
       - name: Smoke-test the static build
         run: |
           node scripts/serve.js &
