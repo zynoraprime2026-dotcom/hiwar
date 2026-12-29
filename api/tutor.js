@@ -9,8 +9,9 @@
  * Safety rails, because the endpoint is public:
  *   - the model, token ceiling and temperature are set here, never by the client
  *   - the message list is trimmed and each message is length-capped
- *   - a per-IP daily budget plus a global daily ceiling stop runaway spend
- *   - no conversation is logged or stored; requests pass through untouched
+ *   - bounded message history and server-controlled token limits
+ *   - in-memory usage counters are best-effort only, not a durable spending limit
+ *   - request bodies are not intentionally logged or persisted by this function
  *
  * Providers are tried in order, so a free tier that is spiking or a model that
  * has been retired does not take the tutor down:
@@ -85,8 +86,9 @@ function buildProviders() {
   return providers;
 }
 
-// Best-effort counters. Serverless instances are short-lived, so these are a
-// speed bump, not a wall; the global ceiling is the real cost guard.
+// Best-effort counters only. Serverless instances do not share this memory;
+ // these values are not a durable per-IP or global spending limit. Configure
+ // provider-side budgets until a shared persistent limiter is introduced.
 const perIp = new Map();
 const global = { day: "", count: 0 };
 
@@ -111,16 +113,27 @@ function clientIp(req) {
 
 function cleanMessages(input) {
   if (!Array.isArray(input)) return null;
-  const out = [];
-  for (const m of input.slice(-MAX_MESSAGES)) {
+
+  // The app sends its tutor instructions as the first system message. Keep
+  // that message: dropping it makes the shared tutor ignore Hiwar's required
+  // Arabic / transliteration / English / feedback response format.
+  const system = input.find((m) => m && typeof m === "object" && m.role === "system");
+  const systemContent = String(system?.content ?? "").slice(0, 6000).trim();
+  if (!systemContent) return null;
+
+  const conversation = [];
+  for (const m of input) {
     if (!m || typeof m !== "object") continue;
     const role = m.role === "assistant" ? "assistant" : m.role === "user" ? "user" : null;
     if (!role) continue;
     const content = String(m.content ?? "").slice(0, MAX_CHARS_PER_MESSAGE);
     if (!content.trim()) continue;
-    out.push({ role, content });
+    conversation.push({ role, content });
   }
-  return out.length ? out : null;
+
+  // Reserve one slot for the system message, even when the conversation is
+  // longer than the request budget.
+  return [{ role: "system", content: systemContent }, ...conversation.slice(-(MAX_MESSAGES - 1))];
 }
 
 async function askProvider(provider, model, messages, maxTokens, temperature) {
