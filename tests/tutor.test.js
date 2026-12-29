@@ -119,6 +119,42 @@ test("POST rejects excessively large message arrays before contacting a provider
 });
 
 
+
+test("invalid zero usage-limit configuration falls back to safe defaults", async () => {
+  const originalFetch = global.fetch;
+  const previousPerIp = process.env.TUTOR_DAILY_PER_IP;
+  const previousTotal = process.env.TUTOR_DAILY_TOTAL;
+  process.env.TUTOR_DAILY_PER_IP = "0";
+  process.env.TUTOR_DAILY_TOTAL = "0";
+  global.fetch = async () => jsonResponse({ choices: [{ message: { content: "أهلاً" } }] });
+  try {
+    const res = responseRecorder();
+    await handler(request("POST", {
+      messages: [{ role: "system", content: "You are Hiwar." }, { role: "user", content: "Hello" }],
+    }, { "x-forwarded-for": "198.51.100.77" }), res);
+    assert.equal(res.statusCode, 200);
+  } finally {
+    global.fetch = originalFetch;
+    process.env.TUTOR_DAILY_PER_IP = previousPerIp;
+    process.env.TUTOR_DAILY_TOTAL = previousTotal;
+  }
+});
+
+test("POST rejects malformed JSON bodies without contacting a provider", async () => {
+  const originalFetch = global.fetch;
+  let called = false;
+  global.fetch = async () => { called = true; return jsonResponse({}); };
+  try {
+    const res = responseRecorder();
+    await handler(request("POST", "{not valid json"), res);
+    assert.equal(res.statusCode, 400);
+    assert.equal(res.body.error, "bad_request");
+    assert.equal(called, false);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
 test("POST retries one transient provider response before succeeding", async () => {
   const originalFetch = global.fetch;
   let calls = 0;
