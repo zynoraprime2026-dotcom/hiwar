@@ -994,7 +994,7 @@ const GUIDED_SCENES = {
             ar: "هَلْ أَحْتَاجُ إِلَى صِيَامٍ قَبْلَ التَّحْلِيل؟",
             tr: "hal aḥtāju ilā ṣiyāmin qabla t-taḥlīl?",
             en: "Do I need to fast before the test?",
-            tip: "Always worth asking: صِيَام before a test changes the result.",
+            tip: "This question helps you check whether any preparation is required before a test.",
           },
         ],
       },
@@ -1417,6 +1417,10 @@ function guidedRender() {
   chat.appendChild(guidedHeader());
 
   const scene = GUIDED_SCENES[guided.scenario];
+
+  if (guided.scenario === "pharmacy" || guided.scenario === "doctor") {
+    chat.appendChild(guidedEl("p", "guided-safety-note", "Language role-play only — this dialogue is not medical advice. Do not use it to choose a medicine, dose, test or treatment. For real symptoms or health decisions, ask a qualified healthcare professional."));
+  }
 
   // the conversation so far stays on screen, like a real exchange
   for (const entry of guided.log) {
