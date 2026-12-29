@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "2.4.6";
+const APP_VERSION = "2.4.7";
 
 const LS = {
   settings: "hiwar_settings",
