@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0.0",
+  "product": "Hiwar",
+  "title": "Hiwar Structured Arabic Learning Pathway",
+  "purpose": "A staged curriculum architecture that organises existing guided scenes and identifies missing beginner foundations. This is a planning scaffold, not a validated syllabus or a claim of CEFR alignment.",
+  "principles": [
+    "Teach foundational reading and sound awareness before assuming the learner can decode Arabic text.",
+    "Separate Modern Standard Arabic (MSA) from regional dialects and label register only after qualified review.",
+    "Build observable communicative outcomes and recycle vocabulary across lessons.",
+    "Integrate listening, speaking, reading and writing instead of treating conversation choice as complete language mastery.",
+    "Keep explanations and examples reviewable by qualified Arabic educators.",
+    "Automated validation checks structure and links; it never approves Arabic language content."
+  ],
+  "stage_definitions": [
+    {
+      "id": "stage-0",
+      "label": "Foundations",
+      "learner_description": "Start with the Arabic script, sounds, joining, reading direction and supported decoding.",
+      "status": "planned"
+    },
+    {
+      "id": "stage-1",
+      "label": "Everyday Beginner",
+      "learner_description": "Build useful first exchanges, essential expressions and everyday confidence.",
+      "status": "partially_mapped_to_existing_scenes"
+    },
+    {
+      "id": "stage-2",
+      "label": "Growing Independence",
+      "learner_description": "Handle longer everyday exchanges, follow-up questions and practical situations.",
+      "status": "partially_mapped_to_existing_scenes"
+    },
+    {
+      "id": "stage-3",
+      "label": "Extended Communication",
+      "learner_description": "Develop connected speech, narration, opinions and more independent interaction.",
+      "status": "partially_mapped_to_existing_scenes"
+    }
+  ],
+  "unit_status_definitions": {
+    "planned": "A curriculum unit is designed but no complete lesson experience is implemented.",
+    "existing_scene_mapped": "An existing guided scene is linked as a practice activity; the scene is not thereby validated.",
+    "review_required": "The unit or linked scene must remain gated until the named qualified review is completed."
+  },
+  "review_policy": "All draft outcomes, Arabic text, vocabulary, grammar explanations, transliteration, audio and register labels require qualified Arabic educator review. Health-related content also requires health-professional review; religiously situated content may require appropriate scholarly review. No status is promoted automatically.",
+  "assessment_policy": "Use low-stakes formative checks: recognition, supported production, comprehension, interaction and spaced retrieval. Do not label learners proficient or fluent from completion counts, multiple-choice answers or transcript similarity alone.",
+  "dialect_policy": "Default planned foundation track is Modern Standard Arabic (MSA), subject to educator confirmation. Spoken dialect tracks must be separate, explicitly named by region and reviewed; do not silently mix dialects.",
+  "stages": [
+    {
+      "id": "stage-0",
+      "label": "Foundations",
+      "level": "pre-beginner",
+      "status": "planned",
+      "units": [
+        {
+          "id": "arabic-direction-and-shapes",
+          "title": "Arabic writing direction and letter shapes",
+          "status": "planned",
+          "mapped_scene_ids": [],
+          "draft_outcomes": [
+            "Recognise that Arabic is written from right to left.",
+            "Identify the main positional forms of familiar letters."
+          ],
+          "skill_focus": [
+            "reading",
+            "writing"
+          ],
+          "review_status": "requires_arabic_educator_review"
+        },
+        {
+          "id": "letter-sound-families",
+          "title": "Letters and sound awareness",
+          "status": "planned",
+          "mapped_scene_ids": [],
+          "draft_outcomes": [
+            "Recognise and distinguish the Arabic letters in a reviewed sequence.",
+            "Associate each taught letter with an educator-verified sound model."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "reading"
+          ],
+          "review_status": "requires_arabic_educator_review"
+        },
+        {
+          "id": "joining-and-short-vowels",
+          "title": "Joining letters and short vowels",
+          "status": "planned",
+          "mapped_scene_ids": [],
+          "draft_outcomes": [
+            "Read simple reviewed letter combinations with short vowels.",
+            "Notice how joining and vowel marks affect reading."
+          ],
+          "skill_focus": [
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "review_status": "requires_arabic_educator_review"
+        },
+        {
+          "id": "first-reading-practice",
+          "title": "Guided decoding and first words",
+          "status": "planned",
+          "mapped_scene_ids": [],
+          "draft_outcomes": [
+            "Decode a small set of educator-approved familiar words.",
+            "Use replayable audio as a model without treating imitation as a pronunciation score."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "reading"
+          ],
+          "review_status": "requires_arabic_educator_review"
+        }
+      ]
+    },
+    {
+      "id": "stage-1",
+      "label": "Everyday Beginner",
+      "level": "beginner",
+      "status": "partially_mapped_to_existing_scenes",
+      "units": [
+        {
+          "id": "greetings-and-introductions",
+          "title": "Greetings and introductions",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "greetings"
+          ],
+          "draft_outcomes": [
+            "Exchange an appropriate greeting.",
+            "Give a simple self-introduction and ask a basic question."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "names-numbers-and-basic-details",
+          "title": "Names, numbers and basic details",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "numbers"
+          ],
+          "draft_outcomes": [
+            "Recognise and use selected numbers in familiar contexts.",
+            "Ask or answer a simple quantity or price question."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "reading"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "time-and-simple-arrangements",
+          "title": "Time, days and simple arrangements",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "time"
+          ],
+          "draft_outcomes": [
+            "Ask and tell selected times.",
+            "Agree a simple meeting time using reviewed expressions."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "food-and-drink",
+          "title": "Food, drink and polite requests",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "cafe"
+          ],
+          "draft_outcomes": [
+            "Make a simple polite order.",
+            "Ask for the bill using an appropriate expression."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "places-and-daily-weather",
+          "title": "Places and weather small talk",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "weather"
+          ],
+          "draft_outcomes": [
+            "Recognise and use a small set of weather expressions.",
+            "Take part in a short exchange about the weather."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "shopping-and-simple-choices",
+          "title": "Shopping and simple choices",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "shopping"
+          ],
+          "draft_outcomes": [
+            "Ask for a familiar item.",
+            "Ask about a price and express a simple preference."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "classroom-language",
+          "title": "Classroom language and learning requests",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "school"
+          ],
+          "draft_outcomes": [
+            "Introduce yourself in a learning setting.",
+            "Ask for a basic classroom item or clarification."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        }
+      ]
+    },
+    {
+      "id": "stage-2",
+      "label": "Growing Independence",
+      "level": "developing",
+      "status": "partially_mapped_to_existing_scenes",
+      "units": [
+        {
+          "id": "family-and-people",
+          "title": "Family and people",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "family"
+          ],
+          "draft_outcomes": [
+            "Give a simple description of family relationships.",
+            "Ask and answer a follow-up question."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "transport-and-directions",
+          "title": "Transport and directions",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "taxi",
+            "travel"
+          ],
+          "draft_outcomes": [
+            "State a destination and clarify a route.",
+            "Ask for and understand selected transport information."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "daily-routines-and-plans",
+          "title": "Daily routines and plans",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "free"
+          ],
+          "draft_outcomes": [
+            "Describe a simple routine or current plan.",
+            "Express a basic difficulty and respond to a follow-up."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction",
+            "writing"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "work-and-appointments",
+          "title": "Work and appointments",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "work"
+          ],
+          "draft_outcomes": [
+            "Arrange or confirm a simple appointment.",
+            "Explain a meeting purpose and agree a next step."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "visiting-and-invitations",
+          "title": "Invitations and visiting",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "invitation"
+          ],
+          "draft_outcomes": [
+            "Accept or decline a simple invitation politely.",
+            "Offer a practical contribution and respond graciously."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "phone-and-messages",
+          "title": "Phone calls and messages",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "phone"
+          ],
+          "draft_outcomes": [
+            "Open and close a simple phone exchange.",
+            "Give a short message or request repetition."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "travel-and-accommodation",
+          "title": "Travel and accommodation",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "hotel",
+            "airport"
+          ],
+          "draft_outcomes": [
+            "Ask for basic travel or accommodation information.",
+            "Respond to simple check-in questions."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "reading",
+            "interaction"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "health-language-roleplay",
+          "title": "Health vocabulary role-play",
+          "status": "review_required",
+          "mapped_scene_ids": [
+            "pharmacy",
+            "doctor"
+          ],
+          "draft_outcomes": [
+            "Practise asking for clarification in a fictional health-related language scenario."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "requires_arabic_educator_and_health_professional_review",
+          "release_gate": "Do not present example dialogue as diagnosis, dosage or real medical instruction."
+        },
+        {
+          "id": "mosque-and-community-language",
+          "title": "Mosque and community language",
+          "status": "review_required",
+          "mapped_scene_ids": [
+            "mosque"
+          ],
+          "draft_outcomes": [
+            "Practise a respectful greeting and ask for basic location information."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "interaction"
+          ],
+          "review_status": "requires_arabic_educator_and_appropriate_scholarly_review",
+          "release_gate": "Review religiously situated wording and cultural context before release."
+        }
+      ]
+    },
+    {
+      "id": "stage-3",
+      "label": "Extended Communication",
+      "level": "advanced",
+      "status": "partially_mapped_to_existing_scenes",
+      "units": [
+        {
+          "id": "opinions-and-reasons",
+          "title": "Opinions and reasons",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "news"
+          ],
+          "draft_outcomes": [
+            "Express a simple opinion and give a supporting reason.",
+            "Respond respectfully to a different view."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        },
+        {
+          "id": "narration-and-sequencing",
+          "title": "Narration and sequencing",
+          "status": "existing_scene_mapped",
+          "mapped_scene_ids": [
+            "story"
+          ],
+          "draft_outcomes": [
+            "Describe a past event in a clear sequence.",
+            "Use reviewed linking expressions to connect ideas."
+          ],
+          "skill_focus": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "review_status": "pending_arabic_educator_review"
+        }
+      ]
+    }
+  ],
+  "next_implementation_sequence": [
+    "Have a qualified Arabic educator confirm the foundation sequence, outcomes and intended MSA/register policy.",
+    "Create and review the Stage 0 Arabic letter and sound content, with human-recorded or licensed audio.",
+    "Build one complete Stage 0 pilot lesson with listening, recognition, reading, supported production and formative checks.",
+    "Test the pilot with beginner learners and revise using observed comprehension and usability evidence.",
+    "Only then expand the beginner pathway and map reviewed vocabulary and grammar targets across units."
+  ]
+}
