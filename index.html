@@ -193,7 +193,7 @@
     </section>
 
     <!-- Stage 0 structured lesson preview; reviewed activities remain locked -->
-    <section id="stage0-player" class="stage0-player hidden" aria-labelledby="stage0-player-title">
+    <section id="stage0-player" class="stage0-player hidden" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1" aria-labelledby="stage0-player-title" aria-describedby="stage0-review-banner">
       <div class="stage0-player-top">
         <div>
           <p class="stage0-eyebrow">HIWAR · STAGE 0</p>
@@ -202,7 +202,7 @@
         </div>
         <button id="btn-stage0-close" class="stage0-close-btn" type="button">← Return to Hiwar</button>
       </div>
-      <div class="stage0-review-banner" role="status">
+      <div id="stage0-review-banner" class="stage0-review-banner" role="status">
         <strong>Preview only — not yet an approved lesson</strong>
         <span>Arabic examples and learning activities are held back until a qualified Arabic educator reviews them.</span>
       </div>
@@ -377,7 +377,7 @@
         </div>
         <p id="data-status" class="data-status" role="status" aria-live="polite"></p>
 
-        <p class="app-version">Hiwar <span id="app-version">2.4.9</span> · no learner account required · no advertising analytics</p>
+        <p class="app-version">Hiwar <span id="app-version">2.5.0</span> · no learner account required · no advertising analytics</p>
       </div>
     </div>
   </div>
