@@ -167,3 +167,14 @@ if (!/function syncWelcomePreferences\(\)/.test(appSrc)) {
 if ((appSrc.match(/syncWelcomePreferences\(\);/g) || []).length < 4) {
   errors.push("js/app.js: saved level/goal changes are not consistently reflected in welcome controls");
 }
+
+
+/* 11. Guided learning path records completions and exposes a safe next lesson */
+const pathApp = read("js/app.js");
+const pathGuided = read("js/guided.js");
+for (const token of ["function getLearningPath()", "function recordGuidedCompletion(", "function renderLearningPath()"]) {
+  if (!pathApp.includes(token)) errors.push("learning path: missing " + token);
+}
+if (!html.includes('id="learning-path-next"')) errors.push("index.html: learning path action is missing");
+if (!pathGuided.includes("recordGuidedCompletion(guided.scenario)")) errors.push("js/guided.js: completed guided scenes must update local learning progress");
+if (!/hiwar_learning_path/.test(pathApp)) errors.push("js/app.js: learning path must use its own local progress key");
