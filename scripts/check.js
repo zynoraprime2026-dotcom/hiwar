@@ -108,13 +108,6 @@ if (pkg && manifest && manifest.version && manifest.version !== pkg.version) {
   );
 }
 
-/* Report */
-if (notes.length) {
-  console.log("Notes:");
-  for (const note of notes) console.log("  • " + note);
-}
-
-
 /* 9. Guided practice content is complete and usable offline */
 const guidedSrc = read("js/guided.js");
 const sceneBlocks = guidedSrc.split(/\r?\n  (\w+): \{\r?\n    title:/).slice(1);
@@ -220,8 +213,24 @@ if (!reviewApp.includes('vocabReview: "hiwar_vocab_review"') ||
     !reviewApp.includes("function finishVocabularyReview()")) {
   errors.push("vocabulary review: local scheduling and review flow helpers are required");
 }
-if (!/BACKUP_KEYS = \\[[^\\]]*LS\\.vocabReview/.test(reviewApp)) {
+if (!/BACKUP_KEYS = \[[^\]]*LS\.vocabReview/.test(reviewApp)) {
   errors.push("vocabulary review: review schedule must be included in backup and restore");
 }
 if (!html.includes('id="btn-vocab-review"')) errors.push("index.html: vocabulary review action is missing");
 if (!reviewApp.includes('recordVocabularyReview(item.word, known)')) errors.push("vocabulary review: learner recall rating must update the local schedule");
+
+
+/* Report after every regression check so late checks cannot be skipped. */
+if (notes.length) {
+  console.log("Notes:");
+  for (const note of notes) console.log("  • " + note);
+}
+if (errors.length) {
+  console.error(`\n✖ ${errors.length} problem(s) found:\n`);
+  for (const err of errors) console.error("  • " + err);
+  process.exit(1);
+}
+console.log(
+  `✔ Hiwar checks passed — ${jsFiles.length} scripts, ${refs.length} references, ` +
+    `${swAssets.length} precached assets, version ${pkg?.version || "?"}`
+);
