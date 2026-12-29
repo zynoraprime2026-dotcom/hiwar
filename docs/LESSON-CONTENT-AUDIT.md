@@ -158,3 +158,20 @@ Important interpretation:
 The repository checker now parses this JSON and verifies that its 21 scene IDs match the current guided scene metadata exactly. It also checks that the review state remains pending and that unreviewed records do not contain reviewer or approval claims.
 
 This is a technical metadata foundation. It does not change the existing Arabic conversation text or make the current lessons a validated curriculum.
+
+
+## 9. First educator-review pilot packet
+
+A review packet has been prepared for the existing **Greetings & Introductions** scene:
+
+- Packet: `docs/reviews/GREETINGS-PILOT-REVIEW.md`
+- Stable ID: `GREETINGS-PILOT-001`
+- Linked scene: `greetings`
+- Packet status: `prepared_for_educator_review`
+- Review status: **not reviewed; approval not granted**
+
+The packet reproduces the existing four exchanges, including current Arabic, transliteration, English renderings and tips, so a qualified reviewer can evaluate them together. It includes worksheets for vocabulary, grammar/functions, transliteration, measurable outcomes, assessment evidence, register and reviewer credentials.
+
+No proposed Arabic corrections or vocabulary/grammar targets have been invented. The packet explicitly treats the current beginner label as unvalidated and asks the reviewer to assess gender, register, context and the accuracy of each language element. The structured curriculum record links this packet to the greetings scene, and the repository checker verifies that the packet exists and remains unreviewed.
+
+**Next human-dependent step:** obtain a qualified Arabic educator to complete the pilot review. Until then, the packet is only prepared documentation; it is not evidence of Arabic correctness or pedagogical approval.
