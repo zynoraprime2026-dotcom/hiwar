@@ -724,3 +724,6 @@ html[data-shell="desktop"] .hint { padding-bottom: 14px; }
 /* ---------- Vocabulary review controls ---------- */
 .review-rating-actions { display: grid; gap: 8px; width: 100%; margin-top: 10px; }
 .review-rating-actions .quiz-option { width: 100%; }
+
+/* Clear safety framing for health-related language role-play. */
+.guided-safety-note { margin: 10px 0; padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--warning, #b7791f); border-radius: 10px; background: var(--surface-soft, rgba(180, 130, 40, .08)); color: var(--text); font-size: 13px; line-height: 1.55; }
