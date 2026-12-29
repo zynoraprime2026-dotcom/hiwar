@@ -193,3 +193,22 @@ if (!pathGuided.includes("recordGuidedReflection(guided.scenario, value)") ||
     !pathGuided.includes("aria-pressed")) {
   errors.push("guided lesson finish: learner reflection controls and accessible selected state are required");
 }
+
+
+/* 13. App, package, manifest and offline cache versions must stay aligned */
+const appVersion = read("js/app.js").match(/const APP_VERSION = "([^"]+)"/)?.[1];
+const packageVersion = parsed["package.json"]?.version;
+const manifestVersion = parsed["manifest.json"]?.version;
+const cacheVersion = read("sw.js").match(/const CACHE = "hiwar-v([^"]+)"/)?.[1];
+if (!appVersion || appVersion !== packageVersion || appVersion !== manifestVersion || appVersion !== cacheVersion) {
+  errors.push("version mismatch: app, package, manifest and service-worker cache versions must match");
+}
+
+/* 14. Guided phrase saving must reuse existing vocabulary storage safely */
+if (!read("js/guided.js").includes("saveVocabWord(entry.ar, entry.en, entry.tr || \"\" )".replace(" \"", "\""))) {
+  // Keep this check semantic rather than depending on exact whitespace.
+  if (!/saveVocabWord\(entry\.ar, entry\.en, entry\.tr \|\| ""\)/.test(read("js/guided.js"))) {
+    errors.push("guided phrase saving: selected phrases must be added to the existing vocabulary store");
+  }
+}
+if (!read("js/app.js").includes('v.sentence ?')) errors.push("vocabulary list: optional transliteration/example text must be rendered");
