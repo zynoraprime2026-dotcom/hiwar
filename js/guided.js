@@ -1465,6 +1465,7 @@ function guidedChoose(index) {
   if (guided.idx >= scene.steps.length) {
     guided.done = true;
     if (typeof touchStreak === "function") touchStreak();
+    if (typeof recordGuidedCompletion === "function") recordGuidedCompletion(guided.scenario);
   }
   if (typeof touchGoal === "function") touchGoal();
 
@@ -1595,6 +1596,7 @@ function guidedTextAnswer(text) {
   if (guided.idx >= scene.steps.length) {
     guided.done = true;
     if (typeof touchStreak === "function") touchStreak();
+    if (typeof recordGuidedCompletion === "function") recordGuidedCompletion(guided.scenario);
   }
   if (typeof touchGoal === "function") touchGoal();
   guidedRender();
