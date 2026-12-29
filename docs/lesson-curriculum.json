@@ -41,6 +41,12 @@
         "reviewed_at": null,
         "approval_scope": null,
         "notes": "No qualified human review is recorded in this metadata scaffold."
+      },
+      "review_packet": {
+        "id": "GREETINGS-PILOT-001",
+        "status": "prepared_for_educator_review",
+        "path": "docs/reviews/GREETINGS-PILOT-REVIEW.md",
+        "reviewed": false
       }
     },
     {
