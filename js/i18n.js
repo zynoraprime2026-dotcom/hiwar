@@ -342,8 +342,8 @@
     html.dir = lang === "ar" ? "rtl" : "ltr";
     document.title =
       lang === "ar"
-        ? "حوار — معلّم المحادثة العربية"
-        : "Hiwar — Arabic Conversation Tutor";
+        ? "حوار — تعلّم العربية والمحادثة"
+        : "Hiwar (حوار) — Arabic Learning & Conversation";
   }
 
   function setLang(lang) {
