@@ -1567,6 +1567,36 @@ function guidedFinishCard() {
 
   card.appendChild(actions);
 
+  // Save the learner's selected phrases to the existing personal vocabulary list.
+  const practised = guided.log.filter((entry) =>
+    entry.role === "user" && entry.opt && entry.ar && entry.en
+  );
+  if (practised.length && typeof saveVocabWord === "function") {
+    const vocabBox = guidedEl("section", "guided-vocab-save");
+    vocabBox.appendChild(guidedEl("p", "guided-vocab-title", "Keep the phrases you practised"));
+    vocabBox.appendChild(guidedEl("p", "guided-vocab-note", "Save your selected Arabic replies with their English meaning and transliteration."));
+    const saveButton = guidedEl("button", "repeat-btn", `＋ Save ${practised.length} practised phrases`);
+    saveButton.type = "button";
+    const saveStatus = guidedEl("p", "guided-vocab-status", "Saved privately in your vocabulary list on this device.");
+    saveStatus.setAttribute("aria-live", "polite");
+    saveStatus.hidden = true;
+    saveButton.addEventListener("click", () => {
+      let added = 0;
+      for (const entry of practised) {
+        if (saveVocabWord(entry.ar, entry.en, entry.tr || "")) added += 1;
+      }
+      saveButton.disabled = true;
+      saveButton.textContent = added ? `Saved ${added} phrase${added === 1 ? "" : "s"} ✓` : "Already saved ✓";
+      saveStatus.textContent = added
+        ? `${added} phrase${added === 1 ? "" : "s"} added to your vocabulary list.`
+        : "These phrases are already in your vocabulary list.";
+      saveStatus.hidden = false;
+    });
+    vocabBox.appendChild(saveButton);
+    vocabBox.appendChild(saveStatus);
+    card.appendChild(vocabBox);
+  }
+
   // A private, device-only reflection helps learners decide what to revisit.
   const reflection = guidedEl("section", "guided-reflection");
   reflection.setAttribute("aria-label", "Your lesson reflection");
