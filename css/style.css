@@ -904,4 +904,5 @@ kbd { background: #FFFFFF; color: var(--text); }
   .topbar-inner > .flex:last-child { justify-content: flex-start; }
   .controls-inner { grid-template-columns: 1fr; }
 }
-
+.msg.user .bubble { color: #FFFFFF; }
+.msg.user .bubble .tr { color: #D6EAE5; }
