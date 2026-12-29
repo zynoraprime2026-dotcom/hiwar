@@ -141,8 +141,7 @@
     if (!lesson) return;
     if (stepIndex >= lesson.lesson_flow.length - 1) {
       setStatus("Preview finished. The lesson remains unpublished pending educator review.", "warning");
-      stepIndex = 0;
-      saveProgress();
+      byId("stage0-next").disabled = true;
       return;
     }
     stepIndex += 1;
