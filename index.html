@@ -136,6 +136,20 @@
       <button id="learning-path-next" class="learning-path-next" type="button">Continue learning</button>
     </section>
 
+    <!-- Stage 0 Arabic foundations pilot: preview-only until educator review -->
+    <section id="stage0-launch" class="stage0-launch" aria-labelledby="stage0-launch-title">
+      <div class="stage0-launch-copy">
+        <span class="stage0-eyebrow">START HERE · PRE-BEGINNER</span>
+        <h2 id="stage0-launch-title">Arabic foundations</h2>
+        <p>Explore a guided introduction to Arabic writing direction and letter shapes.</p>
+        <p id="stage0-launch-progress" class="stage0-launch-progress">A short, guided introduction to the Arabic script</p>
+      </div>
+      <div class="stage0-launch-action">
+        <span class="stage0-review-tag">Preview · educator review pending</span>
+        <button id="btn-stage0-open" class="stage0-open-btn" type="button">Explore foundations <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
     <!-- Six learning pillars: quick access to existing working features -->
     <section id="learning-pillars" class="learning-pillars" aria-labelledby="learning-pillars-title">
       <div class="learning-pillars-heading">
@@ -176,6 +190,52 @@
           <span class="pillar-description">Review saved vocabulary, mistakes and quizzes.</span>
         </button>
       </div>
+    </section>
+
+    <!-- Stage 0 structured lesson preview; reviewed activities remain locked -->
+    <section id="stage0-player" class="stage0-player hidden" aria-labelledby="stage0-player-title">
+      <div class="stage0-player-top">
+        <div>
+          <p class="stage0-eyebrow">HIWAR · STAGE 0</p>
+          <h2 id="stage0-player-title">Arabic Writing Direction and Letter Shapes</h2>
+          <p class="stage0-player-subtitle">A pre-beginner learning preview</p>
+        </div>
+        <button id="btn-stage0-close" class="stage0-close-btn" type="button">← Return to Hiwar</button>
+      </div>
+      <div class="stage0-review-banner" role="status">
+        <strong>Preview only — not yet an approved lesson</strong>
+        <span>Arabic examples and learning activities are held back until a qualified Arabic educator reviews them.</span>
+      </div>
+      <div class="stage0-progress-row">
+        <span id="stage0-step-count">Step 1 of 5</span>
+        <span id="stage0-visited">0 of 5 steps explored in preview</span>
+      </div>
+      <div id="stage0-progress" class="stage0-progress" role="progressbar" aria-label="Lesson preview progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+        <span id="stage0-progress-fill"></span>
+      </div>
+      <article class="stage0-step-card">
+        <p class="stage0-card-kicker">YOUR LEARNING JOURNEY</p>
+        <h3 id="stage0-step-title" tabindex="-1">Discover the writing direction</h3>
+        <p id="stage0-step-purpose"></p>
+        <div class="stage0-learner-task">
+          <span class="stage0-card-kicker">WHAT YOU WILL EXPLORE</span>
+          <p id="stage0-learner-action"></p>
+        </div>
+        <div class="stage0-locked-content">
+          <span class="stage0-lock-icon" aria-hidden="true">🔒</span>
+          <div>
+            <strong>Learning activity not released</strong>
+            <p id="stage0-activity-lock">This activity is not available yet. Its Arabic examples, instructions and answer key must be reviewed before it can be used.</p>
+            <span id="stage0-content-slot" class="stage0-content-status">Content status: awaiting educator review</span>
+          </div>
+        </div>
+      </article>
+      <p id="stage0-status" class="stage0-status" role="status" aria-live="polite">Preview only. Exploring these steps does not count as completing the Arabic lesson.</p>
+      <div class="stage0-navigation">
+        <button id="stage0-prev" class="stage0-nav-secondary" type="button" disabled>Previous</button>
+        <button id="stage0-next" class="stage0-nav-primary" type="button">Next step</button>
+      </div>
+      <p class="stage0-data-note">Your preview position is saved on this device only. It is separate from completed lesson progress.</p>
     </section>
 
     <!-- Chat -->
@@ -431,5 +491,6 @@
   <script src="js/dictionary.js"></script>
   <script src="js/guided.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/stage0.js"></script>
 </body>
 </html>
