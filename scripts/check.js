@@ -209,3 +209,19 @@ if (!/saveVocabWord\(entry\.ar, entry\.en, entry\.tr \|\| ""\)/.test(read("js/gu
   errors.push("guided phrase saving: selected phrases must be added to the existing vocabulary store");
 }
 if (!read("js/app.js").includes('v.sentence ?')) errors.push("vocabulary list: optional transliteration/example text must be rendered");
+
+
+/* 15. Vocabulary review is local, scheduled, accessible and backed up */
+const reviewApp = read("js/app.js");
+if (!reviewApp.includes('vocabReview: "hiwar_vocab_review"') ||
+    !reviewApp.includes("function getDueVocabulary()") ||
+    !reviewApp.includes("function recordVocabularyReview(") ||
+    !reviewApp.includes("function startVocabularyReview()") ||
+    !reviewApp.includes("function finishVocabularyReview()")) {
+  errors.push("vocabulary review: local scheduling and review flow helpers are required");
+}
+if (!/BACKUP_KEYS = \\[[^\\]]*LS\\.vocabReview/.test(reviewApp)) {
+  errors.push("vocabulary review: review schedule must be included in backup and restore");
+}
+if (!html.includes('id="btn-vocab-review"')) errors.push("index.html: vocabulary review action is missing");
+if (!reviewApp.includes('recordVocabularyReview(item.word, known)')) errors.push("vocabulary review: learner recall rating must update the local schedule");
