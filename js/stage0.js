@@ -75,6 +75,7 @@
       "This activity is not available yet. Its Arabic examples, instructions and answer key must be reviewed before it can be used.";
     byId("stage0-visited").textContent = visited.size + " of " + lesson.lesson_flow.length + " steps explored in preview";
     byId("stage0-prev").disabled = stepIndex === 0;
+    byId("stage0-next").disabled = false;
     byId("stage0-next").textContent = stepIndex === lesson.lesson_flow.length - 1 ? "Finish preview" : "Next step";
     byId("stage0-next").setAttribute("aria-label", stepIndex === lesson.lesson_flow.length - 1 ? "Finish lesson preview" : "Go to next lesson step");
     setStatus("Preview only. Exploring these steps does not count as completing the Arabic lesson.", "warning");
