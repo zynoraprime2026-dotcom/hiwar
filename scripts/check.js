@@ -412,7 +412,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">2.4.9</span>')) {
+if (!html.includes('id="app-version">2.5.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -459,14 +459,27 @@ if (!stage0Player.includes("localStorage.setItem(PROGRESS_KEY") ||
     !stage0Player.includes("visited: [...visited]")) {
   errors.push("Stage 0 player: preview position and explored steps must be saved locally");
 }
+if (!html.includes('role="dialog" aria-modal="true" aria-hidden="true"') ||
+    !html.includes('id="stage0-review-banner"') ||
+    !stage0Player.includes('byId("stage0-player").setAttribute("aria-hidden", "false")') ||
+    !stage0Player.includes('byId("stage0-player").setAttribute("aria-hidden", "true")')) {
+  errors.push("Stage 0 player: preview dialog must expose and restore accessible modal state");
+}
+if (!stage0Player.includes("requiredSlotsSafe") || !stage0Player.includes("flowSafe") ||
+    !stage0Player.includes("safeReadProgress(lesson.lesson_flow.length)")) {
+  errors.push("Stage 0 player: lesson content slots, step structure and saved progress must be validated");
+}
+if (!stage0Player.includes('event.key === "Tab"') || !stage0Player.includes("returnFocus?.isConnected")) {
+  errors.push("Stage 0 player: keyboard focus must stay in the preview and return to its trigger");
+}
 if (!html.includes('id="controls-bar"') ||
     !/\.stage0-player\s*\{/.test(read("css/style.css")) ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "2.4.9" || !read("js/app.js").includes('const APP_VERSION = "2.4.9"') ||
-    !sw.includes('const CACHE = "hiwar-v2.4.9"')) {
-  errors.push("version drift: Stage 0 player release must align package, app and service worker at 2.4.9");
+if (pkg?.version !== "2.5.0" || !read("js/app.js").includes('const APP_VERSION = "2.5.0"') ||
+    !sw.includes('const CACHE = "hiwar-v2.5.0"')) {
+  errors.push("version drift: Stage 0 player release must align package, app and service worker at 2.5.0");
 }
 
 /* Report only after every repository and product regression check has run. */
