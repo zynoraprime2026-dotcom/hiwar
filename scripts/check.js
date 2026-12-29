@@ -359,7 +359,7 @@ for (const slot of stage0?.content_slots || []) {
     errors.push("Stage 0 pilot: required content slot '" + slot.id + "' has an unsafe status");
   }
 }
-if (!stage0?.release_gates?.some((gate) => gate.includes("qualified Arabic educator"))) {
+if (!stage0?.release_gates?.some((gate) => gate.toLowerCase().includes("qualified arabic educator"))) {
   errors.push("Stage 0 pilot: qualified Arabic educator review must be a release gate");
 }
 if (!exists(stage0PacketPath) || !read(stage0PacketPath).includes("NOT APPROVED FOR LEARNER RELEASE")) {
