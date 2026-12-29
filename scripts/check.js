@@ -282,6 +282,19 @@ if (!curriculum?.promotion_rule?.includes("Automated checks never grant editoria
   errors.push("curriculum metadata: the human-approval boundary must be documented");
 }
 
+/* 18. The pilot packet is linked to exactly one scene and stays unreviewed */
+const greetingsScene = curriculum?.scenes?.find((scene) => scene.id === "greetings");
+const pilotPath = "docs/reviews/GREETINGS-PILOT-REVIEW.md";
+if (!exists(pilotPath) || !read(pilotPath).includes("GREETINGS-PILOT-001")) {
+  errors.push("curriculum pilot: the greetings educator review packet must exist and carry its stable ID");
+}
+if (curriculum?.scenes?.filter((scene) => scene.review_packet?.id === "GREETINGS-PILOT-001").length !== 1 ||
+    greetingsScene?.review_packet?.status !== "prepared_for_educator_review" ||
+    greetingsScene?.review_packet?.reviewed !== false ||
+    greetingsScene?.review_packet?.path !== pilotPath) {
+  errors.push("curriculum pilot: exactly the greetings scene must link to an explicitly unreviewed pilot packet");
+}
+
 /* Report after every regression check so late checks cannot be skipped. */
 if (notes.length) {
   console.log("Notes:");
