@@ -42,7 +42,13 @@ function resolveAssetPath(requestUrl) {
   } catch {
     return null;
   }
-  let relative = decodeURIComponent(pathname).replace(/^\/+/, "");
+  let relative;
+  try {
+    relative = decodeURIComponent(pathname).replace(/^\\/+/, "");
+  } catch {
+    // Malformed percent-encoding must not escape the protocol handler.
+    return null;
+  }
   if (relative === "" || relative.endsWith("/")) relative += "index.html";
   const target = path.normalize(path.join(APP_ROOT, relative));
   const root = APP_ROOT.endsWith(path.sep) ? APP_ROOT : APP_ROOT + path.sep;
