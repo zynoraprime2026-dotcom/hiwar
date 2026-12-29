@@ -50,7 +50,8 @@ for (const file of jsonFiles) {
 /* 2. JavaScript syntax */
 const jsFiles = walk("js", (p) => p.endsWith(".js") && !p.includes("vendor"))
   .concat(walk("electron", (p) => p.endsWith(".js")))
-  .concat(walk("scripts", (p) => p.endsWith(".js")));
+  .concat(walk("scripts", (p) => p.endsWith(".js")))
+  .concat(walk("api", (p) => p.endsWith(".js")));
 for (const file of jsFiles) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, file)], { stdio: "pipe" });
