@@ -2,7 +2,7 @@
   "name": "hiwar",
   "productName": "Hiwar",
   "version": "2.4.0",
-  "description": "Hiwar (حوار) — a patient AI tutor for Arabic conversation practice. Runs in the browser, installs as a PWA, and ships as a Windows desktop app.",
+  "description": "Hiwar (حوار) — an independent Arabic-learning and conversation platform developed within HAQQEOUS Technologies.",
   "license": "MIT",
   "author": {
     "name": "Abdul Rahim Abubakar",
