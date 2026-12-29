@@ -205,10 +205,7 @@ if (!appVersion || appVersion !== packageVersion || appVersion !== manifestVersi
 }
 
 /* 14. Guided phrase saving must reuse existing vocabulary storage safely */
-if (!read("js/guided.js").includes("saveVocabWord(entry.ar, entry.en, entry.tr || \"\" )".replace(" \"", "\""))) {
-  // Keep this check semantic rather than depending on exact whitespace.
-  if (!/saveVocabWord\(entry\.ar, entry\.en, entry\.tr \|\| ""\)/.test(read("js/guided.js"))) {
-    errors.push("guided phrase saving: selected phrases must be added to the existing vocabulary store");
-  }
+if (!/saveVocabWord\(entry\.ar, entry\.en, entry\.tr \|\| ""\)/.test(read("js/guided.js"))) {
+  errors.push("guided phrase saving: selected phrases must be added to the existing vocabulary store");
 }
 if (!read("js/app.js").includes('v.sentence ?')) errors.push("vocabulary list: optional transliteration/example text must be rendered");
