@@ -224,13 +224,13 @@ if (!reviewApp.includes('recordVocabularyReview(item.word, known)')) errors.push
 const guidedSource = read("js/guided.js");
 const auditDoc = read("docs/LESSON-CONTENT-AUDIT.md");
 const metaStart = guidedSource.indexOf("const SCENE_META = {");
-const metaEnd = guidedSource.indexOf("\\n};", metaStart);
+const metaEnd = guidedSource.indexOf("\n};", metaStart);
 const metaBlock = metaStart >= 0 && metaEnd > metaStart ? guidedSource.slice(metaStart, metaEnd) : "";
-const sceneKeys = [...metaBlock.matchAll(/^\\s{2}(\\w+): \\{ label:/gm)].map((match) => match[1]);
-if (sceneKeys.length !== 21 || sceneKeys.some((key) => !auditDoc.includes("`" + key + "`"))) {
+const sceneKeys = [...metaBlock.matchAll(/^\s{2}(\w+): \{ label:/gm)].map((match) => match[1]);
+if (sceneKeys.length !== 21 || sceneKeys.some((key) => !auditDoc.includes("\`" + key + "\`"))) {
   errors.push("lesson content audit: document must cover every current guided scene");
 }
-if (!guidedSource.includes('guided-safety-note') ||
+if (!guidedSource.includes("guided-safety-note") ||
     !guidedSource.includes('guided.scenario === "pharmacy" || guided.scenario === "doctor"')) {
   errors.push("health role-play: pharmacy and doctor scenes must show a clear medical disclaimer");
 }
