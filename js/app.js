@@ -19,6 +19,7 @@ const LS = {
   vocab: "hiwar_vocab",
   goal: "hiwar_goal",
   learningPath: "hiwar_learning_path",
+  reflections: "hiwar_lesson_reflections",
 };
 
 const state = {
@@ -157,6 +158,29 @@ function recordGuidedCompletion(sceneKey) {
     saveLS(LS.learningPath, progress);
   }
   renderLearningPath();
+}
+
+function getGuidedReflections() {
+  const saved = loadLS(LS.reflections, {});
+  if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+  const allowed = new Set(["confident", "practise", "review"]);
+  return Object.fromEntries(Object.entries(saved).filter(([key, value]) =>
+    SCENARIOS[key] && window.HiwarGuided?.scenes?.[key] &&
+    value && allowed.has(value.rating) && typeof value.updatedAt === "string"
+  ));
+}
+
+function getGuidedReflection(sceneKey) {
+  if (!SCENARIOS[sceneKey]) return null;
+  return getGuidedReflections()[sceneKey]?.rating || null;
+}
+
+function recordGuidedReflection(sceneKey, rating) {
+  if (!SCENARIOS[sceneKey] || !window.HiwarGuided?.scenes?.[sceneKey] ||
+      !["confident", "practise", "review"].includes(rating)) return;
+  const reflections = getGuidedReflections();
+  reflections[sceneKey] = { rating, updatedAt: new Date().toISOString() };
+  saveLS(LS.reflections, reflections);
 }
 
 function renderLearningPath() {
@@ -1292,7 +1316,7 @@ function saveSettingsFromModal() {
 }
 
 /* ---------------- Backup & restore ---------------- */
-const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal, LS.learningPath];
+const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal, LS.learningPath, LS.reflections];
 
 function setDataStatus(text) {
   const el = $("data-status");
