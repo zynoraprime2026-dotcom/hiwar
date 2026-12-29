@@ -179,3 +179,17 @@ if (!html.includes('id="learning-path-next"')) errors.push("index.html: learning
 if (!pathGuided.includes("recordGuidedCompletion(guided.scenario)")) errors.push("js/guided.js: completed guided scenes must update local learning progress");
 if (!/hiwar_learning_path/.test(pathApp)) errors.push("js/app.js: learning path must use its own local progress key");
 if (!/BACKUP_KEYS = \[[^\]]*LS\.learningPath/.test(pathApp)) errors.push("js/app.js: learning path progress must be included in backup and restore");
+
+/* 12. Lesson reflections are optional, local-only and included in backup/restore */
+if (!/function getGuidedReflections\(\)/.test(pathApp) ||
+    !/function recordGuidedReflection\(/.test(pathApp) ||
+    !/hiwar_lesson_reflections/.test(pathApp)) {
+  errors.push("lesson reflections: local read/write helpers and storage key are required");
+}
+if (!/LS\.reflections/.test(pathApp.match(/const BACKUP_KEYS = \[[^\]]*\]/)?.[0] || "")) {
+  errors.push("lesson reflections: must be included in backup and restore");
+}
+if (!pathGuided.includes("recordGuidedReflection(guided.scenario, value)") ||
+    !pathGuided.includes("aria-pressed")) {
+  errors.push("guided lesson finish: learner reflection controls and accessible selected state are required");
+}
