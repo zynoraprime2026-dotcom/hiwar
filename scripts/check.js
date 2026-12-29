@@ -472,6 +472,12 @@ if (!stage0Player.includes("requiredSlotsSafe") || !stage0Player.includes("flowS
 if (!stage0Player.includes('event.key === "Tab"') || !stage0Player.includes("returnFocus?.isConnected")) {
   errors.push("Stage 0 player: keyboard focus must stay in the preview and return to its trigger");
 }
+if (!html.includes('id="app-header"') || !stage0Player.includes('"app-header"')) {
+  errors.push("Stage 0 player: modal background must be visually isolated while the preview is open");
+}
+if (stage0?.lesson_flow?.some((step) => !i18nSource.includes('"' + step.title + '"'))) {
+  errors.push("Stage 0 player: dynamic lesson step titles must have Arabic interface translations");
+}
 if (!html.includes('id="controls-bar"') ||
     !/\.stage0-player\s*\{/.test(read("css/style.css")) ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
