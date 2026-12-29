@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "2.4.0";
+const APP_VERSION = "2.4.1";
 
 const LS = {
   settings: "hiwar_settings",
@@ -90,6 +90,17 @@ function loadSettings() {
   if (s) Object.assign(state.settings, s);
 }
 function saveSettings() { saveLS(LS.settings, state.settings); }
+
+/* Keep the first-run choices and the main controls in sync. A returning
+   learner may have changed level or goal since the welcome dialog was shown. */
+function syncWelcomePreferences() {
+  document.querySelectorAll("#welcome-level button").forEach((button) => {
+    button.classList.toggle("on", button.dataset.level === state.level);
+  });
+  document.querySelectorAll("#welcome-goal button").forEach((button) => {
+    button.classList.toggle("on", Number(button.dataset.goal) === state.settings.goal);
+  });
+}
 
 function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -1231,6 +1242,7 @@ function saveSettingsFromModal() {
   state.settings.tts = $("set-tts").checked;
   saveSettings();
   renderGoalChip();
+  syncWelcomePreferences();
   closeModal("modal-settings");
 }
 
@@ -1367,6 +1379,7 @@ async function init() {
       x.classList.toggle("active", x.dataset.level === state.level)
     );
   }
+  syncWelcomePreferences();
   renderStreak();
   renderGoalChip();
 
@@ -1497,6 +1510,7 @@ if (window.HiwarI18n) {
       b.classList.add("active");
       state.level = b.dataset.level;
       saveLS("hiwar_level", state.level);
+      syncWelcomePreferences();
     })
   );
   $("dialect-select").addEventListener("change", (e) => {
@@ -1562,6 +1576,7 @@ if (window.HiwarI18n) {
         x.classList.toggle("active", x.dataset.level === state.level)
       );
       saveLS("hiwar_level", state.level);
+      syncWelcomePreferences();
     })
   );
   document.querySelectorAll("#welcome-goal button").forEach((b) =>
@@ -1570,6 +1585,7 @@ if (window.HiwarI18n) {
       document.querySelectorAll("#welcome-goal button").forEach((x) => x.classList.toggle("on", x === b));
       saveSettings();
       renderGoalChip();
+      syncWelcomePreferences();
     })
   );
 
