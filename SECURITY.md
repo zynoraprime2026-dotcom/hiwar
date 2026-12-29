@@ -40,7 +40,9 @@ being exposed in the browser.
 - `vercel.json` sets security-related response headers and a microphone permissions
   policy.
 - The service worker does not cache cross-origin responses.
-- The shared tutor endpoint limits message count, message length and output tokens.
+- The shared tutor endpoint validates the required system prompt, rejects oversized message arrays, bounds retained history and per-message length, and caps output tokens.
+- Each upstream AI-provider attempt has a 15-second timeout; transient 429/503 responses receive one bounded retry.
+- Automated tests cover tutor request validation, prompt preservation, limits, safe provider errors and retry behaviour. CI runs these tests alongside repository checks and a static-site smoke test.
 
 ## Important operational limitation
 
