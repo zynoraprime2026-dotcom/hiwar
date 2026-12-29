@@ -1,14 +1,13 @@
 {
   "name": "hiwar",
   "productName": "Hiwar",
-  "version": "2.4.6",
+  "version": "2.4.7",
   "description": "Hiwar (حوار) — an independent Arabic-learning and conversation platform developed within HAQQEOUS Technologies.",
   "license": "MIT",
   "author": {
     "name": "Abdul Rahim Abubakar",
     "email": "zynoraprime2026@gmail.com"
   },
-  "homepage": "https://hiwar-zynora1.vercel.app/",
   "repository": {
     "type": "git",
     "url": "https://github.com/zynoraprime2026-dotcom/hiwar.git"
