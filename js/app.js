@@ -1711,6 +1711,38 @@ if (window.HiwarI18n) {
     $("scenario-select").value = scene;
     startGuidedMode();
   });
+
+  // Six-pillar shortcuts deliberately route only to existing, working features.
+  document.querySelectorAll("[data-learning-pillar]").forEach((button) => {
+    button.addEventListener("click", () => {
+      switch (button.dataset.learningPillar) {
+        case "learn":
+          $("learning-path-next").click();
+          break;
+        case "listen":
+          document.querySelector('.mode-btn[data-mode="repeat"]')?.click();
+          requestAnimationFrame(() => $("btn-repeat-play")?.focus());
+          break;
+        case "speak":
+          document.querySelector('.mode-btn[data-mode="chat"]')?.click();
+          $("btn-mic")?.focus();
+          showToast("Tap the microphone to speak. Availability depends on your browser.");
+          break;
+        case "understand":
+          openDictionary();
+          $("dict-search")?.focus();
+          break;
+        case "practise":
+          startGuidedMode();
+          break;
+        case "improve":
+          showStudyLists();
+          renderStudyLists();
+          openModal("modal-study");
+          break;
+      }
+    });
+  });
   $("scenario-select").addEventListener("change", (e) => {
     state.scenario = e.target.value;
     if (window.HiwarGuided && window.HiwarGuided.isActive()) window.HiwarGuided.start(state.scenario);
