@@ -483,9 +483,32 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "2.5.0" || !read("js/app.js").includes('const APP_VERSION = "2.5.0"') ||
-    !sw.includes('const CACHE = "hiwar-v2.5.0"')) {
-  errors.push("version drift: Stage 0 player release must align package, app and service worker at 2.5.0");
+if (pkg?.version !== "2.6.0" || !read("js/app.js").includes('const APP_VERSION = "2.6.0"') ||
+    !sw.includes('const CACHE = "hiwar-v2.6.0"') ||
+    !html.includes('id="app-version">2.6.0</span>')) {
+  errors.push("version drift: exercise engine release must align package, app, page and service worker at 2.6.0");
+}
+
+/* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
+const exerciseSrc = read("js/exercises.js");
+const exerciseTests = read("tests/exercises.test.js");
+if (!html.includes('<script src="js/exercises.js"></script>') ||
+    !sw.includes('"./js/exercises.js"')) {
+  errors.push("exercise engine: browser script must load and be included in the offline app shell");
+}
+for (const type of ['"recognition"', '"matching"', '"sorting"']) {
+  if (!exerciseSrc.includes(type)) errors.push("exercise engine: missing supported type " + type);
+}
+for (const capability of ["function createSession(", "function submitAnswer(", "function requestHint(", "function getProgress("]) {
+  if (!exerciseSrc.includes(capability)) errors.push("exercise engine: missing " + capability);
+}
+if (!exerciseTests.includes("neutral") || !exerciseTests.includes("retries") ||
+    !exerciseTests.includes("hints") || !exerciseTests.includes("sorting")) {
+  errors.push("exercise engine: neutral automated tests must cover retries, hints and supported activity mechanics");
+}
+if (!stage0Player.includes('data.content_status !== "draft_structure_only"') ||
+    !stage0Player.includes('data.publication?.enabled !== false')) {
+  errors.push("exercise engine: Stage 0 must continue to keep unreviewed content unpublished");
 }
 
 /* Report only after every repository and product regression check has run. */
