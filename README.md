@@ -28,10 +28,12 @@ Hiwar's serverless tutor endpoint and then to the configured AI provider.
 
 ## Why it exists
 
-Private tutors cost money, apps want subscriptions, and most people learning Arabic
-have nobody to practise with. Hiwar closes that gap: it runs on a phone, a laptop or a
-Windows desktop, and it works with a free AI key. It is developed as an accessible learning service, with a commitment to useful,
-affordable practice and a learning experience that can grow responsibly.
+Private tutors cost money, apps want subscriptions, and many people learning Arabic
+have nobody to practise with. Hiwar aims to close that gap: it runs on a phone, a laptop
+or a Windows desktop, and offers guided practice without an account or personal AI key.
+When the shared tutor is enabled, learners can also practise with AI. It is developed
+as an accessible learning service, with a commitment to useful, affordable practice
+and a learning experience that can grow responsibly.
 
 ## Product home and independence
 
@@ -101,9 +103,10 @@ Vercel serves `index.html` and the assets as they are.
    It is free and there is nothing to set up.
 4. Pick a scene and level, then speak or type in Arabic.
 
-There is no key, no sign-up and no settings screen for providers. The tutor is a small
-serverless endpoint that keeps one key on the server; see *Deploy the web app* if you are
-running your own copy.
+You do not need to supply a personal API key or create an account to use guided practice.
+The shared AI tutor is available when the deployment has a provider configured. Learners
+who choose to configure a personal provider can do so in Settings; see *Deploy the web app*
+if you are running your own copy.
 
 ## Install
 
