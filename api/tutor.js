@@ -90,7 +90,17 @@ function buildProviders() {
 // these values are not a durable per-IP or global spending limit. Configure
 // provider-side budgets until a shared persistent limiter is introduced.
 const perIp = new Map();
+const MAX_TRACKED_IPS = 5000;
+const DEFAULT_PER_IP_LIMIT = 40;
+const DEFAULT_TOTAL_LIMIT = 1500;
+const MAX_DAILY_LIMIT = 1000000;
 const global = { day: "", count: 0 };
+
+function positiveLimit(value, fallback) {
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed < 1) return fallback;
+  return Math.min(parsed, MAX_DAILY_LIMIT);
+}
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -106,9 +116,22 @@ function rollDay() {
 }
 
 function clientIp(req) {
-  const fwd = req.headers["x-forwarded-for"];
-  if (typeof fwd === "string" && fwd.length) return fwd.split(",")[0].trim();
-  return req.socket?.remoteAddress || "unknown";
+  const fwd = req.headers?.["x-forwarded-for"];
+  const candidate = typeof fwd === "string" && fwd.length
+    ? fwd.split(",")[0].trim()
+    : req.socket?.remoteAddress || "unknown";
+  // Keep attacker-controlled header values from creating arbitrarily large
+  // Map keys. This remains best-effort and is not an identity mechanism.
+  return String(candidate || "unknown").slice(0, 64);
+}
+
+function recordIpUsage(ip, used) {
+  // Bound memory growth if callers rotate or spoof forwarded addresses.
+  if (!perIp.has(ip) && perIp.size >= MAX_TRACKED_IPS) {
+    const oldest = perIp.keys().next().value;
+    if (oldest !== undefined) perIp.delete(oldest);
+  }
+  perIp.set(ip, used + 1);
 }
 
 function cleanMessages(input) {
@@ -211,8 +234,8 @@ module.exports = async function handler(req, res) {
   }
 
   const providers = buildProviders();
-  const perIpLimit = Number(process.env.TUTOR_DAILY_PER_IP || 40);
-  const totalLimit = Number(process.env.TUTOR_DAILY_TOTAL || 1500);
+  const perIpLimit = positiveLimit(process.env.TUTOR_DAILY_PER_IP, DEFAULT_PER_IP_LIMIT);
+  const totalLimit = positiveLimit(process.env.TUTOR_DAILY_TOTAL, DEFAULT_TOTAL_LIMIT);
 
   // GET is the availability probe the app uses at boot.
   if (req.method === "GET") {
@@ -262,7 +285,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "bad_request", message: "No messages were sent." });
   }
 
-  perIp.set(ip, used + 1);
+  recordIpUsage(ip, used);
   global.count += 1;
 
   const requestedTokens = Number(body.max_tokens);
