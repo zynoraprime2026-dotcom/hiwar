@@ -112,13 +112,16 @@ function clientIp(req) {
 }
 
 function cleanMessages(input) {
-  if (!Array.isArray(input)) return null;
+  // Reject oversized arrays before traversing them. The tutor only needs a
+  // system prompt plus the latest 13 conversation turns.
+  if (!Array.isArray(input) || input.length > 100) return null;
 
   // The app sends its tutor instructions as the first system message. Keep
   // that message: dropping it makes the shared tutor ignore Hiwar's required
   // Arabic / transliteration / English / feedback response format.
   const system = input.find((m) => m && typeof m === "object" && m.role === "system");
-  const systemContent = String(system?.content ?? "").slice(0, 6000).trim();
+  if (typeof system?.content !== "string") return null;
+  const systemContent = system.content.slice(0, 6000).trim();
   if (!systemContent) return null;
 
   const conversation = [];
@@ -126,7 +129,8 @@ function cleanMessages(input) {
     if (!m || typeof m !== "object") continue;
     const role = m.role === "assistant" ? "assistant" : m.role === "user" ? "user" : null;
     if (!role) continue;
-    const content = String(m.content ?? "").slice(0, MAX_CHARS_PER_MESSAGE);
+    if (typeof m.content !== "string") continue;
+    const content = m.content.slice(0, MAX_CHARS_PER_MESSAGE);
     if (!content.trim()) continue;
     conversation.push({ role, content });
   }
@@ -261,8 +265,14 @@ module.exports = async function handler(req, res) {
   perIp.set(ip, used + 1);
   global.count += 1;
 
-  const maxTokens = Math.min(Number(body.max_tokens) || 400, MAX_TOKENS);
-  const temperature = Math.min(Math.max(Number(body.temperature) || 0.8, 0), 1.2);
+  const requestedTokens = Number(body.max_tokens);
+  const maxTokens = Number.isFinite(requestedTokens) && requestedTokens > 0
+    ? Math.min(Math.floor(requestedTokens), MAX_TOKENS)
+    : 400;
+  const requestedTemperature = Number(body.temperature);
+  const temperature = Number.isFinite(requestedTemperature)
+    ? Math.min(Math.max(requestedTemperature, 0), 1.2)
+    : 0.8;
 
   let attempts = 0;
   let lastStatus = 0;
