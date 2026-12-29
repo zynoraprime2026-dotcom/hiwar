@@ -295,20 +295,6 @@ if (curriculum?.scenes?.filter((scene) => scene.review_packet?.id === "GREETINGS
   errors.push("curriculum pilot: exactly the greetings scene must link to an explicitly unreviewed pilot packet");
 }
 
-/* Report after every regression check so late checks cannot be skipped. */
-if (notes.length) {
-  console.log("Notes:");
-  for (const note of notes) console.log("  • " + note);
-}
-if (errors.length) {
-  console.error(`\n✖ ${errors.length} problem(s) found:\n`);
-  for (const err of errors) console.error("  • " + err);
-  process.exit(1);
-}
-console.log(
-  `✔ Hiwar checks passed — ${jsFiles.length} scripts, ${refs.length} references, ` +
-    `${swAssets.length} precached assets, version ${pkg?.version || "?"}`
-);
 
 /* 19. Public-facing product identity and visual theme stay consistent. */
 if (!html.includes("Hiwar (حوار) — Arabic Learning &amp; Conversation") &&
@@ -328,4 +314,47 @@ if (!read("css/style.css").includes("--bg: #FBF9F4") ||
     !read("css/style.css").includes("--accent: #126E65")) {
   errors.push("visual theme: Hiwar light neutral and green design tokens are required");
 }
+
+/* 20. Privacy, AI disclosure and provider identity must not contradict actual data flows. */
+const tutorSource = read("api/tutor.js");
+const i18nSource = read("js/i18n.js");
+for (const misleading of ["nothing uploaded", "Free, private, works offline"]) {
+  if (html.toLowerCase().includes(misleading.toLowerCase())) {
+    errors.push("privacy disclosure: remove misleading claim '" + misleading + "'");
+  }
+}
+if (!/your messages are sent to Hiwar/.test(html)) {
+  errors.push("privacy disclosure: welcome screen must explain that AI messages leave the device");
+}
+if (!/configured AI provider/.test(html)) {
+  errors.push("privacy disclosure: welcome screen must identify external AI-provider processing");
+}
+if (tutorSource.includes("hiwar-zynora1.vercel.app")) {
+  errors.push("AI provider metadata: stale Zynora preview URL must not be used as OpenRouter referrer");
+}
+if (!tutorSource.includes('process.env.HIWAR_PUBLIC_URL || "https://github.com/zynoraprime2026-dotcom/hiwar"')) {
+  errors.push("AI provider metadata: use the configured Hiwar public URL or stable repository fallback");
+}
+if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") ||
+    !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
+  errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
+}
+if (!html.includes('id="app-version">2.4.8</span>')) {
+  errors.push("index.html: fallback version label must match the current release");
+}
+
+/* Report only after every repository and product regression check has run. */
+if (notes.length) {
+  console.log("Notes:");
+  for (const note of notes) console.log("  • " + note);
+}
+if (errors.length) {
+  console.error(`\n✖ ${errors.length} problem(s) found:\n`);
+  for (const err of errors) console.error("  • " + err);
+  process.exit(1);
+}
+console.log(
+  `✔ Hiwar checks passed — ${jsFiles.length} scripts, ${refs.length} references, ` +
+    `${swAssets.length} precached assets, version ${pkg?.version || "?"}`
+);
 
