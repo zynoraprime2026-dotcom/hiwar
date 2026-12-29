@@ -137,3 +137,24 @@ Use a review status such as **draft**, **language-reviewed**, **specialist-revie
 **Current decision: editorial review required; not approved as a validated Arabic curriculum.**
 
 The current guided scenes are useful starter conversation practice. They should not yet be marketed as a complete, level-calibrated Arabic curriculum. The technical team can improve structure and learner experience, but Arabic correctness and pedagogical approval must come from qualified human reviewers.
+
+
+## 8. Structured curriculum metadata scaffold
+
+**Implemented on the working branch:** `docs/lesson-curriculum.json` now contains a versioned metadata record for each of the 21 current guided scenes.
+
+Each record carries the existing scene identity, level and goal; draft outcomes inferred only from that existing goal; empty vocabulary, grammar/function, prerequisite and skill-objective arrays; an explicitly unassessed dialect/register field; provenance placeholders; and a pending educator-review record.
+
+Important interpretation:
+
+- Draft outcomes are planning prompts, not verified learning outcomes.
+- Empty vocabulary/grammar/prerequisite arrays mean **not yet mapped or reviewed**, not that a lesson has no relevant language content.
+- Dialect/register remains unassessed; no dialect or register is inferred from the dialogue.
+- No author, reviewer, qualification, review date or approval scope is fabricated.
+- Pharmacy and doctor outcomes are deliberately framed around language for asking questions and clarification, not medical decision-making.
+- The schema defines review states and requires human reviewer/date evidence before a scene can be recorded as language-reviewed, specialist-reviewed or approved for release. Release approval additionally requires a stated approval scope.
+- Automated repository checks validate completeness and the evidence gate only. They do not perform or confer Arabic, pedagogical, religious, clinical or other specialist approval.
+
+The repository checker now parses this JSON and verifies that its 21 scene IDs match the current guided scene metadata exactly. It also checks that the review state remains pending and that unreviewed records do not contain reviewer or approval claims.
+
+This is a technical metadata foundation. It does not change the existing Arabic conversation text or make the current lessons a validated curriculum.
