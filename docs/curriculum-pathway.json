@@ -42,7 +42,7 @@
     "existing_scene_mapped": "An existing guided scene is linked as a practice activity; the scene is not thereby validated.",
     "review_required": "The unit or linked scene must remain gated until the named qualified review is completed."
   },
-  "review_policy": "All draft outcomes, Arabic text, vocabulary, grammar explanations, transliteration, audio and register labels require qualified Arabic educator review. Health-related content also requires health-professional review; religiously situated content may require appropriate scholarly review. No status is promoted automatically.",
+  "review_policy": "All draft outcomes, Arabic text, vocabulary, grammar explanations, transliteration, audio and register labels require qualified Arabic educator review. Health-related content also requires health-professional review; religiously situated content may require appropriate scholarly review. No status is promoted automatically. Automated checks validate structure and mappings only; they never approve language or specialist content.",
   "assessment_policy": "Use low-stakes formative checks: recognition, supported production, comprehension, interaction and spaced retrieval. Do not label learners proficient or fluent from completion counts, multiple-choice answers or transcript similarity alone.",
   "dialect_policy": "Default planned foundation track is Modern Standard Arabic (MSA), subject to educator confirmation. Spoken dialect tracks must be separate, explicitly named by region and reviewed; do not silently mix dialects.",
   "stages": [
