@@ -1,11 +1,16 @@
 # Hiwar — حوار
 
-**A patient AI tutor for Arabic conversation, free for the Ummah.**
+**A patient Arabic-learning and conversation platform, developed within HAQQEOUS Technologies.**
 
-Hiwar (حوار, "dialogue") gives every learner a judgment-free place to *speak* Arabic
-out loud: you talk, a warm tutor answers in Arabic, corrects you gently, and keeps the
-conversation moving. No account, no server, no tracking. Your practice stays on your
-own device.
+Hiwar (حوار, "dialogue") gives every learner a judgment-free place to learn and *speak*
+Arabic: guided lessons, conversation practice, listening, vocabulary and gentle feedback.
+Hiwar is an independently developed product in the HAQQEOUS Technologies ecosystem.
+It has its own product identity, codebase and learning roadmap; it does not depend on
+HAQQEOUS AI or IKN to operate.
+
+No learner account is required. Practice progress and chat history are stored locally
+on the learner's device. When the shared AI tutor is used, the conversation is sent to
+Hiwar's serverless tutor endpoint and then to the configured AI provider.
 
 [**Open Hiwar in the browser**](https://hiwar-zynora1.vercel.app/) ·
 [**Download the Windows app**](https://github.com/zynoraprime2026-dotcom/hiwar/releases/latest) ·
@@ -25,8 +30,15 @@ own device.
 
 Private tutors cost money, apps want subscriptions, and most people learning Arabic
 have nobody to practise with. Hiwar closes that gap: it runs on a phone, a laptop or a
-Windows desktop, and it works with a free AI key. It is built as a service to the
-Ummah — free to use, free to copy, free to improve.
+Windows desktop, and it works with a free AI key. It is developed as an accessible learning service, with a commitment to useful,
+affordable practice and a learning experience that can grow responsibly.
+
+## Product home and independence
+
+Hiwar is part of **HAQQEOUS Technologies**. Its Arabic-learning experience, application
+code, curriculum, AI tutor integration and release process are maintained as a distinct
+product. Future integrations with HAQQEOUS AI or IKN must use explicit, documented
+interfaces and must not make Hiwar dependent on those products for core operation.
 
 ## What it does
 
@@ -164,9 +176,11 @@ sw.js               offline cache and navigation fallback
 
 ## Privacy
 
-No accounts, no analytics, no tracking. Streak, vocabulary, corrections and chat history
-live in `localStorage` on your device. The only outbound request is the conversation itself,
-which goes to the tutor endpoint and is not stored there. See [SECURITY.md](SECURITY.md).
+No learner accounts, analytics or advertising trackers are used by the app. Streak,
+vocabulary, corrections and chat history live in `localStorage` on your device. When
+you use the shared AI tutor, the conversation is sent to Hiwar's serverless endpoint
+and forwarded to its configured AI provider; provider-side processing and retention
+are governed by that provider's policies. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
