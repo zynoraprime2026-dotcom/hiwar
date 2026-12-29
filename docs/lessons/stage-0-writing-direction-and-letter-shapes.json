@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "product": "Hiwar",
+  "lesson_id": "stage-0-writing-direction-and-letter-shapes",
+  "pathway_unit_id": "arabic-direction-and-shapes",
+  "title": "Arabic Writing Direction and Letter Shapes",
+  "level": "pre-beginner",
+  "content_status": "draft_structure_only",
+  "publication": {
+    "enabled": false,
+    "reason": "Arabic letter examples and instructional wording require qualified Arabic educator review before learner release."
+  },
+  "language_policy": {
+    "planned_track": "Modern Standard Arabic foundation",
+    "approval_status": "pending_arabic_educator_confirmation",
+    "dialect_mixing_allowed": false
+  },
+  "learning_outcomes": [
+    {
+      "id": "outcome-1",
+      "text": "Recognise that Arabic is written from right to left.",
+      "status": "draft_requires_review"
+    },
+    {
+      "id": "outcome-2",
+      "text": "Notice that a letter's written form may vary with its position in a word.",
+      "status": "draft_requires_review"
+    },
+    {
+      "id": "outcome-3",
+      "text": "Distinguish selected educator-approved letter forms in a simple recognition task.",
+      "status": "draft_requires_review"
+    }
+  ],
+  "prerequisites": [],
+  "estimated_minutes": {
+    "minimum": 10,
+    "maximum": 15,
+    "status": "planning_estimate"
+  },
+  "lesson_flow": [
+    {
+      "id": "orientation",
+      "type": "concept_introduction",
+      "title": "Discover the writing direction",
+      "purpose": "Introduce the right-to-left direction using a clear visual demonstration.",
+      "content_slot": "direction_explanation",
+      "learner_action": "Follow a visual guide from the right side toward the left.",
+      "completion_evidence": "Learner completes a direction-selection check."
+    },
+    {
+      "id": "shape-noticing",
+      "type": "guided_observation",
+      "title": "Notice letter shapes",
+      "purpose": "Help learners observe that written letter forms can change according to position.",
+      "content_slot": "educator_reviewed_shape_examples",
+      "learner_action": "Compare a small set of approved examples and notice similarities and differences.",
+      "completion_evidence": "Learner identifies a matching form in a supported comparison."
+    },
+    {
+      "id": "recognition",
+      "type": "recognition_practice",
+      "title": "Match the forms",
+      "purpose": "Practise recognition without requiring unsupported production.",
+      "content_slot": "reviewed_recognition_items",
+      "learner_action": "Select the form that matches the educator-provided model.",
+      "completion_evidence": "Correct selections and learner-requested hints are recorded locally."
+    },
+    {
+      "id": "sorting",
+      "type": "classification_practice",
+      "title": "Sort what you notice",
+      "purpose": "Reinforce visual discrimination with a small, carefully sequenced set.",
+      "content_slot": "reviewed_sorting_items",
+      "learner_action": "Group example cards according to the reviewed task instruction.",
+      "completion_evidence": "Learner completes or retries the classification task."
+    },
+    {
+      "id": "reflection",
+      "type": "learner_reflection",
+      "title": "Reflect and review",
+      "purpose": "Encourage confidence-aware reflection rather than a proficiency claim.",
+      "content_slot": "reflection_prompts",
+      "learner_action": "Choose whether the direction and shape idea feels new, developing or comfortable.",
+      "completion_evidence": "Reflection is saved on the learner's device."
+    }
+  ],
+  "content_slots": [
+    {
+      "id": "direction_explanation",
+      "required": true,
+      "status": "empty_pending_review",
+      "expected_format": "short explanation plus right-to-left visual"
+    },
+    {
+      "id": "educator_reviewed_shape_examples",
+      "required": true,
+      "status": "empty_pending_review",
+      "expected_format": "small set of letter-form examples with positional labels and source notes"
+    },
+    {
+      "id": "reviewed_recognition_items",
+      "required": true,
+      "status": "empty_pending_review",
+      "expected_format": "model-to-form matching items with verified answer keys"
+    },
+    {
+      "id": "reviewed_sorting_items",
+      "required": true,
+      "status": "empty_pending_review",
+      "expected_format": "classification items with verified instructions and answer keys"
+    },
+    {
+      "id": "reflection_prompts",
+      "required": true,
+      "status": "draft_requires_review",
+      "expected_format": "neutral learner self-reflection prompts"
+    }
+  ],
+  "progress_policy": {
+    "storage": "local_device_only",
+    "completion_rule": "Completion means the learner attempted the required activities; it does not establish reading proficiency.",
+    "retries_allowed": true,
+    "hints_allowed": true,
+    "assessment": "formative_recognition_only",
+    "no_pronunciation_score": true
+  },
+  "accessibility": {
+    "keyboard_operable": true,
+    "screen_reader_labels_required": true,
+    "do_not_rely_on_colour_alone": true,
+    "support_zoom_and_small_screens": true,
+    "audio_not_required_for_this_lesson": true
+  },
+  "release_gates": [
+    "Qualified Arabic educator confirms the lesson sequence and learning outcomes.",
+    "Every Arabic example, positional label, explanation and answer key is reviewed.",
+    "The right-to-left visual behaviour is checked on desktop and mobile.",
+    "Learner instructions and accessibility labels are reviewed.",
+    "A beginner usability test is completed and documented."
+  ],
+  "review_record": {
+    "status": "not_reviewed",
+    "reviewer_name": null,
+    "reviewed_at": null,
+    "approval_scope": null
+  },
+  "implementation_note": "This file defines a lesson structure and content contract only. It does not contain approved Arabic teaching content and must not be published as a completed lesson."
+}
