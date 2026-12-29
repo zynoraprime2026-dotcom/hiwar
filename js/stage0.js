@@ -8,7 +8,7 @@
   const LESSON_URL = "./docs/lessons/stage-0-writing-direction-and-letter-shapes.json";
   const PROGRESS_KEY = "hiwar_stage0_preview_v1";
   const HIDE_WHEN_OPEN = [
-    "controls-bar", "learning-path", "stage0-launch", "learning-pillars",
+    "app-header", "controls-bar", "learning-path", "stage0-launch", "learning-pillars",
     "chat", "repeat-panel", "dict-panel", "composer"
   ];
   let lesson = null;
