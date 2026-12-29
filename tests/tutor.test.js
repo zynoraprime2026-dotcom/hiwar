@@ -118,6 +118,28 @@ test("POST rejects excessively large message arrays before contacting a provider
   }
 });
 
+
+test("POST retries one transient provider response before succeeding", async () => {
+  const originalFetch = global.fetch;
+  let calls = 0;
+  global.fetch = async () => {
+    calls += 1;
+    if (calls === 1) return new Response("temporarily busy", { status: 503 });
+    return jsonResponse({ choices: [{ message: { content: "مرحباً" } }] });
+  };
+  try {
+    const res = responseRecorder();
+    await handler(request("POST", {
+      messages: [{ role: "system", content: "You are Hiwar." }, { role: "user", content: "Hello" }],
+    }), res);
+    assert.equal(calls, 2);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.choices[0].message.content, "مرحباً");
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
 test("upstream failures return a generic message without leaking provider details", async () => {
   const originalFetch = global.fetch;
   global.fetch = async () => new Response("private provider diagnostic", { status: 500 });
