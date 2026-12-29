@@ -309,3 +309,23 @@ console.log(
   `✔ Hiwar checks passed — ${jsFiles.length} scripts, ${refs.length} references, ` +
     `${swAssets.length} precached assets, version ${pkg?.version || "?"}`
 );
+
+/* 19. Public-facing product identity and visual theme stay consistent. */
+if (!html.includes("Hiwar (حوار) — Arabic Learning &amp; Conversation") &&
+    !html.includes("Hiwar (حوار) — Arabic Learning & Conversation")) {
+  errors.push("branding: page title must describe Hiwar as an Arabic learning and conversation platform");
+}
+if (!html.includes("By HAQQEOUS Technologies") || !html.includes("brand-attribution")) {
+  errors.push("branding: visible HAQQEOUS Technologies attribution is required");
+}
+if (html.includes("hiwar-zynora1.vercel.app")) {
+  errors.push("branding: stale Zynora-branded Vercel URL must not remain in public page metadata");
+}
+if (!html.includes('name="color-scheme" content="light"')) {
+  errors.push("branding: the default page theme must be light");
+}
+if (!read("css/style.css").includes("--bg: #FBF9F4") ||
+    !read("css/style.css").includes("--accent: #126E65")) {
+  errors.push("visual theme: Hiwar light neutral and green design tokens are required");
+}
+
