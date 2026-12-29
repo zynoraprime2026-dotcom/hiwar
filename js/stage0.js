@@ -16,14 +16,19 @@
   let visited = new Set();
   let previousVisibility = new Map();
   let playerOpen = false;
+  let returnFocus = null;
+
+  const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])";
 
   const byId = (id) => document.getElementById(id);
 
-  function safeReadProgress() {
+  function safeReadProgress(totalSteps = 5) {
     try {
       const value = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
-      if (Number.isInteger(value.stepIndex) && value.stepIndex >= 0) stepIndex = value.stepIndex;
-      if (Array.isArray(value.visited)) visited = new Set(value.visited.filter(Number.isInteger));
+      if (Number.isInteger(value.stepIndex) && value.stepIndex >= 0 && value.stepIndex < totalSteps) stepIndex = value.stepIndex;
+      if (Array.isArray(value.visited)) {
+        visited = new Set(value.visited.filter((index) => Number.isInteger(index) && index >= 0 && index < totalSteps));
+      }
     } catch (_) {
       stepIndex = 0;
       visited = new Set();
@@ -87,14 +92,22 @@
       const response = await fetch(LESSON_URL, { cache: "no-store" });
       if (!response.ok) throw new Error("Lesson data could not be loaded.");
       const data = await response.json();
+      const slots = Array.isArray(data.content_slots) ? data.content_slots : [];
+      const requiredSlotsSafe = slots.length > 0 && slots.every((slot) =>
+        !slot.required || ["empty_pending_review", "draft_requires_review"].includes(slot.status)
+      );
+      const flowSafe = Array.isArray(data.lesson_flow) && data.lesson_flow.length > 0 &&
+        data.lesson_flow.every((step) => step && step.id && step.title && step.purpose &&
+          step.learner_action && slots.some((slot) => slot.id === step.content_slot));
       if (data.product !== "Hiwar" ||
           data.content_status !== "draft_structure_only" ||
           data.publication?.enabled !== false ||
           data.review_record?.status !== "not_reviewed" ||
-          !Array.isArray(data.lesson_flow) || !data.lesson_flow.length) {
+          !requiredSlotsSafe || !flowSafe) {
         throw new Error("The lesson is not in the expected unpublished review state.");
       }
       lesson = data;
+      safeReadProgress(lesson.lesson_flow.length);
       return true;
     } catch (error) {
       setStatus(error.message || "The lesson preview is unavailable. Please try again.", "error");
@@ -104,6 +117,7 @@
 
   function openPlayer() {
     if (playerOpen) return;
+    returnFocus = document.activeElement;
     safeReadProgress();
     previousVisibility.clear();
     HIDE_WHEN_OPEN.forEach((id) => {
@@ -113,6 +127,7 @@
       el.classList.add("hidden");
     });
     byId("stage0-player").classList.remove("hidden");
+    byId("stage0-player").setAttribute("aria-hidden", "false");
     playerOpen = true;
     document.body.classList.add("stage0-player-open");
     loadLesson().then((ok) => {
@@ -127,6 +142,7 @@
   function closePlayer() {
     if (!playerOpen) return;
     byId("stage0-player").classList.add("hidden");
+    byId("stage0-player").setAttribute("aria-hidden", "true");
     previousVisibility.forEach((wasHidden, id) => {
       const el = byId(id);
       if (!el) return;
@@ -135,7 +151,8 @@
     previousVisibility.clear();
     playerOpen = false;
     document.body.classList.remove("stage0-player-open");
-    byId("btn-stage0-open")?.focus({ preventScroll: true });
+    (returnFocus?.isConnected ? returnFocus : byId("btn-stage0-open"))?.focus({ preventScroll: true });
+    returnFocus = null;
   }
 
   function nextStep() {
@@ -163,11 +180,35 @@
     byId("stage0-prev")?.addEventListener("click", previousStep);
     byId("stage0-next")?.addEventListener("click", nextStep);
     document.addEventListener("keydown", (event) => {
-      if (playerOpen && event.key === "Escape") closePlayer();
+      if (!playerOpen) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePlayer();
+        return;
+      }
+      if (event.key === "Tab") {
+        const items = [...byId("stage0-player").querySelectorAll(FOCUSABLE)]
+          .filter((item) => item.getClientRects().length > 0);
+        if (!items.length) {
+          event.preventDefault();
+          byId("stage0-player").focus();
+          return;
+        }
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     });
     safeReadProgress();
+    byId("stage0-player")?.setAttribute("aria-hidden", "true");
     byId("stage0-launch-progress").textContent = visited.size
-      ? visited.size + " of 5 preview steps explored on this device"
+      ? visited.size + " preview steps explored on this device"
       : "A short, guided introduction to the Arabic script";
   }
 
