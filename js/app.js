@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "2.4.4";
+const APP_VERSION = "2.4.5";
 
 const LS = {
   settings: "hiwar_settings",
@@ -20,6 +20,7 @@ const LS = {
   goal: "hiwar_goal",
   learningPath: "hiwar_learning_path",
   reflections: "hiwar_lesson_reflections",
+  vocabReview: "hiwar_vocab_review",
 };
 
 const state = {
@@ -242,6 +243,132 @@ function recordMistake(userText, note) {
   state.session.mistakes += 1;
 }
 function getVocab() { return loadLS(LS.vocab, []); }
+/* ---------------- Local vocabulary review schedule ----------------
+   A deliberately simple learner-controlled schedule, not a validated
+   spaced-repetition algorithm. Review state stays on this device. */
+function getVocabReviewState() {
+  const raw = loadLS(LS.vocabReview, {});
+  const stateMap = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const words = new Set(getVocab().map((v) => v.word));
+  const clean = {};
+  for (const [word, item] of Object.entries(stateMap)) {
+    if (!words.has(word) || !item || typeof item !== "object") continue;
+    const nextAt = Number(item.nextAt);
+    const reviews = Number(item.reviews);
+    const interval = Number(item.interval);
+    clean[word] = {
+      nextAt: Number.isFinite(nextAt) && nextAt > 0 ? nextAt : 0,
+      reviews: Number.isSafeInteger(reviews) && reviews > 0 ? reviews : 0,
+      interval: [1, 3, 7, 14].includes(interval) ? interval : 0,
+      lastReviewed: typeof item.lastReviewed === "string" ? item.lastReviewed : "",
+    };
+  }
+  return clean;
+}
+function getDueVocabulary() {
+  const now = Date.now();
+  const review = getVocabReviewState();
+  return getVocab().filter((word) => !review[word.word] || review[word.word].nextAt <= now);
+}
+function recordVocabularyReview(word, remembered) {
+  const review = getVocabReviewState();
+  const previous = review[word] || { reviews: 0, interval: 0 };
+  const intervals = [1, 3, 7, 14];
+  const interval = remembered
+    ? intervals[Math.min(intervals.indexOf(previous.interval) + 1, intervals.length - 1)]
+    : 0;
+  const nextAt = remembered
+    ? Date.now() + interval * 24 * 60 * 60 * 1000
+    : Date.now() + 10 * 60 * 1000;
+  review[word] = {
+    reviews: previous.reviews + 1,
+    interval,
+    nextAt,
+    lastReviewed: new Date().toISOString(),
+  };
+  saveLS(LS.vocabReview, review);
+}
+function startVocabularyReview() {
+  const vocab = getVocab();
+  if (!vocab.length) {
+    alert("Save a few Arabic words or phrases to your vocabulary before starting a review.");
+    return;
+  }
+  quiz.type = "review";
+  quiz.items = shuffle(getDueVocabulary());
+  quiz.idx = 0;
+  quiz.score = 0;
+  showQuizArea();
+  $("quiz-word").classList.remove("quiz-word-en");
+  $("quiz-next").classList.add("hidden");
+  if (!quiz.items.length) {
+    $("quiz-progress").textContent = "Vocabulary review";
+    $("quiz-word").textContent = "";
+    $("quiz-options").innerHTML = "";
+    $("quiz-feedback").textContent = "";
+    $("quiz-done").classList.remove("hidden");
+    const next = Object.values(getVocabReviewState())
+      .map((item) => item.nextAt).filter((time) => time > Date.now()).sort((a, b) => a - b)[0];
+    $("quiz-done").textContent = next
+      ? "You are up to date. Your next scheduled review is " + new Date(next).toLocaleString() + "."
+      : "You are up to date. New saved words will appear here when they are due.";
+    return;
+  }
+  renderVocabularyReviewCard();
+}
+function renderVocabularyReviewCard() {
+  const item = quiz.items[quiz.idx];
+  $("quiz-progress").textContent = "Review " + (quiz.idx + 1) + " / " + quiz.items.length;
+  $("quiz-word").textContent = item.word;
+  $("quiz-feedback").textContent = "Try to remember the meaning before revealing it.";
+  $("quiz-feedback").className = "quiz-feedback";
+  $("quiz-options").innerHTML = "";
+  $("quiz-next").classList.add("hidden");
+  $("quiz-done").classList.add("hidden");
+  const reveal = document.createElement("button");
+  reveal.className = "quiz-option";
+  reveal.textContent = "👁 Reveal meaning";
+  reveal.addEventListener("click", () => {
+    if (reveal.dataset.revealed) return;
+    reveal.dataset.revealed = "1";
+    reveal.textContent = item.meaning;
+    reveal.classList.add("revealed");
+    $("quiz-feedback").textContent = item.sentence
+      ? "Example / transliteration: " + item.sentence
+      : "How well did you remember it?";
+    const actions = document.createElement("div");
+    actions.className = "review-rating-actions";
+    const again = document.createElement("button");
+    again.className = "quiz-option";
+    again.textContent = "Practise again · 10 min";
+    const remembered = document.createElement("button");
+    remembered.className = "quiz-option";
+    remembered.textContent = "I remembered · schedule next review";
+    const rate = (known) => {
+      recordVocabularyReview(item.word, known);
+      if (known) quiz.score += 1;
+      quiz.idx += 1;
+      if (quiz.idx < quiz.items.length) renderVocabularyReviewCard();
+      else finishVocabularyReview();
+    };
+    again.addEventListener("click", () => rate(false));
+    remembered.addEventListener("click", () => rate(true));
+    actions.append(again, remembered);
+    $("quiz-options").appendChild(actions);
+  });
+  $("quiz-options").appendChild(reveal);
+}
+function finishVocabularyReview() {
+  $("quiz-word").textContent = "";
+  $("quiz-options").innerHTML = "";
+  $("quiz-feedback").textContent = "";
+  $("quiz-done").classList.remove("hidden");
+  $("quiz-done").innerHTML =
+    '<p class="quiz-score">' + quiz.score + " / " + quiz.items.length + " remembered</p>" +
+    '<p class="quiz-msg">Review complete. Words marked “Practise again” return after 10 minutes; remembered words move through simple 1, 3, 7 and 14 day intervals.</p>';
+  $("quiz-next").classList.add("hidden");
+}
+
 function saveVocabWord(word, meaning, sentence) {
   const vocab = getVocab();
   const norm = word.trim();
@@ -273,6 +400,9 @@ function renderStudyLists() {
   }
   // vocabulary
   const vocab = getVocab();
+  const dueCount = getDueVocabulary().length;
+  const reviewButton = $("btn-vocab-review");
+  if (reviewButton) reviewButton.textContent = "🧠 Vocabulary review (" + dueCount + " due)";
   const vWrap = $("vocab-list");
   $("vocab-n").textContent = vocab.length;
   vWrap.innerHTML = "";
@@ -443,6 +573,7 @@ function showQuizArea() {
   $("study-lists").classList.add("hidden");
   $("btn-quiz-vocab").classList.add("hidden");
   $("btn-quiz-mistakes").classList.add("hidden");
+  $("btn-vocab-review").classList.add("hidden");
   $("btn-quiz-back").classList.remove("hidden");
   if (quiz.type === "vocab") $("quiz-word").classList.remove("quiz-word-en");
 }
@@ -451,6 +582,7 @@ function showStudyLists() {
   $("study-lists").classList.remove("hidden");
   $("btn-quiz-vocab").classList.remove("hidden");
   $("btn-quiz-mistakes").classList.remove("hidden");
+  $("btn-vocab-review").classList.remove("hidden");
   $("btn-quiz-back").classList.add("hidden");
   $("quiz-done").classList.add("hidden");
 }
@@ -1317,7 +1449,7 @@ function saveSettingsFromModal() {
 }
 
 /* ---------------- Backup & restore ---------------- */
-const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal, LS.learningPath, LS.reflections];
+const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal, LS.learningPath, LS.reflections, LS.vocabReview];
 
 function setDataStatus(text) {
   const el = $("data-status");
@@ -1537,10 +1669,12 @@ if (window.HiwarI18n) {
   // Study: quizzes + word save
   $("btn-quiz-vocab").addEventListener("click", startVocabQuiz);
   $("btn-quiz-mistakes").addEventListener("click", startMistakesQuiz);
+  $("btn-vocab-review").addEventListener("click", startVocabularyReview);
   $("btn-quiz-back").addEventListener("click", showStudyLists);
   $("quiz-next").addEventListener("click", () => {
     quiz.idx += 1;
     if (quiz.type === "vocab") renderVocabQuestion();
+    else if (quiz.type === "review") renderVocabularyReviewCard();
     else renderMistakesCard();
   });
   $("btn-word-save").addEventListener("click", () => {
