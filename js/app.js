@@ -1292,7 +1292,7 @@ function saveSettingsFromModal() {
 }
 
 /* ---------------- Backup & restore ---------------- */
-const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal];
+const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal, LS.learningPath];
 
 function setDataStatus(text) {
   const el = $("data-status");
