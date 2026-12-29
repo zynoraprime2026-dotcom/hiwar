@@ -412,7 +412,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">2.5.0</span>')) {
+if (!html.includes('id="app-version">2.6.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -502,7 +502,7 @@ for (const type of ['"recognition"', '"matching"', '"sorting"']) {
 for (const capability of ["function createSession(", "function submitAnswer(", "function requestHint(", "function getProgress("]) {
   if (!exerciseSrc.includes(capability)) errors.push("exercise engine: missing " + capability);
 }
-if (!exerciseTests.includes("neutral") || !exerciseTests.includes("retries") ||
+if (!exerciseTests.includes("neutral") || !exerciseTests.includes("retry") ||
     !exerciseTests.includes("hints") || !exerciseTests.includes("sorting")) {
   errors.push("exercise engine: neutral automated tests must cover retries, hints and supported activity mechanics");
 }
