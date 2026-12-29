@@ -157,3 +157,13 @@ console.log(
   `✔ Hiwar checks passed — ${jsFiles.length} scripts, ${refs.length} references, ` +
     `${swAssets.length} precached assets, version ${pkg?.version || "?"}`
 );
+
+
+/* 10. First-run preference controls stay aligned with saved learner choices */
+const appSrc = read("js/app.js");
+if (!/function syncWelcomePreferences\(\)/.test(appSrc)) {
+  errors.push("js/app.js: welcome preferences need a shared synchronisation helper");
+}
+if ((appSrc.match(/syncWelcomePreferences\(\);/g) || []).length < 4) {
+  errors.push("js/app.js: saved level/goal changes are not consistently reflected in welcome controls");
+}
