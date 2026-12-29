@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "2.4.2";
+const APP_VERSION = "2.4.3";
 
 const LS = {
   settings: "hiwar_settings",
@@ -284,7 +284,8 @@ function renderStudyLists() {
       card.className = "mistake-card";
       card.innerHTML = `<div class="m-ar">${escapeHtml(v.word)}
           <button class="word-del" data-word="${escapeHtml(v.word)}" title="Remove">×</button></div>
-        <div class="m-note">${escapeHtml(v.meaning)}</div>`;
+        <div class="m-note">${escapeHtml(v.meaning)}</div>
+        ${v.sentence ? `<div class="m-example">${escapeHtml(v.sentence)}</div>` : ""}`;
       vWrap.appendChild(card);
     }
     vWrap.querySelectorAll(".word-del").forEach((b) =>
