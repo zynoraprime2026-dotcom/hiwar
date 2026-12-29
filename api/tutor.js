@@ -157,21 +157,40 @@ async function askProvider(provider, model, messages, maxTokens, temperature) {
     temperature,
   });
 
-  let upstream = await fetch(provider.url, { method: "POST", headers, body });
-  // Free tiers spike briefly: one quiet retry of the same model.
-  if (upstream.status === 503 || upstream.status === 429) {
-    await new Promise((r) => setTimeout(r, 500));
-    upstream = await fetch(provider.url, { method: "POST", headers, body });
-  }
+  // Bound each provider attempt so a stalled upstream cannot hold a
+  // serverless invocation open indefinitely. The same deadline covers the
+  // brief retry for transient 429/503 responses.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    let upstream = await fetch(provider.url, {
+      method: "POST",
+      headers,
+      body,
+      signal: controller.signal,
+    });
+    // Free tiers spike briefly: one quiet retry of the same model.
+    if (upstream.status === 503 || upstream.status === 429) {
+      await new Promise((r) => setTimeout(r, 500));
+      upstream = await fetch(provider.url, {
+        method: "POST",
+        headers,
+        body,
+        signal: controller.signal,
+      });
+    }
 
-  const text = await upstream.text();
-  if (!upstream.ok) {
-    return { ok: false, status: upstream.status };
+    const text = await upstream.text();
+    if (!upstream.ok) {
+      return { ok: false, status: upstream.status };
+    }
+    const data = safeParse(text);
+    const content = data?.choices?.[0]?.message?.content?.trim();
+    if (!content) return { ok: false, status: 204 };
+    return { ok: true, content };
+  } finally {
+    clearTimeout(timeout);
   }
-  const data = safeParse(text);
-  const content = data?.choices?.[0]?.message?.content?.trim();
-  if (!content) return { ok: false, status: 204 };
-  return { ok: true, content };
 }
 
 module.exports = async function handler(req, res) {
