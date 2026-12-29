@@ -91,6 +91,22 @@ Optional: `TUTOR_MODEL` forces a single model across configured providers; other
 `vercel.json` pins the deployment to plain static files: no install step and no build step, so
 Vercel serves `index.html` and the assets as they are.
 
+## Stage 0 Arabic foundations pilot
+
+The app includes a preview player for the first pre-beginner lesson, **Arabic Writing
+Direction and Letter Shapes**. It reads its lesson sequence from
+`docs/lessons/stage-0-writing-direction-and-letter-shapes.json`, saves the learner's
+preview position locally, and can be explored without an AI tutor connection.
+
+This is intentionally a **preview of the lesson structure, not a released Arabic lesson**.
+Arabic examples, positional labels, instructional content and answer keys remain locked
+until a qualified Arabic educator reviews them. Preview navigation is not counted as
+completed lesson progress. The player and lesson data are included in the service-worker
+precache for offline access.
+
+See [the Stage 0 educator review packet](docs/reviews/STAGE0-WRITING-DIRECTION-PILOT.md)
+for the review scope and release gates.
+
 ## Get started
 
 1. Open the app — in a browser, on a home screen, or in the Windows app.
@@ -165,6 +181,8 @@ The app is plain HTML, CSS and JavaScript with no bundler, so any static host wo
 index.html          single-page app shell
 css/style.css       theme, layout, responsive and accessibility rules
 js/app.js           state, AI plumbing, chat, voice, repeat mode, quizzes
+js/stage0.js         gated Stage 0 lesson preview and local preview progress
+docs/lessons/        structured lesson data contracts and curriculum content
 js/dictionary.js    offline dictionary data and lookup
 js/vendor/          locally vendored Tailwind (no CDN, works offline)
 fonts/              self-hosted Inter and Noto Naskh Arabic
