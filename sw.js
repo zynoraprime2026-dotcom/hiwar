@@ -1,5 +1,5 @@
 /* Hiwar service worker — offline app shell, network-first for updates */
-const CACHE = "hiwar-v2.4.3";
+const CACHE = "hiwar-v2.4.4";
 const ASSETS = [
   "./",
   "./index.html",
