@@ -125,6 +125,21 @@
       </div>
     </div>
 
+    <!-- Local, device-only progress through guided lessons -->
+    <section id="learning-path" class="learning-path" aria-labelledby="learning-path-level">
+      <div class="learning-path-copy">
+        <div class="learning-path-heading">
+          <h2 id="learning-path-level">Intermediate learning path</h2>
+          <span id="learning-path-count">0 of 0 lessons completed</span>
+        </div>
+        <div id="learning-path-bar" class="learning-path-bar" role="progressbar" aria-label="Guided lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="learning-path-fill"></span>
+        </div>
+        <p id="learning-path-status" aria-live="polite">Your next recommended lesson is ready.</p>
+      </div>
+      <button id="learning-path-next" class="learning-path-next" type="button">Continue learning</button>
+    </section>
+
     <!-- Chat -->
     <main id="chat" class="chat flex-1" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with the tutor"></main>
 
