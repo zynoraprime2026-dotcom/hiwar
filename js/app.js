@@ -1,7 +1,7 @@
 /* ================================================================
    Hiwar (حوار) — Arabic Conversation Tutor
    Chat UI, AI tutor (OpenAI-compatible API), voice in/out,
-   listen & repeat with pronunciation scoring, dialects,
+   listen & repeat with transcript matching, dialects,
    tap-to-learn vocabulary, quizzes, transliteration,
    streak + mistake tracking. All state in localStorage.
    ================================================================ */
@@ -961,9 +961,9 @@ function handleRepeatAttempt(saidText) {
   $("score-fill").style.width = Math.max(4, score) + "%";
   $("score-fill").style.background = score >= 80 ? "#22c55e" : score >= 50 ? "#f59e0b" : "#ef4444";
   $("repeat-verdict").textContent =
-    score >= 85 ? "🌟 Excellent pronunciation!" :
-    score >= 60 ? "💪 Close! Listen again and repeat." :
-    "🌱 Keep trying — tap 🔊 to hear it slowly.";
+    score >= 85 ? "🌟 Excellent transcript match!" :
+    score >= 60 ? "💪 Close transcript match — listen and try again." :
+    "🌱 Keep practising — listen again and repeat.";
   $("repeat-missed").textContent = missed.length ? "Words to work on: " + missed.join(" ") : "";
   $("repeat-result").classList.remove("hidden");
   touchStreak();
