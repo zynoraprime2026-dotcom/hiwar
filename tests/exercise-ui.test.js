@@ -35,3 +35,13 @@ test("renderer uses textContent and does not inject content as HTML", () => {
   assert.doesNotMatch(source, /\.innerHTML\s*=/);
   assert.match(source, /aria-live/);
 });
+
+test("renderer is loaded by the app and precached for offline use", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  assert.match(html, /<script src="js\/exercise-ui\.js"><\/script>/);
+  assert.match(sw, /"\.\/js\/exercise-ui\.js"/);
+});
