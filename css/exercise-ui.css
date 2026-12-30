@@ -1,0 +1,85 @@
+/* Hiwar reusable exercise renderer — warm, accessible light UI. */
+.hiwar-exercise {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #ded9ce;
+  border-radius: 1rem;
+  background: #fff;
+  color: #10233B;
+}
+.hiwar-exercise-prompt {
+  margin: 0;
+  color: #114B3A;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+.hiwar-exercise-controls {
+  display: grid;
+  gap: .75rem;
+}
+.hiwar-exercise-choice,
+.hiwar-exercise-select {
+  min-height: 2.75rem;
+  width: 100%;
+  border: 1px solid #c9d5cf;
+  border-radius: .7rem;
+  background: #FBF9F4;
+  color: #10233B;
+  padding: .7rem .85rem;
+  font: inherit;
+  text-align: start;
+}
+.hiwar-exercise-choice[aria-pressed="true"] {
+  border-color: #126E65;
+  background: #eaf4f0;
+  box-shadow: inset 0 0 0 1px #126E65;
+}
+.hiwar-exercise-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 1fr);
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem;
+  border: 1px solid #e7e2d8;
+  border-radius: .7rem;
+}
+.hiwar-exercise-item { overflow-wrap: anywhere; }
+.hiwar-exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.hiwar-exercise-submit,
+.hiwar-exercise-hint {
+  min-height: 2.75rem;
+  border: 1px solid #126E65;
+  border-radius: .7rem;
+  padding: .65rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hiwar-exercise-submit { background: #114B3A; color: #fff; }
+.hiwar-exercise-hint { background: #fff; color: #114B3A; }
+.hiwar-exercise-feedback,
+.hiwar-exercise-hint-text { margin: 0; line-height: 1.5; }
+.hiwar-exercise-feedback { font-weight: 600; }
+.hiwar-exercise :focus-visible {
+  outline: 3px solid #A88332;
+  outline-offset: 3px;
+}
+.hiwar-exercise button:disabled,
+.hiwar-exercise select:disabled { cursor: not-allowed; opacity: .65; }
+@media (max-width: 520px) {
+  .hiwar-exercise-row { grid-template-columns: 1fr; }
+  .hiwar-exercise-actions > button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hiwar-exercise *, .hiwar-exercise *::before, .hiwar-exercise *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
