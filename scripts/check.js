@@ -412,7 +412,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">2.6.0</span>')) {
+if (!html.includes('id="app-version">2.7.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -483,10 +483,10 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "2.6.0" || !read("js/app.js").includes('const APP_VERSION = "2.6.0"') ||
-    !sw.includes('const CACHE = "hiwar-v2.6.0"') ||
-    !html.includes('id="app-version">2.6.0</span>')) {
-  errors.push("version drift: exercise engine release must align package, app, page and service worker at 2.6.0");
+if (pkg?.version !== "2.7.0" || !read("js/app.js").includes('const APP_VERSION = "2.7.0"') ||
+    !sw.includes('const CACHE = "hiwar-v2.7.0"') ||
+    !html.includes('id="app-version">2.7.0</span>')) {
+  errors.push("version drift: exercise engine release must align package, app, page and service worker at 2.7.0");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
