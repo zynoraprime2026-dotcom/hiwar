@@ -45,3 +45,16 @@ test("renderer is loaded by the app and precached for offline use", () => {
   assert.match(html, /<script src="js\/exercise-ui\.js"><\/script>/);
   assert.match(sw, /"\.\/js\/exercise-ui\.js"/);
 });
+
+test("exercise UI stylesheet is linked and precached", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  const css = fs.readFileSync(path.join(root, "css/exercise-ui.css"), "utf8");
+  assert.match(html, /href="css\/exercise-ui\.css"/);
+  assert.match(sw, /"\.\/css\/exercise-ui\.css"/);
+  assert.match(css, /@media \(max-width: 520px\)/);
+  assert.match(css, /:focus-visible/);
+});
