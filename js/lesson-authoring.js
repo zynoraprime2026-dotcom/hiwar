@@ -22,10 +22,10 @@ function validateDraft(lesson){
  assert(Array.isArray(lesson.lesson_flow)&&lesson.lesson_flow.length>0,"At least one lesson step is required.");
  uniqueIds(lesson.lesson_flow,"Lesson step");
  for(const step of lesson.lesson_flow){for(const key of ["title","purpose","learner_action","completion_evidence"])assert(typeof step[key]==="string"&&step[key].trim()&&step[key].length<=1000,"Every lesson step needs "+key+".")}
- assert(Array.isArray(lesson.exercises)&&lesson.exercises.length<=100,"Draft exercises must be an array with at most 100 items.");
+ assert(lesson.exercises===undefined||(Array.isArray(lesson.exercises)&&lesson.exercises.length<=100),"Draft exercises must be an array with at most 100 items.");
  const exerciseAuthoring=typeof module==="object"&&module.exports?require("./exercise-authoring.js"):globalThis.HiwarExerciseAuthoring;
  assert(exerciseAuthoring&&typeof exerciseAuthoring.validateAll==="function","Exercise authoring validator is unavailable.");
- exerciseAuthoring.validateAll(lesson.exercises);
+ exerciseAuthoring.validateAll(lesson.exercises||[]);
  assert(Array.isArray(lesson.content_slots)&&lesson.content_slots.length>0,"Content slots are required.");
  uniqueIds(lesson.content_slots,"Content slot");
  for(const slot of lesson.content_slots)assert(SLOT_STATES.includes(slot.status),"Content slot status must remain unreviewed.");
