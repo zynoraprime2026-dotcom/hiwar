@@ -145,5 +145,6 @@
     "reviewed_at": null,
     "approval_scope": null
   },
-  "implementation_note": "This file defines a lesson structure and content contract only. It does not contain approved Arabic teaching content and must not be published as a completed lesson."
+  "implementation_note": "This file defines a lesson structure and content contract only. It does not contain approved Arabic teaching content and must not be published as a completed lesson.",
+  "content_version": "1.0.0"
 }
