@@ -21,6 +21,7 @@ const ASSETS = [
   "./lesson-preview.html",
   "./css/lesson-draft-preview.css",
   "./js/lesson-draft-preview.js",
+  "./js/lesson-draft-preview-page.js",
   "./css/lesson-authoring.css",
   "./js/lesson-authoring.js",
   "./js/lesson-authoring-ui.js",
