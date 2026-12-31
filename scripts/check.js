@@ -413,7 +413,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">3.3.0</span>')) {
+if (!html.includes('id="app-version">3.4.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -484,8 +484,8 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "3.3.0" || !read("js/app.js").includes('const APP_VERSION = "3.3.0"') ||
-    !sw.includes('const CACHE = "hiwar-v3.3.0"') ||
+if (pkg?.version !== "3.4.0" || !read("js/app.js").includes('const APP_VERSION = "3.4.0"') ||
+    !sw.includes('const CACHE = "hiwar-v3.4.0"') ||
     !html.includes('id="app-version">3.3.0</span>')) {
   errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.3.0");
 }
@@ -663,6 +663,18 @@ const exerciseAuthoringTests = read("tests/exercise-authoring.test.js");
 const exerciseAuthoringPage = read("lesson-authoring.html");
 const exerciseAuthoringUi = read("js/lesson-authoring-ui.js");
 const exerciseAuthoringGuide = read("docs/EXERCISE-AUTHORING.md");
+if (!exerciseAuthoringPage.includes('<script src="js/exercise-authoring-ui.js"></script>') ||
+    !sw.includes('"./js/exercise-authoring-ui.js"') ||
+    !exerciseAuthoringUi.includes('EXUI.render')) {
+  errors.push("visual exercise authoring: native form editor must load and be precached");
+}
+const visualExerciseUi = read("js/exercise-authoring-ui.js");
+for (const capability of ["function render(", "Add choice", "Correct answer", "Correct matching item", "Correct group", "Answer explanation", "textContent"]) {
+  if (!visualExerciseUi.includes(capability)) errors.push("visual exercise authoring: missing form capability " + capability);
+}
+if (visualExerciseUi.includes("innerHTML") || exerciseAuthoringPage.includes("Edit the structured JSON")) {
+  errors.push("visual exercise authoring: teachers must have safe form controls instead of JSON editing");
+}
 if (!exerciseAuthoringPage.includes('<script src="js/exercises.js"></script>') ||
     !exerciseAuthoringPage.includes('<script src="js/exercise-authoring.js"></script>') ||
     !exerciseAuthoringPage.includes('data-add-exercise="recognition"') ||
