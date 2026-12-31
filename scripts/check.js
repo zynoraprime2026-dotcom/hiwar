@@ -413,7 +413,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">3.0.0</span>')) {
+if (!html.includes('id="app-version">3.1.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -484,10 +484,10 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "3.0.0" || !read("js/app.js").includes('const APP_VERSION = "3.0.0"') ||
-    !sw.includes('const CACHE = "hiwar-v3.0.0"') ||
-    !html.includes('id="app-version">3.0.0</span>')) {
-  errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.0.0");
+if (pkg?.version !== "3.1.0" || !read("js/app.js").includes('const APP_VERSION = "3.1.0"') ||
+    !sw.includes('const CACHE = "hiwar-v3.1.0"') ||
+    !html.includes('id="app-version">3.1.0</span>')) {
+  errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.1.0");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
@@ -598,3 +598,35 @@ if (stage0?.content_status !== "draft_structure_only" || stage0?.publication?.en
     stage0?.review_record?.status !== "not_reviewed") {
   errors.push("lesson review: Stage 0 must remain unpublished and unreviewed");
 }
+
+
+/* 28. Local educator review workspace remains explicitly non-authoritative. */
+const educatorPage = read("educator-review.html");
+const educatorUi = read("js/educator-review-ui.js");
+const educatorTests = read("tests/educator-review-ui.test.js");
+if (!educatorPage.includes('js/lesson-review.js') || !educatorPage.includes('js/lesson-review-store.js') ||
+    !educatorPage.includes('js/educator-review-ui.js')) errors.push("educator workspace: review modules must be loaded");
+if (!sw.includes('"./educator-review.html"') || !sw.includes('"./css/educator-review.css"') ||
+    !sw.includes('"./js/educator-review-ui.js"')) errors.push("educator workspace: page and assets must be precached");
+for (const phrase of ["not an official approval system", "self-declared", "does not publish", "confidential learner information"]) {
+  if (!educatorPage.includes(phrase)) errors.push("educator workspace: missing safety boundary " + phrase);
+}
+for (const capability of ["function validateImportedRecord(", "function serializeRecord(", "content_version", "textContent"]) {
+  if (!educatorUi.includes(capability)) errors.push("educator workspace: missing safe workflow capability " + capability);
+}
+if (educatorUi.includes("innerHTML")) errors.push("educator workspace: dynamic content must not use innerHTML");
+if (!educatorTests.includes("different lesson or content version") || !educatorTests.includes("malformed review records")) {
+  errors.push("educator workspace: import tests must cover lesson/version mismatch and malformed records");
+}
+if (!educatorPage.includes("localStorage") && !educatorUi.includes("root.localStorage")) {
+  errors.push("educator workspace: local-only storage boundary must remain explicit");
+}
+if (stage0?.content_status !== "draft_structure_only" || stage0?.publication?.enabled !== false || stage0?.review_record?.status !== "not_reviewed") {
+  errors.push("educator workspace: Stage 0 must remain unpublished and unreviewed");
+}
+if (errors.length) {
+  console.error("\n✖ " + errors.length + " problem(s) found:\n");
+  for (const err of errors) console.error("  • " + err);
+  process.exit(1);
+}
+console.log("✔ Educator review workspace regression checks passed.");
