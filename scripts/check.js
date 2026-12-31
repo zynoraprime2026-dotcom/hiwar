@@ -412,7 +412,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">2.7.0</span>')) {
+if (!html.includes('id="app-version">2.8.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -483,10 +483,10 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "2.7.0" || !read("js/app.js").includes('const APP_VERSION = "2.7.0"') ||
-    !sw.includes('const CACHE = "hiwar-v2.7.0"') ||
-    !html.includes('id="app-version">2.7.0</span>')) {
-  errors.push("version drift: exercise engine release must align package, app, page and service worker at 2.7.0");
+if (pkg?.version !== "2.8.0" || !read("js/app.js").includes('const APP_VERSION = "2.8.0"') ||
+    !sw.includes('const CACHE = "hiwar-v2.8.0"') ||
+    !html.includes('id="app-version">2.8.0</span>')) {
+  errors.push("version drift: exercise engine release must align package, app, page and service worker at 2.8.0");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
@@ -526,3 +526,28 @@ console.log(
     `${swAssets.length} precached assets, version ${pkg?.version || "?"}`
 );
 
+
+/* 25. Lesson release gate and local activity progress must remain independent. */
+const releaseGate = read("js/lesson-release.js");
+const lessonProgress = read("js/lesson-progress.js");
+const releaseTests = read("tests/lesson-release.test.js");
+const progressTests = read("tests/lesson-progress.test.js");
+if (!html.includes('<script src="js/lesson-release.js"></script>') ||
+    !html.includes('<script src="js/lesson-progress.js"></script>') ||
+    !sw.includes('"./js/lesson-release.js"') ||
+    !sw.includes('"./js/lesson-progress.js"')) {
+  errors.push("lesson foundation: release gate and local progress modules must load and be precached");
+}
+for (const required of ['"approved_for_release"', 'publication?.enabled !== true', 'reviewer_name', 'reviewed_at', 'approval_scope', '"reviewed_approved"']) {
+  if (!releaseGate.includes(required)) errors.push("lesson release gate: missing approval requirement " + required);
+}
+for (const required of ["function createRecord(", "function recordResult(", "function getSummary(", "function load(", "function save(", "contentVersion"]) {
+  if (!lessonProgress.includes(required)) errors.push("lesson progress: missing versioned local progress capability " + required);
+}
+if (!releaseTests.includes("blocks draft") || !releaseTests.includes("required scope") ||
+    !progressTests.includes("saves and restores") || !progressTests.includes("corrupt saved data")) {
+  errors.push("lesson foundation: tests must cover fail-closed release and versioned local progress");
+}
+if (stage0Player.includes("HiwarLessonRelease.assertPublishable(")) {
+  errors.push("lesson foundation: do not bypass the Stage 0 preview lock or auto-publish content");
+}
