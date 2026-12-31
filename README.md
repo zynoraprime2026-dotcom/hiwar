@@ -214,3 +214,8 @@ not required.
 
 Built by [Abdul Rahim Abubakar](https://github.com/zynoraprime2026-dotcom) · صدقة جارية
 for everyone learning Arabic.
+
+
+## Lesson authoring and educator review (3.0.0)
+
+Hiwar includes a version-specific review workflow for lesson sequence, Arabic content, answer keys and accessibility. Review findings are tracked by severity and approval is blocked while major or critical findings remain open. The workflow can prepare a structured release record, but it does not verify reviewer credentials or judge educational correctness. Review records may be stored in local browser storage for development only; this is not tamper-resistant or suitable as authoritative institutional approval. Stage 0 remains unpublished and requires qualified educator review.
