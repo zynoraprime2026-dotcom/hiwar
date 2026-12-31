@@ -1,5 +1,5 @@
 /* Hiwar service worker — offline app shell, network-first for updates */
-const CACHE = "hiwar-v2.8.0";
+const CACHE = "hiwar-v2.9.0";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const ASSETS = [
   "./js/exercise-ui.js",
   "./js/lesson-release.js",
   "./js/lesson-progress.js",
+  "./js/lesson-runner.js",
   "./js/stage0.js",
   "./docs/lessons/stage-0-writing-direction-and-letter-shapes.json",
   "./js/guided.js",
