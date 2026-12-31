@@ -486,8 +486,8 @@ if (!html.includes('id="controls-bar"') ||
 }
 if (pkg?.version !== "3.2.0" || !read("js/app.js").includes('const APP_VERSION = "3.2.0"') ||
     !sw.includes('const CACHE = "hiwar-v3.2.0"') ||
-    !html.includes('id="app-version">3.1.0</span>')) {
-  errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.1.0");
+    !html.includes('id="app-version">3.2.0</span>')) {
+  errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.2.0");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
