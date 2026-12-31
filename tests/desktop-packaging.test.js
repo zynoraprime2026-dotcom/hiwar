@@ -27,3 +27,9 @@ test("desktop package includes shared styles, scripts and local fonts", () => {
     assert.ok(files.includes(pattern), `desktop package must include ${pattern}`);
   }
 });
+
+test("desktop shell opens with the Hiwar light theme and product title", () => {
+  const main = fs.readFileSync(path.join(root, "electron", "main.js"), "utf8");
+  assert.ok(main.includes('backgroundColor: "#FBF9F4"'));
+  assert.ok(main.includes('title: "Hiwar — Arabic Learning & Conversation"'));
+});
