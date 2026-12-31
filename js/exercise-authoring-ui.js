@@ -24,7 +24,7 @@
    x.items.forEach((item,i)=>{const select=document.createElement("select");select.setAttribute("aria-label","Preview group for "+(item.label||"item "+(i+1)));option(select,"","Choose a group");x.groups.forEach(group=>option(select,group.id,group.label));controls.push(select);panel.append(field(item.label||"Item "+(i+1),select));expected.push(()=>select.value===item.groupId)});
   }
   const feedback=el("p","Try the activity, then check your answer.");feedback.className="preview-feedback";feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
-  panel.append(button("Check preview answer",()=>{if(controls.some(control=>!control.checked&&!control.value)){feedback.textContent="Complete every answer before checking.";feedback.dataset.kind="error";return}const correct=expected.every(check=>check());feedback.textContent=correct?"Preview answer is correct.":"Not quite. Review your choices and try again.";feedback.dataset.kind=correct?"success":"error"}),feedback);
+  panel.append(button("Check preview answer",()=>{if(x.type==="recognition"?!controls.some(control=>control.checked):controls.some(control=>!control.value)){feedback.textContent="Complete every answer before checking.";feedback.dataset.kind="error";return}const correct=expected.every(check=>check());feedback.textContent=correct?"Preview answer is correct.":"Not quite. Review your choices and try again.";feedback.dataset.kind=correct?"success":"error"}),feedback);
   card.append(panel)
  }
  function render(host,exercises,onChange){
