@@ -23,6 +23,10 @@
 - Exported files must be reviewed before being committed to the repository through a separate controlled editorial process.
 - The learner-style preview runs activities in temporary memory only. It does not write learner progress, approve content or publish the draft.
 
+## Saved-draft recovery
+
+If a saved draft cannot be parsed or validated, the workspace leaves the original local-storage value untouched and prepares a fresh draft in memory. Saving or opening a preview then requires an explicit confirmation before replacing the preserved value. Exporting the fresh draft does not overwrite the saved value.
+
 ## Use
 
 Open lesson-authoring.html through the local Hiwar server or development preview. Edit the lesson structure, save locally, or export a JSON draft for editorial review. Import accepts only the same lesson ID with a new content version and unapproved draft state.
