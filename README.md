@@ -234,3 +234,8 @@ The separate [lesson-authoring.html](lesson-authoring.html) page creates a versi
 ## Interactive exercise authoring (3.3.0)
 
 The lesson authoring workspace now supports draft recognition, matching and sorting activities. It uses the reusable exercise engine to validate structure and answer-key references, requires draft-only editorial status, hints and an answer explanation, and includes exercises in lesson draft import/export. Neutral templates are placeholders only; structural validation does not certify Arabic correctness or pedagogy. Qualified educator review remains required. See [Exercise Authoring](docs/EXERCISE-AUTHORING.md).
+
+
+### Visual exercise authoring (3.4.0)
+
+The lesson authoring workspace includes form-based editors for recognition, matching and sorting activities, including choices/pairs/groups, answer keys, hints and explanations. Teachers do not need to edit raw JSON for routine authoring. Drafts remain local or exported files, structurally validated, unpublished and subject to qualified educator review.
