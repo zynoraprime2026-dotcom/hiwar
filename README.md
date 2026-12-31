@@ -224,3 +224,8 @@ Hiwar includes a version-specific review workflow for lesson sequence, Arabic co
 ## Educator review workspace prototype
 
 A separate development page is available at [educator-review.html](educator-review.html). It supports local review records, four review scopes, findings, decisions, and version-checked JSON import/export. It is **not** an authenticated or authoritative approval system: reviewer qualifications are not verified, local records are editable, and recording approval does not publish a lesson. See [the workspace boundary and operating notes](docs/EDUCATOR-REVIEW-WORKSPACE.md). Stage 0 remains unpublished and requires qualified Arabic educator review.
+
+
+## Lesson authoring workspace prototype (3.2.0)
+
+The separate [lesson-authoring.html](lesson-authoring.html) page creates a versioned local draft from the Stage 0 lesson structure. Authors can edit outcomes and lesson-step wording, save locally, and import/export JSON drafts. The source lesson file is not changed by the browser editor. Content slots remain unreviewed, the release record is reset, and publication remains disabled. This is a local authoring prototype, not collaborative or server-backed content management. See [the authoring workspace guide](docs/LESSON-AUTHORING-WORKSPACE.md).
