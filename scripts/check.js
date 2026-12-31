@@ -342,8 +342,9 @@ const stage0 = parsed[stage0Path];
 const stage0PacketPath = "docs/reviews/STAGE0-WRITING-DIRECTION-PILOT.md";
 if (!stage0 || stage0.product !== "Hiwar" ||
     stage0.lesson_id !== "stage-0-writing-direction-and-letter-shapes" ||
+    stage0.content_version !== "1.0.0" ||
     stage0.pathway_unit_id !== "arabic-direction-and-shapes") {
-  errors.push("Stage 0 pilot: lesson identity and pathway link are required");
+  errors.push("Stage 0 pilot: lesson identity, content version and pathway link are required");
 }
 if (stage0?.content_status !== "draft_structure_only" ||
     stage0?.publication?.enabled !== false ||
