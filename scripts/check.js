@@ -413,7 +413,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">3.2.0</span>')) {
+if (!html.includes('id="app-version">3.3.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -484,10 +484,10 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "3.2.0" || !read("js/app.js").includes('const APP_VERSION = "3.2.0"') ||
-    !sw.includes('const CACHE = "hiwar-v3.2.0"') ||
-    !html.includes('id="app-version">3.2.0</span>')) {
-  errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.2.0");
+if (pkg?.version !== "3.3.0" || !read("js/app.js").includes('const APP_VERSION = "3.3.0"') ||
+    !sw.includes('const CACHE = "hiwar-v3.3.0"') ||
+    !html.includes('id="app-version">3.3.0</span>')) {
+  errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.3.0");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
@@ -656,6 +656,42 @@ if (!authoringGuide.includes("source JSON file is never modified") ||
 if (stage0?.content_status !== "draft_structure_only" || stage0?.publication?.enabled !== false ||
     stage0?.review_record?.status !== "not_reviewed") {
   errors.push("lesson authoring: Stage 0 must remain unpublished and unreviewed");
+}
+/* 30. Exercise authoring is structural, draft-only and integrated with lesson drafts. */
+const exerciseAuthoring = read("js/exercise-authoring.js");
+const exerciseAuthoringTests = read("tests/exercise-authoring.test.js");
+const exerciseAuthoringPage = read("lesson-authoring.html");
+const exerciseAuthoringUi = read("js/lesson-authoring-ui.js");
+const exerciseAuthoringGuide = read("docs/EXERCISE-AUTHORING.md");
+if (!exerciseAuthoringPage.includes('<script src="js/exercises.js"></script>') ||
+    !exerciseAuthoringPage.includes('<script src="js/exercise-authoring.js"></script>') ||
+    !exerciseAuthoringPage.includes('data-add-exercise="recognition"') ||
+    !exerciseAuthoringPage.includes('data-add-exercise="matching"') ||
+    !exerciseAuthoringPage.includes('data-add-exercise="sorting"')) {
+  errors.push("exercise authoring: workspace must load the engine and expose all three exercise types");
+}
+if (!sw.includes('"./js/exercise-authoring.js"')) errors.push("exercise authoring: authoring module must be precached");
+for (const required of ["function starter(", "function validate(", "function validateAll(", "function serialize(", "function importExercises("]) {
+  if (!exerciseAuthoring.includes(required)) errors.push("exercise authoring: missing capability " + required);
+}
+for (const phrase of ["answerExplanation", "editorial_status", "draft_requires_review", "at most 100"]) {
+  if (!exerciseAuthoring.includes(phrase)) errors.push("exercise authoring: missing review or validation constraint " + phrase);
+}
+if (!exerciseAuthoringUi.includes("EX.validateAll") || !exerciseAuthoringUi.includes("exerciseEditorsValid") ||
+    exerciseAuthoringUi.includes("innerHTML")) {
+  errors.push("exercise authoring: editor must validate content and use safe DOM APIs");
+}
+if (!exerciseAuthoringTests.includes("answer key") || !exerciseAuthoringTests.includes("exports and imports") ||
+    !exerciseAuthoringTests.includes("unique exercise IDs")) {
+  errors.push("exercise authoring: tests must cover answer keys, import/export and ID uniqueness");
+}
+if (!exerciseAuthoringGuide.includes("does not prove that an answer is linguistically correct") ||
+    !exerciseAuthoringGuide.includes("cannot approve exercises")) {
+  errors.push("exercise authoring: documentation must preserve educator review boundary");
+}
+if (!read("js/lesson-authoring.js").includes("exerciseAuthoring.validateAll(lesson.exercises||[])") ||
+    !read("js/lesson-authoring.js").includes("draft.exercises=[]")) {
+  errors.push("exercise authoring: lesson draft must validate and retain exercise collection");
 }
 if (errors.length) {
   console.error("\n✖ " + errors.length + " problem(s) found:\n");
