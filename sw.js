@@ -13,6 +13,7 @@ const ASSETS = [
   "./js/lesson-progress.js",
   "./js/lesson-runner.js",
   "./js/lesson-review.js",
+  "./js/lesson-review-store.js",
   "./js/stage0.js",
   "./docs/lessons/stage-0-writing-direction-and-letter-shapes.json",
   "./js/guided.js",
