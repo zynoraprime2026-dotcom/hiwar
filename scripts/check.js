@@ -486,7 +486,7 @@ if (!html.includes('id="controls-bar"') ||
 }
 if (pkg?.version !== "3.4.0" || !read("js/app.js").includes('const APP_VERSION = "3.4.0"') ||
     !sw.includes('const CACHE = "hiwar-v3.4.0"') ||
-    !html.includes('id="app-version">3.3.0</span>')) {
+    !html.includes('id="app-version">3.4.0</span>')) {
   errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.4.0");
 }
 
