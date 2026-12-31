@@ -9,6 +9,7 @@
 - Allows editing the lesson title, planned language track, learning outcomes and existing lesson-step wording.
 - Shows required content slots and their locked, unreviewed status.
 - Saves drafts in browser local storage and supports JSON export/import.
+- Opens a dedicated learner-style preview of the saved draft, including lesson steps and interactive draft exercises.
 - Validates imported drafts against the source lesson identity and requires a new content version.
 
 ## Safety boundaries
@@ -20,6 +21,7 @@
 - Arabic examples, transliteration, answer keys and specialist content are not generated or certified by this tool. Qualified Arabic educator review remains mandatory.
 - Local browser storage is editable and is not a shared or tamper-resistant record.
 - Exported files must be reviewed before being committed to the repository through a separate controlled editorial process.
+- The learner-style preview runs activities in temporary memory only. It does not write learner progress, approve content or publish the draft.
 
 ## Use
 
