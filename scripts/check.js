@@ -413,7 +413,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">3.1.0</span>')) {
+if (!html.includes('id="app-version">3.2.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -484,8 +484,8 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "3.1.0" || !read("js/app.js").includes('const APP_VERSION = "3.1.0"') ||
-    !sw.includes('const CACHE = "hiwar-v3.1.0"') ||
+if (pkg?.version !== "3.2.0" || !read("js/app.js").includes('const APP_VERSION = "3.2.0"') ||
+    !sw.includes('const CACHE = "hiwar-v3.2.0"') ||
     !html.includes('id="app-version">3.1.0</span>')) {
   errors.push("version drift: exercise engine release must align package, app, page and service worker at 3.1.0");
 }
@@ -623,6 +623,39 @@ if (!educatorPage.includes("localStorage") && !educatorUi.includes("root.localSt
 }
 if (stage0?.content_status !== "draft_structure_only" || stage0?.publication?.enabled !== false || stage0?.review_record?.status !== "not_reviewed") {
   errors.push("educator workspace: Stage 0 must remain unpublished and unreviewed");
+}
+/* 29. Lesson authoring workspace must remain a local, draft-only authoring surface. */
+const authoringPage = read("lesson-authoring.html");
+const authoringCore = read("js/lesson-authoring.js");
+const authoringUi = read("js/lesson-authoring-ui.js");
+const authoringTests = read("tests/lesson-authoring.test.js");
+const authoringGuide = read("docs/LESSON-AUTHORING-WORKSPACE.md");
+if (!authoringPage.includes('js/lesson-authoring.js') || !authoringPage.includes('js/lesson-authoring-ui.js')) {
+  errors.push("lesson authoring: page must load its core and UI modules");
+}
+for (const asset of ['"./lesson-authoring.html"', '"./css/lesson-authoring.css"', '"./js/lesson-authoring.js"', '"./js/lesson-authoring-ui.js"']) {
+  if (!sw.includes(asset)) errors.push("lesson authoring: missing offline asset " + asset);
+}
+for (const required of ["function validateDraft(", "function createDraft(", "function validateImportedDraft(", "function serializeDraft(", "publication.enabled=false"]) {
+  if (!authoringCore.includes(required)) errors.push("lesson authoring: missing draft safety contract " + required);
+}
+for (const phrase of ["local drafts only", "does not update the repository", "publication disabled", "qualified Arabic educator"]) {
+  if (!authoringPage.includes(phrase)) errors.push("lesson authoring: missing visible boundary " + phrase);
+}
+if (authoringUi.includes("innerHTML") || !authoringUi.includes("root.localStorage")) {
+  errors.push("lesson authoring: use safe DOM text and clearly local persistence");
+}
+if (!authoringTests.includes("without changing source") || !authoringTests.includes("rejects published") ||
+    !authoringTests.includes("new content version")) {
+  errors.push("lesson authoring: tests must cover source immutability, publication gate and versioning");
+}
+if (!authoringGuide.includes("source JSON file is never modified") ||
+    !authoringGuide.includes("cannot mark content slots as educator-approved")) {
+  errors.push("lesson authoring: documentation must state source and review boundaries");
+}
+if (stage0?.content_status !== "draft_structure_only" || stage0?.publication?.enabled !== false ||
+    stage0?.review_record?.status !== "not_reviewed") {
+  errors.push("lesson authoring: Stage 0 must remain unpublished and unreviewed");
 }
 if (errors.length) {
   console.error("\n✖ " + errors.length + " problem(s) found:\n");
