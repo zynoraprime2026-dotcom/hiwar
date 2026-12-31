@@ -412,7 +412,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">2.8.0</span>')) {
+if (!html.includes('id="app-version">2.9.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -483,10 +483,10 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "2.8.0" || !read("js/app.js").includes('const APP_VERSION = "2.8.0"') ||
-    !sw.includes('const CACHE = "hiwar-v2.8.0"') ||
-    !html.includes('id="app-version">2.8.0</span>')) {
-  errors.push("version drift: exercise engine release must align package, app, page and service worker at 2.8.0");
+if (pkg?.version !== "2.9.0" || !read("js/app.js").includes('const APP_VERSION = "2.9.0"') ||
+    !sw.includes('const CACHE = "hiwar-v2.9.0"') ||
+    !html.includes('id="app-version">2.9.0</span>')) {
+  errors.push("version drift: exercise engine release must align package, app, page and service worker at 2.9.0");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
@@ -550,4 +550,23 @@ if (!releaseTests.includes("blocks draft") || !releaseTests.includes("required s
 }
 if (stage0Player.includes("HiwarLessonRelease.assertPublishable(")) {
   errors.push("lesson foundation: do not bypass the Stage 0 preview lock or auto-publish content");
+}
+
+
+/* 26. Approved lesson runner coordinates release, exercise UI and local progress. */
+const lessonRunner = read("js/lesson-runner.js");
+const runnerTests = read("tests/lesson-runner.test.js");
+if (!html.includes('<script src="js/lesson-runner.js"></script>') ||
+    !sw.includes('"./js/lesson-runner.js"')) {
+  errors.push("lesson runner: integration module must load and be precached");
+}
+for (const required of ["gate.assertPublishable(lesson)", "engine.createSession(lesson.exercises)", "progress.load(", "progress.recordResult(", "content_version"]) {
+  if (!lessonRunner.includes(required)) errors.push("lesson runner: missing integration boundary " + required);
+}
+if (!runnerTests.includes("blocked") || !runnerTests.includes("persists") ||
+    !runnerTests.includes("content version") || !runnerTests.includes("does not claim approval")) {
+  errors.push("lesson runner: neutral tests must cover release blocking, persistence and version isolation");
+}
+if (stage0Player.includes("HiwarLessonRunner")) {
+  errors.push("lesson runner: Stage 0 must remain disconnected until its content receives real human approval");
 }
