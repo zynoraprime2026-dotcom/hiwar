@@ -11,6 +11,22 @@
  const area=(value,max=1000)=>{const n=document.createElement("textarea");n.maxLength=max;n.rows=3;n.value=value||"";return n};
  const button=(name,fn)=>{const n=el("button",name);n.type="button";n.addEventListener("click",fn);return n};
  const option=(select,value,label)=>{const n=el("option",label);n.value=value;select.append(n)};
+ function renderLearnerPreview(x,card,index){
+  const panel=el("section");panel.className="learner-preview";panel.setAttribute("aria-label","Learner preview for exercise "+(index+1));
+  panel.append(el("h4","Learner preview"),el("p",x.prompt||"Add an instruction to preview it here."));
+  const controls=[],expected=[];
+  if(x.type==="recognition"){
+   x.options.forEach((item,i)=>{const input=document.createElement("input");input.type="radio";input.name="preview-"+x.id;input.value=item.id;input.setAttribute("aria-label","Preview choice "+(i+1));controls.push(input);const row=el("div");row.className="preview-choice";row.append(input,el("span",item.label||"Unlabelled choice"));panel.append(row)});
+   expected.push(()=>controls[0]?.value===x.answerId&&controls[0]?.checked||controls.some(input=>input.checked&&input.value===x.answerId));
+  }else if(x.type==="matching"){
+   x.leftItems.forEach((item,i)=>{const select=document.createElement("select");select.setAttribute("aria-label","Preview match for "+(item.label||"item "+(i+1)));option(select,"","Choose a match");x.rightItems.forEach(right=>option(select,right.id,right.label));controls.push(select);panel.append(field(item.label||"Item "+(i+1),select));const pair=x.pairs.find(p=>p.leftId===item.id);expected.push(()=>!!pair&&select.value===pair.rightId)});
+  }else if(x.type==="sorting"){
+   x.items.forEach((item,i)=>{const select=document.createElement("select");select.setAttribute("aria-label","Preview group for "+(item.label||"item "+(i+1)));option(select,"","Choose a group");x.groups.forEach(group=>option(select,group.id,group.label));controls.push(select);panel.append(field(item.label||"Item "+(i+1),select));expected.push(()=>select.value===item.groupId)});
+  }
+  const feedback=el("p","Try the activity, then check your answer.");feedback.className="preview-feedback";feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
+  panel.append(button("Check preview answer",()=>{if(controls.some(control=>!control.checked&&!control.value)){feedback.textContent="Complete every answer before checking.";feedback.dataset.kind="error";return}const correct=expected.every(check=>check());feedback.textContent=correct?"Preview answer is correct.":"Not quite. Review your choices and try again.";feedback.dataset.kind=correct?"success":"error"}),feedback);
+  card.append(panel)
+ }
  function render(host,exercises,onChange){
   host.replaceChildren();
   if(!exercises.length){host.append(el("p","No exercises yet. Add a recognition, matching or sorting activity to begin."));return}
@@ -64,6 +80,7 @@
    x.hints.forEach((hint,i)=>{const input=area(hint,500);input.setAttribute("aria-label","Hint "+(i+1));input.addEventListener("input",()=>{x.hints[i]=input.value;onChange()});const row=el("div");row.className="visual-item-row";row.append(field("Hint "+(i+1),input));if(x.hints.length>1)row.append(button("Remove hint",()=>{x.hints.splice(i,1);onChange(true)}));card.append(row)});
    card.append(button("Add hint",()=>{if(x.hints.length<5){x.hints.push("Add an educator-reviewed hint.");onChange(true)}}));
    const explanation=area(x.answerExplanation);explanation.setAttribute("aria-label","Answer explanation");explanation.addEventListener("input",()=>{x.answerExplanation=explanation.value;onChange()});card.append(field("Answer explanation",explanation));
+   renderLearnerPreview(x,card,index);
    const note=el("p","Draft only — educator review required. Structural validation does not verify Arabic accuracy or teaching quality.");note.className="hint";card.append(note,button("Remove exercise",()=>{exercises.splice(index,1);onChange(true)}));host.append(card)
   })
  }
