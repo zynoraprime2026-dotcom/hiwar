@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "replace-with-stable-lesson-id",
+  "content_version": "replace-with-content-version",
+  "reviewer": {
+    "name": "",
+    "qualification_statement": ""
+  },
+  "created_at": null,
+  "scope": {
+    "lesson_sequence": {
+      "status": "pending",
+      "notes": ""
+    },
+    "arabic_content": {
+      "status": "pending",
+      "notes": ""
+    },
+    "answer_keys": {
+      "status": "pending",
+      "notes": ""
+    },
+    "accessibility": {
+      "status": "pending",
+      "notes": ""
+    }
+  },
+  "findings": [],
+  "decision": {
+    "status": "changes_requested",
+    "decided_at": null,
+    "rationale": "Review not yet complete."
+  },
+  "instructions": [
+    "Copy this template for a specific lesson content version.",
+    "Do not claim reviewer qualifications have been independently verified.",
+    "Record findings and corrections with evidence.",
+    "Only use approved_for_release after every required scope is reviewed_approved and all major or critical findings are resolved.",
+    "A review approval does not itself change the lesson's content_status or publication.enabled fields."
+  ]
+}
