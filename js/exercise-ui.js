@@ -129,6 +129,12 @@
 
     actions.append(submit, hintButton);
     root.append(actions, feedback, hintText);
+    if (exercise.completed) {
+      submit.disabled = true;
+      hintButton.disabled = true;
+      for (const control of controls.querySelectorAll("button, select")) control.disabled = true;
+      feedback.textContent = "This activity is already complete.";
+    }
     container.replaceChildren(root);
     return { root, exercise, selections };
   }
