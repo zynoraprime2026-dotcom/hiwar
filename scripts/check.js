@@ -728,7 +728,8 @@ for (const asset of ['"./lesson-preview.html"', '"./css/lesson-draft-preview.css
 }
 if (!draftPreviewPage.includes('id="preview-content"') ||
     !draftPreviewPage.includes('js/lesson-draft-preview.js') ||
-    !draftPreviewPage.includes('js/exercise-ui.js')) {
+    !draftPreviewPage.includes('js/exercise-ui.js') ||
+    !draftPreviewPage.includes('js/exercise-authoring.js')) {
   errors.push("lesson draft preview: page must load its content host and reusable learner exercise renderer");
 }
 for (const capability of ["function loadDraft(", "function createState(", "function nextStep(", "function nextExercise(", "function progress(", "function mount("]) {
