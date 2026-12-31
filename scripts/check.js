@@ -570,3 +570,30 @@ if (!runnerTests.includes("blocked") || !runnerTests.includes("persists") ||
 if (stage0Player.includes("HiwarLessonRunner")) {
   errors.push("lesson runner: Stage 0 must remain disconnected until its content receives real human approval");
 }
+
+
+/* 27. Versioned educator review workflow and local prototype store. */
+const reviewSource = read("js/lesson-review.js");
+const reviewStore = read("js/lesson-review-store.js");
+const reviewTests = read("tests/lesson-review.test.js");
+const reviewStoreTests = read("tests/lesson-review-store.test.js");
+if (!html.includes('<script src="js/lesson-review.js"></script>') ||
+    !html.includes('<script src="js/lesson-review-store.js"></script>') ||
+    !sw.includes('"./js/lesson-review.js"') ||
+    !sw.includes('"./js/lesson-review-store.js"')) {
+  errors.push("lesson review: workflow and local store must load and be precached");
+}
+for (const required of ["function createReview(", "function updateScope(", "function addFinding(", "function resolveFinding(", "function decide(", "function toReleaseRecord("]) {
+  if (!reviewSource.includes(required)) errors.push("lesson review: missing lifecycle capability " + required);
+}
+for (const required of ["function save(", "function load(", "function listForLesson(", "content_version"]) {
+  if (!reviewStore.includes(required)) errors.push("lesson review store: missing versioned storage capability " + required);
+}
+if (!reviewTests.includes("major and critical") || !reviewTests.includes("scope changes") ||
+    !reviewStoreTests.includes("isolated by lesson content version")) {
+  errors.push("lesson review: automated tests must cover approval gates, findings and versioned persistence");
+}
+if (stage0?.content_status !== "draft_structure_only" || stage0?.publication?.enabled !== false ||
+    stage0?.review_record?.status !== "not_reviewed") {
+  errors.push("lesson review: Stage 0 must remain unpublished and unreviewed");
+}
