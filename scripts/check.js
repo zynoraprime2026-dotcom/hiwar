@@ -646,7 +646,7 @@ if (authoringUi.includes("innerHTML") || !authoringUi.includes("root.localStorag
   errors.push("lesson authoring: use safe DOM text and clearly local persistence");
 }
 if (!authoringTests.includes("without changing source") || !authoringTests.includes("rejects published") ||
-    !authoringTests.includes("new content version")) {
+    !authoringTests.includes("newer content version")) {
   errors.push("lesson authoring: tests must cover source immutability, publication gate and versioning");
 }
 if (!authoringGuide.includes("source JSON file is never modified") ||
