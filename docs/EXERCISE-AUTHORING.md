@@ -22,7 +22,7 @@ The editor uses native HTML controls and safe DOM text rendering. Structural val
 
 Every exercise must retain `editorial_status: "draft_requires_review"`, a non-empty answer explanation and between one and five hints. Exercise IDs must be unique. A lesson draft may contain at most 100 exercises. Imported exercise draft files are validated before acceptance.
 
-Structural validation proves only that answer keys refer to existing IDs and the activity can be represented by the engine. The preview checks only whether a response matches the draft answer key. Neither proves that an answer is linguistically correct, pedagogically appropriate or factually accurate. Qualified Arabic educator review remains required. The tool cannot approve exercises or enable lesson publication.
+Structural validation proves only that answer keys refer to existing IDs and the activity can be represented by the engine. The preview checks only whether a response matches the draft answer key. The preview does not prove that an answer is linguistically correct, pedagogically appropriate or factually accurate. Qualified Arabic educator review remains required. The tool cannot approve exercises or enable lesson publication.
 
 ## Data and limitations
 
