@@ -28,7 +28,8 @@ function validateDraft(lesson){
  return true;
 }
 function createDraft(source){validateDraft(source);const draft=clone(source);draft.content_version=nextPatch(source.content_version);draft.content_status="draft_structure_only";draft.publication.enabled=false;draft.publication.reason="Authoring draft only. Qualified educator review and separate release authorisation are required.";draft.review_record={status:"not_reviewed",reviewer_name:null,reviewed_at:null,approval_scope:null};draft.learning_outcomes.forEach(x=>x.status="draft_requires_review");draft.content_slots.forEach(x=>{if(x.status==="reviewed_approved")x.status="draft_requires_review"});validateDraft(draft);return draft}
-function validateImportedDraft(draft,source){validateDraft(draft);assert(source&&draft.lesson_id===source.lesson_id,"Imported draft belongs to a different lesson.");assert(draft.content_version!==source.content_version,"Imported draft must use a new content version.");assert(draft.publication.enabled===false&&draft.content_status==="draft_structure_only","Imported draft cannot be published.");return clone(draft)}
+function compareVersion(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]-y[i]}return 0}
+function validateImportedDraft(draft,source){validateDraft(draft);assert(source&&draft.lesson_id===source.lesson_id,"Imported draft belongs to a different lesson.");assert(compareVersion(draft.content_version,source.content_version)>0,"Imported draft must use a newer content version.");assert(draft.publication.enabled===false&&draft.content_status==="draft_structure_only","Imported draft cannot be published.");return clone(draft)}
 function serializeDraft(draft){validateDraft(draft);return JSON.stringify({format:"hiwar-lesson-draft",format_version:"1.0.0",lesson:draft},null,2)}
-return Object.freeze({SLOT_STATES,validateDraft,createDraft,validateImportedDraft,serializeDraft,nextPatch});
+return Object.freeze({SLOT_STATES,validateDraft,createDraft,validateImportedDraft,serializeDraft,nextPatch,compareVersion});
 });
