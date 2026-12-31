@@ -413,7 +413,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">3.4.1</span>')) {
+if (!html.includes('id="app-version">3.5.0</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -484,10 +484,10 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "3.4.1" || !read("js/app.js").includes('const APP_VERSION = "3.4.1"') ||
-    !sw.includes('const CACHE = "hiwar-v3.4.1"') ||
-    !html.includes('id="app-version">3.4.1</span>')) {
-  errors.push("version drift: interactive learner preview release must align package, app, page and service worker at 3.4.1");
+if (pkg?.version !== "3.5.0" || !read("js/app.js").includes('const APP_VERSION = "3.5.0"') ||
+    !sw.includes('const CACHE = "hiwar-v3.5.0"') ||
+    !html.includes('id="app-version">3.5.0</span>')) {
+  errors.push("version drift: interactive learner preview release must align package, app, page and service worker at 3.5.0");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
@@ -712,6 +712,45 @@ if (!read("js/lesson-authoring.js").includes("exerciseAuthoring.validateAll(less
     !read("js/lesson-authoring.js").includes("draft.exercises=[]")) {
   errors.push("exercise authoring: lesson draft must validate and retain exercise collection");
 }
+
+/* 31. Whole-lesson draft preview stays local, temporary and separate from publication. */
+const draftPreviewPage = read("lesson-preview.html");
+const draftPreview = read("js/lesson-draft-preview.js");
+const draftPreviewTests = read("tests/lesson-draft-preview.test.js");
+const draftPreviewGuide = read("docs/LESSON-DRAFT-PREVIEW.md");
+if (!authoringPage.includes('id="preview-lesson"') ||
+    !authoringUi.includes('root.location.href="lesson-preview.html"') ||
+    !authoringUi.includes('["save-draft","export-draft","import-draft","add-outcome","preview-lesson"]')) {
+  errors.push("lesson draft preview: authoring workspace must save and expose the learner preview action");
+}
+for (const asset of ['"./lesson-preview.html"', '"./css/lesson-draft-preview.css"', '"./js/lesson-draft-preview.js"']) {
+  if (!sw.includes(asset)) errors.push("lesson draft preview: missing offline asset " + asset);
+}
+if (!draftPreviewPage.includes('id="preview-content"') ||
+    !draftPreviewPage.includes('js/lesson-draft-preview.js') ||
+    !draftPreviewPage.includes('js/exercise-ui.js')) {
+  errors.push("lesson draft preview: page must load its content host and reusable learner exercise renderer");
+}
+for (const capability of ["function loadDraft(", "function createState(", "function nextStep(", "function nextExercise(", "function progress(", "function mount("]) {
+  if (!draftPreview.includes(capability)) errors.push("lesson draft preview: missing capability " + capability);
+}
+if (draftPreview.includes("localStorage.setItem") || draftPreview.includes("HiwarLessonRelease") ||
+    draftPreview.includes("publication.enabled=true")) {
+  errors.push("lesson draft preview: must not persist learner progress or bypass the publication boundary");
+}
+if (!draftPreviewTests.includes("through steps then into activities") ||
+    !draftPreviewTests.includes("does not alter the source draft") ||
+    !draftPreviewTests.includes("valid locally saved Hiwar draft")) {
+  errors.push("lesson draft preview: tests must cover safe loading, navigation and source isolation");
+}
+if (!draftPreviewGuide.includes("not a lesson publication") ||
+    !draftPreviewGuide.includes("does not write learner progress")) {
+  errors.push("lesson draft preview: documentation must preserve non-publication and local-only boundaries");
+}
+if (!read("css/lesson-draft-preview.css").includes("@media(max-width:600px)")) {
+  errors.push("lesson draft preview: responsive mobile styling is required");
+}
+
 if (errors.length) {
   console.error("\n✖ " + errors.length + " problem(s) found:\n");
   for (const err of errors) console.error("  • " + err);
