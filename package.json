@@ -54,6 +54,7 @@
       "index.html",
       "educator-review.html",
       "lesson-authoring.html",
+      "lesson-preview.html",
       "manifest.json",
       "sw.js",
       "css/**/*",
