@@ -22,12 +22,16 @@ function validateDraft(lesson){
  assert(Array.isArray(lesson.lesson_flow)&&lesson.lesson_flow.length>0,"At least one lesson step is required.");
  uniqueIds(lesson.lesson_flow,"Lesson step");
  for(const step of lesson.lesson_flow){for(const key of ["title","purpose","learner_action","completion_evidence"])assert(typeof step[key]==="string"&&step[key].trim()&&step[key].length<=1000,"Every lesson step needs "+key+".")}
+ assert(Array.isArray(lesson.exercises)&&lesson.exercises.length<=100,"Draft exercises must be an array with at most 100 items.");
+ const exerciseAuthoring=typeof module==="object"&&module.exports?require("./exercise-authoring.js"):globalThis.HiwarExerciseAuthoring;
+ assert(exerciseAuthoring&&typeof exerciseAuthoring.validateAll==="function","Exercise authoring validator is unavailable.");
+ exerciseAuthoring.validateAll(lesson.exercises);
  assert(Array.isArray(lesson.content_slots)&&lesson.content_slots.length>0,"Content slots are required.");
  uniqueIds(lesson.content_slots,"Content slot");
  for(const slot of lesson.content_slots)assert(SLOT_STATES.includes(slot.status),"Content slot status must remain unreviewed.");
  return true;
 }
-function createDraft(source){validateDraft(source);const draft=clone(source);draft.content_version=nextPatch(source.content_version);draft.content_status="draft_structure_only";draft.publication.enabled=false;draft.publication.reason="Authoring draft only. Qualified educator review and separate release authorisation are required.";draft.review_record={status:"not_reviewed",reviewer_name:null,reviewed_at:null,approval_scope:null};draft.learning_outcomes.forEach(x=>x.status="draft_requires_review");draft.content_slots.forEach(x=>{if(x.status==="reviewed_approved")x.status="draft_requires_review"});validateDraft(draft);return draft}
+function createDraft(source){validateDraft(source);const draft=clone(source);draft.content_version=nextPatch(source.content_version);draft.content_status="draft_structure_only";draft.publication.enabled=false;draft.publication.reason="Authoring draft only. Qualified educator review and separate release authorisation are required.";draft.review_record={status:"not_reviewed",reviewer_name:null,reviewed_at:null,approval_scope:null};draft.exercises=[];draft.learning_outcomes.forEach(x=>x.status="draft_requires_review");draft.content_slots.forEach(x=>{if(x.status==="reviewed_approved")x.status="draft_requires_review"});validateDraft(draft);return draft}
 function compareVersion(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]-y[i]}return 0}
 function validateImportedDraft(draft,source){validateDraft(draft);assert(source&&draft.lesson_id===source.lesson_id,"Imported draft belongs to a different lesson.");assert(compareVersion(draft.content_version,source.content_version)>0,"Imported draft must use a newer content version.");assert(draft.publication.enabled===false&&draft.content_status==="draft_structure_only","Imported draft cannot be published.");return clone(draft)}
 function serializeDraft(draft){validateDraft(draft);return JSON.stringify({format:"hiwar-lesson-draft",format_version:"1.0.0",lesson:draft},null,2)}
