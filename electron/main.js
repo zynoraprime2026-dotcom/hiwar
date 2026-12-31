@@ -161,8 +161,8 @@ function createWindow() {
     minWidth: 380,
     minHeight: 520,
     show: false,
-    backgroundColor: "#0f172a",
-    title: "Hiwar — Arabic Conversation Tutor",
+    backgroundColor: "#FBF9F4",
+    title: "Hiwar — Arabic Learning & Conversation",
     autoHideMenuBar: false,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
