@@ -219,3 +219,8 @@ for everyone learning Arabic.
 ## Lesson authoring and educator review (3.0.0)
 
 Hiwar includes a version-specific review workflow for lesson sequence, Arabic content, answer keys and accessibility. Review findings are tracked by severity and approval is blocked while major or critical findings remain open. The workflow can prepare a structured release record, but it does not verify reviewer credentials or judge educational correctness. Review records may be stored in local browser storage for development only; this is not tamper-resistant or suitable as authoritative institutional approval. Stage 0 remains unpublished and requires qualified educator review.
+
+
+## Educator review workspace prototype
+
+A separate development page is available at [educator-review.html](educator-review.html). It supports local review records, four review scopes, findings, decisions, and version-checked JSON import/export. It is **not** an authenticated or authoritative approval system: reviewer qualifications are not verified, local records are editable, and recording approval does not publish a lesson. See [the workspace boundary and operating notes](docs/EDUCATOR-REVIEW-WORKSPACE.md). Stage 0 remains unpublished and requires qualified Arabic educator review.
