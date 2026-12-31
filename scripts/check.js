@@ -413,7 +413,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">3.4.0</span>')) {
+if (!html.includes('id="app-version">3.4.1</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
