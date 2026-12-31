@@ -229,3 +229,8 @@ A separate development page is available at [educator-review.html](educator-revi
 ## Lesson authoring workspace prototype (3.2.0)
 
 The separate [lesson-authoring.html](lesson-authoring.html) page creates a versioned local draft from the Stage 0 lesson structure. Authors can edit outcomes and lesson-step wording, save locally, and import/export JSON drafts. The source lesson file is not changed by the browser editor. Content slots remain unreviewed, the release record is reset, and publication remains disabled. This is a local authoring prototype, not collaborative or server-backed content management. See [the authoring workspace guide](docs/LESSON-AUTHORING-WORKSPACE.md).
+
+
+## Interactive exercise authoring (3.3.0)
+
+The lesson authoring workspace now supports draft recognition, matching and sorting activities. It uses the reusable exercise engine to validate structure and answer-key references, requires draft-only editorial status, hints and an answer explanation, and includes exercises in lesson draft import/export. Neutral templates are placeholders only; structural validation does not certify Arabic correctness or pedagogy. Qualified educator review remains required. See [Exercise Authoring](docs/EXERCISE-AUTHORING.md).
