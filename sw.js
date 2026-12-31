@@ -1,5 +1,5 @@
 /* Hiwar service worker — offline app shell, network-first for updates */
-const CACHE = "hiwar-v3.1.0";
+const CACHE = "hiwar-v3.2.0";
 const ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,10 @@ const ASSETS = [
   "./js/lesson-review.js",
   "./js/lesson-review-store.js",
   "./educator-review.html",
+  "./lesson-authoring.html",
+  "./css/lesson-authoring.css",
+  "./js/lesson-authoring.js",
+  "./js/lesson-authoring-ui.js",
   "./css/educator-review.css",
   "./js/educator-review-ui.js",
   "./js/stage0.js",
@@ -68,14 +72,14 @@ self.addEventListener("fetch", (e) => {
         .then((res) => {
           if (res.ok && sameOrigin) {
             const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put("./index.html", copy));
+            caches.open(CACHE).then((c) => c.put(e.request, copy));
           }
           return res;
         })
         .catch(() =>
           caches
-            .match("./index.html")
-            .then((hit) => hit || caches.match("./") || Response.error())
+            .match(e.request)
+            .then((hit) => hit || caches.match("./index.html") || caches.match("./") || Response.error())
         )
     );
     return;
