@@ -107,6 +107,8 @@ precache for offline access.
 See [the Stage 0 educator review packet](docs/reviews/STAGE0-WRITING-DIRECTION-PILOT.md)
 for the review scope and release gates.
 
+Lesson authors can also save a local draft in the [lesson authoring workspace](lesson-authoring.html) and open a learner-style [draft preview](lesson-preview.html). The preview is temporary and does not approve or publish content.
+
 ## Get started
 
 1. Open the app — in a browser, on a home screen, or in the Windows app.
