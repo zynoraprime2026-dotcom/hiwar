@@ -8,3 +8,7 @@ test("visual exercise editor exposes safe form-based authoring for all activity 
 test("visual editor uses native input controls and textContent for labels",()=>{
  for(const token of ["document.createElement(\"input\")","document.createElement(\"select\")","document.createElement(\"textarea\")","textContent"])assert.ok(source.includes(token),token);
 });
+
+test("learner preview supports interactive answer checking for every exercise type",()=>{
+ for(const token of ["function renderLearnerPreview(","Learner preview","Check preview answer","Complete every answer before checking.","Preview answer is correct.","x.answerId","pair.rightId","item.groupId","aria-live"])assert.ok(source.includes(token),token);
+});
