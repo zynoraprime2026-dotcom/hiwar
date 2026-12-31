@@ -19,3 +19,10 @@ Structural validation proves only that answer keys refer to existing IDs and the
 ## Data and limitations
 
 Exercises are stored inside the lesson draft in local browser storage and in JSON exports. No source lesson file, repository or published lesson is changed. Local storage is editable and not a tamper-resistant audit record. The authoring interface currently exposes structured JSON editing rather than a polished visual item-builder; this is an intentional first foundation, not a finished educator product.
+
+
+## Visual authoring workspace (Hiwar 3.4.0)
+
+The lesson authoring page now provides native form controls instead of requiring routine JSON editing. Recognition activities have editable choices and a correct-answer selector; matching activities have editable left/right items and pair selectors; sorting activities have editable groups, items and correct-group selectors. All types include editable hints and answer explanations, with add/remove controls where appropriate.
+
+The editor uses native HTML controls and safe DOM text rendering. Structural validation still runs through the shared exercise authoring validator. Invalid or incomplete exercise data prevents saving or exporting. Exercise content remains marked draft-only and requires qualified educator review. This visual editor does not assess Arabic correctness, pronunciation, pedagogy or reviewer qualifications, and does not publish content.
