@@ -26,7 +26,7 @@ Do not fill Arabic examples or answer keys by inference. The authoring team supp
 
 A release decision is blocked until every required scope is marked `reviewed_approved` and every open major or critical finding is resolved. A change to a scope or addition of a finding invalidates the prior decision and requires a new explicit decision.
 
-Decisions can be `changes_requested`, `rejected`, or `approved_for_release`. This workflow currently provides a code/data foundation; it is not a graphical educator portal, collaborative editing system, identity service or e-signature mechanism.
+Decisions can be `changes_requested`, `rejected`, or `approved_for_release`. A separate local lesson-authoring workspace prototype now prepares versioned draft JSON; a separate educator-review workspace prototype records local review activity. Neither is a collaborative editing system, identity service or e-signature mechanism. See `docs/LESSON-AUTHORING-WORKSPACE.md` and `docs/EDUCATOR-REVIEW-WORKSPACE.md`.
 
 ## 3. What approval means
 
