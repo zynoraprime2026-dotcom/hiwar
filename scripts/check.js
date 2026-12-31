@@ -672,6 +672,13 @@ const visualExerciseUi = read("js/exercise-authoring-ui.js");
 for (const capability of ["function render(", "Add choice", "Correct answer", "Correct matching item", "Correct group", "Answer explanation", "textContent"]) {
   if (!visualExerciseUi.includes(capability)) errors.push("visual exercise authoring: missing form capability " + capability);
 }
+for (const capability of ["function renderLearnerPreview(", "Learner preview", "Check preview answer", "Preview answer is correct.", "pair.rightId", "item.groupId"]) {
+  if (!visualExerciseUi.includes(capability)) errors.push("learner exercise preview: missing capability " + capability);
+}
+if (!read("tests/exercise-authoring-ui.test.js").includes("interactive answer checking") ||
+    !read("css/lesson-authoring.css").includes(".learner-preview")) {
+  errors.push("learner exercise preview: tests and responsive preview styling are required");
+}
 if (visualExerciseUi.includes("innerHTML") || exerciseAuthoringPage.includes("Edit the structured JSON")) {
   errors.push("visual exercise authoring: teachers must have safe form controls instead of JSON editing");
 }
