@@ -58,3 +58,13 @@ test("exercise UI stylesheet is linked and precached", () => {
   assert.match(css, /@media \(max-width: 520px\)/);
   assert.match(css, /:focus-visible/);
 });
+
+
+test("renderer keeps restored completed activities locked", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const source = fs.readFileSync(path.join(__dirname, "../js/exercise-ui.js"), "utf8");
+  assert.match(source, /if \(exercise\.completed\)/);
+  assert.match(source, /This activity is already complete\./);
+  assert.match(source, /submit\.disabled = true/);
+});
