@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FBF9F4">
+  <meta name="description" content="Private local preview of a Hiwar Arabic lesson draft.">
+  <title>Hiwar — Lesson Draft Preview</title>
+  <link rel="stylesheet" href="css/exercise-ui.css">
+  <link rel="stylesheet" href="css/lesson-draft-preview.css">
+</head>
+<body>
+  <main class="draft-preview-shell">
+    <header class="preview-top">
+      <a class="preview-brand" href="lesson-authoring.html">Hiwar <span lang="ar" dir="rtl">حوار</span></a>
+      <span class="preview-badge">LOCAL DRAFT PREVIEW</span>
+    </header>
+    <section class="preview-warning" role="note">
+      <strong>Not an approved lesson</strong>
+      This preview uses the saved draft on this device. Answers and attempts are temporary and are not saved as learner progress. Nothing here publishes or approves content.
+    </section>
+    <section class="preview-panel" id="preview-content" aria-live="off">
+      <h1>Loading lesson draft…</h1>
+    </section>
+    <p id="preview-status" role="status" aria-live="polite">Preparing your local draft preview.</p>
+    <footer class="preview-footer">Hiwar · By HAQQEOUS Technologies · Qualified Arabic educator review remains required.</footer>
+  </main>
+  <script src="js/exercises.js"></script>
+  <script src="js/exercise-ui.js"></script>
+  <script src="js/lesson-authoring.js"></script>
+  <script src="js/lesson-draft-preview.js"></script>
+  <script>
+    window.HiwarLessonDraftPreview.mount(
+      document,
+      window.localStorage,
+      window.HiwarLessonAuthoring,
+      window.HiwarExercises,
+      window.HiwarExerciseUI
+    );
+  </script>
+</body>
+</html>
