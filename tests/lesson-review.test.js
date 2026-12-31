@@ -69,3 +69,13 @@ test("invalid reviewers, scopes, severities and duplicate findings are rejected"
   record = Review.addFinding(record, { id: "F", scope: "arabic_content", severity: "minor", description: "Issue" });
   assert.throws(() => Review.addFinding(record, { id: "F", scope: "arabic_content", severity: "minor", description: "Duplicate" }), /already exists/);
 });
+
+
+test("review validation rejects malformed finding and decision records", () => {
+  let record = completeReview();
+  record.findings.push({ id: "bad", scope: "arabic_content", severity: "major", description: "Issue", status: "mystery", resolution: "" });
+  assert.throws(() => Review.validateReview(record), /Finding status is invalid/);
+  record = completeReview();
+  record.decision.decided_at = "not-a-date";
+  assert.throws(() => Review.validateReview(record), /Decision date is invalid/);
+});
