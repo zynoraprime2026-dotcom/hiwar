@@ -32,11 +32,30 @@
     for (const scope of REQUIRED_SCOPES) {
       assert(VALID_SCOPE_STATES.includes(review.scope[scope]?.status), "Invalid review status for scope: " + scope);
     }
+    assert(typeof review.created_at === "string" && Number.isFinite(Date.parse(review.created_at)), "Review creation date is invalid.");
+    assert(review.scope && typeof review.scope === "object" && !Array.isArray(review.scope), "Review scope is required.");
+    for (const scope of REQUIRED_SCOPES) {
+      assert(VALID_SCOPE_STATES.includes(review.scope[scope]?.status), "Invalid review status for scope: " + scope);
+      assert(typeof review.scope[scope].notes === "string", "Review scope notes must be text.");
+    }
     assert(Array.isArray(review.findings), "Review findings must be an array.");
     const ids = review.findings.map((finding) => finding.id);
     assert(ids.every((id) => typeof id === "string" && id.trim()) && new Set(ids).size === ids.length,
       "Finding ids must be unique non-empty strings.");
-    assert(VALID_DECISIONS.includes(review.decision.status), "Invalid review decision.");
+    for (const finding of review.findings) {
+      assert(REQUIRED_SCOPES.includes(finding.scope), "Finding has an invalid scope.");
+      assert(VALID_SEVERITIES.includes(finding.severity), "Finding has an invalid severity.");
+      assert(typeof finding.description === "string" && finding.description.trim(), "Finding description is required.");
+      assert(["open", "resolved"].includes(finding.status), "Finding status is invalid.");
+      assert(typeof finding.resolution === "string", "Finding resolution must be text.");
+      if (finding.status === "resolved") assert(finding.resolution.trim(), "Resolved finding needs a resolution note.");
+    }
+    assert(review.decision && VALID_DECISIONS.includes(review.decision.status), "Invalid review decision.");
+    assert(typeof review.decision.rationale === "string" && review.decision.rationale.trim(), "Decision rationale is required.");
+    if (review.decision.decided_at !== null) {
+      assert(typeof review.decision.decided_at === "string" && Number.isFinite(Date.parse(review.decision.decided_at)),
+        "Decision date is invalid.");
+    }
     return true;
   }
 
