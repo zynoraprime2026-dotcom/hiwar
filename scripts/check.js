@@ -723,11 +723,12 @@ if (!authoringPage.includes('id="preview-lesson"') ||
     !authoringUi.includes('["save-draft","export-draft","import-draft","add-outcome","preview-lesson"]')) {
   errors.push("lesson draft preview: authoring workspace must save and expose the learner preview action");
 }
-for (const asset of ['"./lesson-preview.html"', '"./css/lesson-draft-preview.css"', '"./js/lesson-draft-preview.js"']) {
+for (const asset of ['"./lesson-preview.html"', '"./css/lesson-draft-preview.css"', '"./js/lesson-draft-preview.js"', '"./js/lesson-draft-preview-page.js"']) {
   if (!sw.includes(asset)) errors.push("lesson draft preview: missing offline asset " + asset);
 }
 if (!draftPreviewPage.includes('id="preview-content"') ||
     !draftPreviewPage.includes('js/lesson-draft-preview.js') ||
+    !draftPreviewPage.includes('js/lesson-draft-preview-page.js') ||
     !draftPreviewPage.includes('js/exercise-ui.js') ||
     !draftPreviewPage.includes('js/exercise-authoring.js')) {
   errors.push("lesson draft preview: page must load its content host and reusable learner exercise renderer");
