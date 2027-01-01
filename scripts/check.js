@@ -157,6 +157,10 @@ console.log(
 
 /* 10. First-run preference controls stay aligned with saved learner choices */
 const appSrc = read("js/app.js");
+if (!/function saveLS\(key, value\)[\s\S]*return true;[\s\S]*return false;/.test(appSrc) ||
+    !appSrc.includes("could not save some learning data")) {
+  errors.push("js/app.js: local-storage write failures must be surfaced to the learner");
+}
 if (!/function syncWelcomePreferences\(\)/.test(appSrc)) {
   errors.push("js/app.js: welcome preferences need a shared synchronisation helper");
 }
