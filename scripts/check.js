@@ -757,7 +757,7 @@ if (!read("css/lesson-draft-preview.css").includes("@media(max-width:600px)")) {
   errors.push("lesson draft preview: responsive mobile styling is required");
 }
 const authoringRecoveryUi = read("js/lesson-authoring-ui.js");
-if (!authoringRecoveryUi.includes("recoveryRequired=true") || !authoringRecoveryUi.includes("root.confirm(") || !authoringRecoveryUi.includes("preservedRawDraft") || !authoringRecoveryUi.includes("function downloadPreserved(") || !authoringPage.includes("download-preserved") || authoringRecoveryUi.includes("removeItem(KEY)")) {
+if (!authoringRecoveryUi.includes("recoveryRequired=true") || !authoringRecoveryUi.includes("root.confirm(") || !authoringRecoveryUi.includes("preservedRawDraft") || !authoringRecoveryUi.includes("function downloadPreserved(") || !authoringRecoveryUi.includes("Browser storage could not be read") || !authoringRecoveryUi.includes("cannot export a value it could not read") || !authoringPage.includes("download-preserved") || authoringRecoveryUi.includes("removeItem(KEY)")) {
   errors.push("lesson authoring recovery: preserve unreadable saved drafts and require explicit confirmation before replacement");
 }
 
