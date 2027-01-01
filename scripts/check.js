@@ -413,7 +413,7 @@ if (!i18nSource.includes("Hiwar (حوار) — Arabic Learning & Conversation") 
     !i18nSource.includes("حوار — تعلّم العربية والمحادثة")) {
   errors.push("localisation: English and Arabic document titles must describe the Arabic learning platform");
 }
-if (!html.includes('id="app-version">3.5.2</span>')) {
+if (!html.includes('id="app-version">3.5.3</span>')) {
   errors.push("index.html: fallback version label must match the current release");
 }
 
@@ -484,10 +484,10 @@ if (!html.includes('id="controls-bar"') ||
     !/\.stage0-launch\s*\{/.test(read("css/style.css"))) {
   errors.push("Stage 0 player: stable panel controls and responsive styles are required");
 }
-if (pkg?.version !== "3.5.2" || !read("js/app.js").includes('const APP_VERSION = "3.5.2"') ||
-    !sw.includes('const CACHE = "hiwar-v3.5.2"') ||
-    !html.includes('id="app-version">3.5.2</span>')) {
-  errors.push("version drift: interactive learner preview release must align package, app, page and service worker at 3.5.2");
+if (pkg?.version !== "3.5.3" || !read("js/app.js").includes('const APP_VERSION = "3.5.3"') ||
+    !sw.includes('const CACHE = "hiwar-v3.5.3"') ||
+    !html.includes('id="app-version">3.5.3</span>')) {
+  errors.push("version drift: interactive learner preview release must align package, app, page and service worker at 3.5.3");
 }
 
 /* 24. Reusable exercise mechanics are tested independently of unreviewed lesson content. */
@@ -753,7 +753,7 @@ if (!read("css/lesson-draft-preview.css").includes("@media(max-width:600px)")) {
   errors.push("lesson draft preview: responsive mobile styling is required");
 }
 const authoringRecoveryUi = read("js/lesson-authoring-ui.js");
-if (!authoringRecoveryUi.includes("recoveryRequired=true") || !authoringRecoveryUi.includes("root.confirm(") || authoringRecoveryUi.includes("removeItem(KEY)")) {
+if (!authoringRecoveryUi.includes("recoveryRequired=true") || !authoringRecoveryUi.includes("root.confirm(") || !authoringRecoveryUi.includes("preservedRawDraft") || !authoringRecoveryUi.includes("function downloadPreserved(") || !authoringPage.includes("download-preserved") || authoringRecoveryUi.includes("removeItem(KEY)")) {
   errors.push("lesson authoring recovery: preserve unreadable saved drafts and require explicit confirmation before replacement");
 }
 
