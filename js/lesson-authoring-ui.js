@@ -23,5 +23,6 @@ $("export-draft").addEventListener("click",()=>{try{download()}catch(e){status("
 $("preview-lesson").addEventListener("click",()=>{try{save();root.location.href="lesson-preview.html"}catch(e){status("draft-status",e.message,"error")}});
 $("import-draft").addEventListener("change",async event=>{const file=event.target.files?.[0];if(!file)return;try{if(file.size>1024*1024)throw Error("Draft file exceeds the 1 MB limit.");const parsed=JSON.parse(await file.text());if(parsed.format!=="hiwar-lesson-draft"||parsed.format_version!=="1.0.0")throw Error("Unsupported lesson draft export format.");draft=API.validateImportedDraft(parsed.lesson,source);render();save();status("draft-status","Imported draft validated and saved locally. It remains unpublished.","success")}catch(e){status("draft-status",e.message,"error")}finally{event.target.value=""}});
 document.querySelectorAll("[data-add-exercise]").forEach(button=>button.addEventListener("click",()=>{try{draft.exercises.push(EX.create(button.dataset.addExercise,draft.exercises));exerciseEditorsValid=true;renderExercises();dirty()}catch(error){status("exercise-status",error.message,"error")}}));
-$("download-preserved").addEventListener("click",()=>{try{downloadPreserved()}catch(e){status("draft-status",e.message,"error")}});\nif(typeof document!=="undefined")init();
+$("download-preserved").addEventListener("click",()=>{try{downloadPreserved()}catch(e){status("draft-status",e.message,"error")}});
+if(typeof document!=="undefined")init();
 })(typeof window!=="undefined"?window:globalThis);
