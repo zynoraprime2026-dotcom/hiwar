@@ -84,8 +84,18 @@ function loadLS(key, fallback) {
     return fallback;
   }
 }
+let storageWarningShown = false;
 function saveLS(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    if (!storageWarningShown && typeof document !== "undefined" && document.body) {
+      storageWarningShown = true;
+      showToast("Hiwar could not save some learning data on this device. Export a backup and check available browser storage.");
+    }
+    return false;
+  }
 }
 
 function loadSettings() {
