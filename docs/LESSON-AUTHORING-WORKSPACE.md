@@ -25,7 +25,7 @@
 
 ## Saved-draft recovery
 
-If a saved draft cannot be parsed or validated, the workspace leaves the original local-storage value untouched and prepares a fresh draft in memory. Saving or opening a preview then requires an explicit confirmation before replacing the preserved value. Exporting the fresh draft does not overwrite the saved value.
+If a saved draft cannot be parsed or validated, the workspace leaves the original local-storage value untouched and prepares a fresh draft in memory. Saving or opening a preview then requires an explicit confirmation before replacing the preserved value. When the original raw value is available, an **Export preserved saved data** action downloads it unchanged as a text file before replacement. Exporting the fresh draft does not overwrite the saved value.
 
 ## Use
 
