@@ -24,15 +24,38 @@
     storage.setItem(KEY, JSON.stringify(all));
     return true;
   }
-  function load(storage, lessonId, contentVersion, validator) {
+  function loadResult(storage, lessonId, contentVersion, validator) {
+    if (!storage || typeof storage.getItem !== "function") {
+      return { status: "unavailable", record: null, message: "Browser storage is unavailable." };
+    }
+    let raw;
+    try { raw = storage.getItem(KEY); }
+    catch (_) {
+      return { status: "unavailable", record: null, message: "Browser storage could not be read. Existing data has not been changed." };
+    }
+    if (raw === null || raw === "") return { status: "missing", record: null, message: "No saved review exists for this lesson version." };
+    let all;
     try {
-      const all = readAll(storage);
-      const review = all[lessonId + "@" + contentVersion];
-      if (!review) return null;
+      all = JSON.parse(raw);
+      assert(all && typeof all === "object" && !Array.isArray(all), "Invalid review store.");
+    } catch (_) {
+      return { status: "corrupt", record: null, message: "Saved review data could not be validated. The original browser data has been left untouched." };
+    }
+    const review = all[lessonId + "@" + contentVersion];
+    if (!review) return { status: "missing", record: null, message: "No saved review exists for this lesson version." };
+    try {
+      assert(validator && typeof validator.validateReview === "function", "Review validator is unavailable.");
       validator.validateReview(review);
-      if (review.lesson_id !== lessonId || review.content_version !== contentVersion) return null;
-      return JSON.parse(JSON.stringify(review));
-    } catch (_) { return null; }
+      if (review.lesson_id !== lessonId || review.content_version !== contentVersion) {
+        throw new Error("Review identity does not match this lesson version.");
+      }
+      return { status: "found", record: JSON.parse(JSON.stringify(review)), message: "Saved review loaded." };
+    } catch (_) {
+      return { status: "corrupt", record: null, message: "The saved review for this lesson version is invalid. The original browser data has been left untouched." };
+    }
+  }
+  function load(storage, lessonId, contentVersion, validator) {
+    return loadResult(storage, lessonId, contentVersion, validator).record;
   }
   function listForLesson(storage, lessonId, validator) {
     const all = readAll(storage);
@@ -41,5 +64,5 @@
       catch (_) { return false; }
     }).map((review) => JSON.parse(JSON.stringify(review)));
   }
-  return Object.freeze({ KEY, save, load, listForLesson });
+  return Object.freeze({ KEY, save, load, loadResult, listForLesson });
 });
