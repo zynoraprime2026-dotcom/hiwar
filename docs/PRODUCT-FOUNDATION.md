@@ -107,3 +107,16 @@ Production deployment, domain migration, public launch and consequential changes
 ## 8. Scope boundary
 
 This document covers Hiwar as an Arabic-language learning product within HAQQEOUS Technologies. It does not assign Hiwar ownership of unrelated HAQQEOUS products or services, and it does not authorise domain changes, production deployment, public launch or a dependency on another product.
+
+
+## 9. Multilingual AI conversation direction (2 January 2027)
+
+Hiwar's flagship AI experience should be a supportive Arabic conversation tutor for complete beginners through advanced learners. For beginners, Arabic tutor replies should appear first, with a translation in the learner's selected support language directly underneath. Translation visibility defaults to on and remains under learner control; learners can hide or reveal it at any time. Transliteration remains a separate optional aid.
+
+Keep the learning language (Arabic), support language (translation and explanations), and Arabic variety (MSA or a separately identified dialect track) as distinct settings. English is the first support-language baseline. Additional languages such as Hausa, Twi, French, Spanish and Urdu are candidates for investigation, not yet validated product support.
+
+The current application already displays English translations by default, supports a translation visibility toggle, and has browser Arabic speech synthesis and speech recognition where available. However, the tutor prompt, translation function and UI are currently English-specific; the interface language selector (English/Arabic) is not a learner support-language selector. The current default learner level is intermediate. These are explicit gaps, not completed multilingual capabilities.
+
+The recommended sequence is to add a support-language preference, define and validate a versioned tutor response contract, improve bilingual message rendering and missing-translation recovery, strengthen voice controls and fallbacks, and only then expand support languages. Keep AI and speech providers replaceable. Do not add paid real-time speech, accounts, new databases or cross-device sync without separate review and approval.
+
+See [Multilingual AI Conversation specification](MULTILINGUAL-AI-CONVERSATION.md) for behaviour, architecture, quality gates, cost/privacy safeguards and acceptance criteria. This direction does not authorize production deployment, public launch, merge, paid services or publication of unreviewed Arabic content.
