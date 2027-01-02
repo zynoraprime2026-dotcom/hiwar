@@ -565,7 +565,7 @@ if (!html.includes('<script src="js/lesson-runner.js"></script>') ||
     !sw.includes('"./js/lesson-runner.js"')) {
   errors.push("lesson runner: integration module must load and be precached");
 }
-for (const required of ["gate.assertPublishable(lesson)", "engine.createSession(lesson.exercises)", "progress.load(", "progress.recordResult(", "content_version"]) {
+for (const required of ["gate.assertPublishable(lesson)", "engine.createSession(lesson.exercises)", "progress.loadResult(", "progress.recordResult(", "content_version"]) {
   if (!lessonRunner.includes(required)) errors.push("lesson runner: missing integration boundary " + required);
 }
 if (!runnerTests.includes("blocked") || !runnerTests.includes("persists") ||
