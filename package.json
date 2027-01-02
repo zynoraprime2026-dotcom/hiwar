@@ -1,14 +1,13 @@
 {
   "name": "hiwar",
   "productName": "Hiwar",
-  "version": "2.4.0",
-  "description": "Hiwar (حوار) — a patient AI tutor for Arabic conversation practice. Runs in the browser, installs as a PWA, and ships as a Windows desktop app.",
+  "version": "3.6.1",
+  "description": "Hiwar (حوار) — an independent Arabic-learning and conversation platform developed within HAQQEOUS Technologies.",
   "license": "MIT",
   "author": {
     "name": "Abdul Rahim Abubakar",
     "email": "zynoraprime2026@gmail.com"
   },
-  "homepage": "https://hiwar-zynora1.vercel.app/",
   "repository": {
     "type": "git",
     "url": "https://github.com/zynoraprime2026-dotcom/hiwar.git"
@@ -33,7 +32,8 @@
     "dist": "electron-builder",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "dist:linux": "electron-builder --linux",
+    "test": "node --test tests/*.test.js"
   },
   "devDependencies": {
     "electron": "^45.3.4",
@@ -52,6 +52,9 @@
     },
     "files": [
       "index.html",
+      "educator-review.html",
+      "lesson-authoring.html",
+      "lesson-preview.html",
       "manifest.json",
       "sw.js",
       "css/**/*",

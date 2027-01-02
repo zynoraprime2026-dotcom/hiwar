@@ -994,7 +994,7 @@ const GUIDED_SCENES = {
             ar: "هَلْ أَحْتَاجُ إِلَى صِيَامٍ قَبْلَ التَّحْلِيل؟",
             tr: "hal aḥtāju ilā ṣiyāmin qabla t-taḥlīl?",
             en: "Do I need to fast before the test?",
-            tip: "Always worth asking: صِيَام before a test changes the result.",
+            tip: "This question helps you check whether any preparation is required before a test.",
           },
         ],
       },
@@ -1418,6 +1418,10 @@ function guidedRender() {
 
   const scene = GUIDED_SCENES[guided.scenario];
 
+  if (guided.scenario === "pharmacy" || guided.scenario === "doctor") {
+    chat.appendChild(guidedEl("p", "guided-safety-note", "Language role-play only — this dialogue is not medical advice. Do not use it to choose a medicine, dose, test or treatment. For real symptoms or health decisions, ask a qualified healthcare professional."));
+  }
+
   // the conversation so far stays on screen, like a real exchange
   for (const entry of guided.log) {
     if (entry.role === "partner") {
@@ -1465,6 +1469,7 @@ function guidedChoose(index) {
   if (guided.idx >= scene.steps.length) {
     guided.done = true;
     if (typeof touchStreak === "function") touchStreak();
+    if (typeof recordGuidedCompletion === "function") recordGuidedCompletion(guided.scenario);
   }
   if (typeof touchGoal === "function") touchGoal();
 
@@ -1566,6 +1571,71 @@ function guidedFinishCard() {
 
   card.appendChild(actions);
 
+  // Save the learner's selected phrases to the existing personal vocabulary list.
+  const practised = guided.log.filter((entry) =>
+    entry.role === "user" && entry.opt && entry.ar && entry.en
+  );
+  if (practised.length && typeof saveVocabWord === "function") {
+    const vocabBox = guidedEl("section", "guided-vocab-save");
+    vocabBox.appendChild(guidedEl("p", "guided-vocab-title", "Keep the phrases you practised"));
+    vocabBox.appendChild(guidedEl("p", "guided-vocab-note", "Save your selected Arabic replies with their English meaning and transliteration."));
+    const saveButton = guidedEl("button", "repeat-btn", `＋ Save ${practised.length} practised phrases`);
+    saveButton.type = "button";
+    const saveStatus = guidedEl("p", "guided-vocab-status", "Saved privately in your vocabulary list on this device.");
+    saveStatus.setAttribute("aria-live", "polite");
+    saveStatus.hidden = true;
+    saveButton.addEventListener("click", () => {
+      let added = 0;
+      for (const entry of practised) {
+        if (saveVocabWord(entry.ar, entry.en, entry.tr || "")) added += 1;
+      }
+      saveButton.disabled = true;
+      saveButton.textContent = added ? `Saved ${added} phrase${added === 1 ? "" : "s"} ✓` : "Already saved ✓";
+      saveStatus.textContent = added
+        ? `${added} phrase${added === 1 ? "" : "s"} added to your vocabulary list.`
+        : "These phrases are already in your vocabulary list.";
+      saveStatus.hidden = false;
+    });
+    vocabBox.appendChild(saveButton);
+    vocabBox.appendChild(saveStatus);
+    card.appendChild(vocabBox);
+  }
+
+  // A private, device-only reflection helps learners decide what to revisit.
+  const reflection = guidedEl("section", "guided-reflection");
+  reflection.setAttribute("aria-label", "Your lesson reflection");
+  reflection.appendChild(guidedEl("p", "guided-reflection-title", "How did this lesson feel?"));
+  reflection.appendChild(guidedEl("p", "guided-reflection-note", "Choose your own next step. This is not a test score."));
+  const choices = [
+    ["confident", "😊 I feel confident"],
+    ["practise", "🙂 I need more practice"],
+    ["review", "🌱 I want to review this"],
+  ];
+  const saved = typeof getGuidedReflection === "function"
+    ? getGuidedReflection(guided.scenario)
+    : null;
+  const choiceRow = guidedEl("div", "guided-reflection-choices");
+  const status = guidedEl("p", "guided-reflection-status", saved ? "Your previous reflection is selected." : "Your choice is saved only on this device.");
+  status.setAttribute("aria-live", "polite");
+  for (const [value, label] of choices) {
+    const button = guidedEl("button", "guided-reflection-choice" + (saved === value ? " selected" : ""), label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(saved === value));
+    button.addEventListener("click", () => {
+      if (typeof recordGuidedReflection === "function") recordGuidedReflection(guided.scenario, value);
+      for (const sibling of choiceRow.querySelectorAll("button")) {
+        const active = sibling === button;
+        sibling.classList.toggle("selected", active);
+        sibling.setAttribute("aria-pressed", String(active));
+      }
+      status.textContent = "Your reflection was saved on this device.";
+    });
+    choiceRow.appendChild(button);
+  }
+  reflection.appendChild(choiceRow);
+  reflection.appendChild(status);
+  card.appendChild(reflection);
+
   const upgrade = guidedEl("p", "guided-upgrade");
   upgrade.innerHTML =
     "Guided practice scores how clearly you say each line, but it will not hold a free conversation. " +
@@ -1595,6 +1665,7 @@ function guidedTextAnswer(text) {
   if (guided.idx >= scene.steps.length) {
     guided.done = true;
     if (typeof touchStreak === "function") touchStreak();
+    if (typeof recordGuidedCompletion === "function") recordGuidedCompletion(guided.scenario);
   }
   if (typeof touchGoal === "function") touchGoal();
   guidedRender();

@@ -107,6 +107,59 @@
     "5 replies": "٥ ردود",
     "10 replies": "١٠ ردود",
     "20 replies": "٢٠ ردود",
+    "Explore the six learning pillars": "استكشف محاور تعلّم العربية الستة",
+    "Choose what you want to work on today.": "اختر ما تريد التدرّب عليه اليوم.",
+    "Learn": "تعلّم",
+    "Continue your level-based guided learning path.": "تابع مسار التعلّم الموجّه حسب مستواك.",
+    "Listen": "استمع",
+    "Generate an Arabic phrase, listen and replay it. Tutor connection required.": "أنشئ عبارة عربية واستمع إليها وأعد تشغيلها. يتطلب الاتصال بالمعلّم.",
+    "Speak": "تحدّث",
+    "Use voice input where your browser supports it.": "استخدم الإدخال الصوتي إذا كان متصفحك يدعمه.",
+    "Understand": "افهم",
+    "Explore Arabic words in the built-in dictionary.": "استكشف الكلمات العربية في المعجم المدمج.",
+    "Practise": "تدرّب",
+    "Work through guided, scenario-based conversations.": "تدرّب من خلال محادثات موجّهة حسب المواقف.",
+    "Improve": "طوّر",
+    "Review saved vocabulary, mistakes and quizzes.": "راجع المفردات المحفوظة والأخطاء والاختبارات.",
+    "Arabic foundations": "أساسيات اللغة العربية",
+    "Explore a guided introduction to Arabic writing direction and letter shapes.": "استكشف مقدمة موجّهة إلى اتجاه الكتابة العربية وأشكال الحروف.",
+    "A short, guided introduction to the Arabic script": "مقدمة قصيرة وموجّهة إلى الكتابة العربية",
+    "Preview · educator review pending": "معاينة · بانتظار مراجعة المعلّم",
+    "Explore foundations": "استكشف الأساسيات",
+    "Arabic Writing Direction and Letter Shapes": "اتجاه الكتابة العربية وأشكال الحروف",
+    "A pre-beginner learning preview": "معاينة تعليمية للمبتدئين الجدد",
+    "Preview only — not yet an approved lesson": "معاينة فقط — لم يُعتمد الدرس بعد",
+    "Arabic examples and learning activities are held back until a qualified Arabic educator reviews them.": "لن تُتاح الأمثلة العربية والأنشطة التعليمية حتى يراجعها معلّم مؤهّل للغة العربية.",
+    "YOUR LEARNING JOURNEY": "رحلتك التعليمية",
+    "WHAT YOU WILL EXPLORE": "ما ستتعرّف عليه",
+    "Learning activity not released": "النشاط التعليمي غير متاح",
+    "This activity is not available yet. Its Arabic examples, instructions and answer key must be reviewed before it can be used.": "هذا النشاط غير متاح حاليًا. يجب مراجعة أمثلته العربية وتعليماته وإجاباته قبل استخدامه.",
+    "Content status: awaiting educator review": "حالة المحتوى: بانتظار مراجعة المعلّم",
+    "Preview only. Exploring these steps does not count as completing the Arabic lesson.": "معاينة فقط. استكشاف هذه الخطوات لا يُعدّ إكمالًا للدرس العربي.",
+    "Return to Hiwar": "العودة إلى حوار",
+    "Previous": "السابق",
+    "Next step": "الخطوة التالية",
+    "Finish preview": "إنهاء المعاينة",
+    "Step ": "الخطوة ",
+    " of ": " من ",
+    " steps explored in preview": " خطوات تم استكشافها في المعاينة",
+    "Preview finished. The lesson remains unpublished pending educator review.": "انتهت المعاينة. يظل الدرس غير منشور حتى يراجعه معلّم مختص.",
+    "Your preview position is saved on this device only. It is separate from completed lesson progress.": "يُحفظ موضعك في المعاينة على هذا الجهاز فقط، وهو منفصل عن تقدّم الدروس المكتملة.",
+    "Discover the writing direction": "اكتشف اتجاه الكتابة",
+    "Notice letter shapes": "لاحظ أشكال الحروف",
+    "Match the forms": "طابق الأشكال",
+    "Sort what you notice": "صنّف ما تلاحظه",
+    "Reflect and review": "تأمّل وراجع",
+    "Introduce the right-to-left direction using a clear visual demonstration.": "التعرّف على اتجاه الكتابة من اليمين إلى اليسار من خلال عرض بصري واضح.",
+    "Help learners observe that written letter forms can change according to position.": "مساعدة المتعلّمين على ملاحظة تغيّر شكل الحرف المكتوب بحسب موضعه.",
+    "Practise recognition without requiring unsupported production.": "التدرّب على التعرّف إلى الأشكال دون مطالبة المتعلّم بكتابتها قبل الاستعداد.",
+    "Reinforce visual discrimination with a small, carefully sequenced set.": "تعزيز التمييز البصري من خلال مجموعة صغيرة مرتّبة بعناية.",
+    "Encourage confidence-aware reflection rather than a proficiency claim.": "تشجيع المتعلّم على التأمّل في ثقته دون ادّعاء بلوغ مستوى من الإتقان.",
+    "Follow a visual guide from the right side toward the left.": "اتّبع دليلًا بصريًا من جهة اليمين نحو اليسار.",
+    "Compare a small set of approved examples and notice similarities and differences.": "قارن مجموعة صغيرة من الأمثلة المعتمدة ولاحظ أوجه التشابه والاختلاف.",
+    "Select the form that matches the educator-provided model.": "اختر الشكل المطابق للنموذج الذي قدّمه المعلّم.",
+    "Group example cards according to the reviewed task instruction.": "صنّف بطاقات الأمثلة وفق تعليمات النشاط التي تمت مراجعتها.",
+    "Choose whether the direction and shape idea feels new, developing or comfortable.": "حدّد ما إذا كان فهم اتجاه الكتابة وأشكال الحروف جديدًا عليك أو قيد التقدّم أو أصبح مألوفًا.",
     "You can switch between the two at any time, and your progress is kept on this device only.":
       "يمكنك التنقّل بين الوضعين في أي وقت، وتقدّمك محفوظ على هذا الجهاز وحده.",
 
@@ -342,8 +395,8 @@
     html.dir = lang === "ar" ? "rtl" : "ltr";
     document.title =
       lang === "ar"
-        ? "حوار — معلّم المحادثة العربية"
-        : "Hiwar — Arabic Conversation Tutor";
+        ? "حوار — تعلّم العربية والمحادثة"
+        : "Hiwar (حوار) — Arabic Learning & Conversation";
   }
 
   function setLang(lang) {

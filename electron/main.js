@@ -42,7 +42,13 @@ function resolveAssetPath(requestUrl) {
   } catch {
     return null;
   }
-  let relative = decodeURIComponent(pathname).replace(/^\/+/, "");
+  let relative;
+  try {
+    relative = decodeURIComponent(pathname).replace(/^\/+/, "");
+  } catch {
+    // Malformed percent-encoding must not escape the protocol handler.
+    return null;
+  }
   if (relative === "" || relative.endsWith("/")) relative += "index.html";
   const target = path.normalize(path.join(APP_ROOT, relative));
   const root = APP_ROOT.endsWith(path.sep) ? APP_ROOT : APP_ROOT + path.sep;
@@ -155,8 +161,8 @@ function createWindow() {
     minWidth: 380,
     minHeight: 520,
     show: false,
-    backgroundColor: "#0f172a",
-    title: "Hiwar — Arabic Conversation Tutor",
+    backgroundColor: "#FBF9F4",
+    title: "Hiwar — Arabic Learning & Conversation",
     autoHideMenuBar: false,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),

@@ -1,7 +1,7 @@
 /* ================================================================
    Hiwar (حوار) — Arabic Conversation Tutor
    Chat UI, AI tutor (OpenAI-compatible API), voice in/out,
-   listen & repeat with pronunciation scoring, dialects,
+   listen & repeat with transcript matching, dialects,
    tap-to-learn vocabulary, quizzes, transliteration,
    streak + mistake tracking. All state in localStorage.
    ================================================================ */
@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "2.4.0";
+const APP_VERSION = "3.6.1";
 
 const LS = {
   settings: "hiwar_settings",
@@ -18,6 +18,9 @@ const LS = {
   history: "hiwar_history",
   vocab: "hiwar_vocab",
   goal: "hiwar_goal",
+  learningPath: "hiwar_learning_path",
+  reflections: "hiwar_lesson_reflections",
+  vocabReview: "hiwar_vocab_review",
 };
 
 const state = {
@@ -28,6 +31,9 @@ const state = {
     model: "openai/gpt-4o-mini",
     tts: true,
     goal: 10,
+    supportLanguage: "en",
+    showTranslations: true,
+    showTransliteration: false,
   },
   scenario: "greetings",
   level: "intermediate",
@@ -81,15 +87,40 @@ function loadLS(key, fallback) {
     return fallback;
   }
 }
+let storageWarningShown = false;
 function saveLS(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    if (!storageWarningShown && typeof document !== "undefined" && document.body) {
+      storageWarningShown = true;
+      showToast("Hiwar could not save some learning data on this device. Export a backup and check available browser storage.");
+    }
+    return false;
+  }
 }
 
 function loadSettings() {
   const s = loadLS(LS.settings, null);
-  if (s) Object.assign(state.settings, s);
+  if (s && typeof s === "object" && !Array.isArray(s)) Object.assign(state.settings, s);
+  const preferences = window.HiwarLearnerPreferences?.normalize(state.settings);
+  if (preferences) Object.assign(state.settings, preferences);
+  state.translations = state.settings.showTranslations;
+  state.translit = state.settings.showTransliteration;
 }
 function saveSettings() { saveLS(LS.settings, state.settings); }
+
+/* Keep the first-run choices and the main controls in sync. A returning
+   learner may have changed level or goal since the welcome dialog was shown. */
+function syncWelcomePreferences() {
+  document.querySelectorAll("#welcome-level button").forEach((button) => {
+    button.classList.toggle("on", button.dataset.level === state.level);
+  });
+  document.querySelectorAll("#welcome-goal button").forEach((button) => {
+    button.classList.toggle("on", Number(button.dataset.goal) === state.settings.goal);
+  });
+}
 
 function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -127,6 +158,73 @@ function renderGoalChip() {
   $("goal-count").textContent = Math.min(p.count, state.settings.goal) + "/" + state.settings.goal;
   $("goal-chip")?.classList.toggle("done", p.count >= state.settings.goal);
 }
+
+/* ---------------- Personal learning path ---------------- */
+function getLearningPath() {
+  const saved = loadLS(LS.learningPath, { completed: [] });
+  const completed = Array.isArray(saved?.completed)
+    ? [...new Set(saved.completed.filter((key) => typeof key === "string" && SCENARIOS[key] && window.HiwarGuided?.scenes?.[key]))]
+    : [];
+  return { completed };
+}
+
+function recordGuidedCompletion(sceneKey) {
+  if (!SCENARIOS[sceneKey] || !window.HiwarGuided?.scenes?.[sceneKey]) return;
+  const progress = getLearningPath();
+  if (!progress.completed.includes(sceneKey)) {
+    progress.completed.push(sceneKey);
+    saveLS(LS.learningPath, progress);
+  }
+  renderLearningPath();
+}
+
+function getGuidedReflections() {
+  const saved = loadLS(LS.reflections, {});
+  if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+  const allowed = new Set(["confident", "practise", "review"]);
+  return Object.fromEntries(Object.entries(saved).filter(([key, value]) =>
+    SCENARIOS[key] && window.HiwarGuided?.scenes?.[key] &&
+    value && allowed.has(value.rating) && typeof value.updatedAt === "string"
+  ));
+}
+
+function getGuidedReflection(sceneKey) {
+  if (!SCENARIOS[sceneKey]) return null;
+  return getGuidedReflections()[sceneKey]?.rating || null;
+}
+
+function recordGuidedReflection(sceneKey, rating) {
+  if (!SCENARIOS[sceneKey] || !window.HiwarGuided?.scenes?.[sceneKey] ||
+      !["confident", "practise", "review"].includes(rating)) return;
+  const reflections = getGuidedReflections();
+  reflections[sceneKey] = { rating, updatedAt: new Date().toISOString() };
+  saveLS(LS.reflections, reflections);
+}
+
+function renderLearningPath() {
+  const panel = $("learning-path");
+  if (!panel) return;
+  const lessons = Object.entries(SCENARIOS).filter(([key, scene]) =>
+    key !== "free" && scene.level === state.level && window.HiwarGuided?.scenes?.[key]
+  );
+  const progress = getLearningPath();
+  const completed = lessons.filter(([key]) => progress.completed.includes(key)).length;
+  const next = lessons.find(([key]) => !progress.completed.includes(key)) || lessons[0];
+  const total = lessons.length;
+  const percent = total ? Math.round((completed / total) * 100) : 0;
+  $("learning-path-level").textContent = state.level[0].toUpperCase() + state.level.slice(1) + " learning path";
+  $("learning-path-count").textContent = completed + " of " + total + " lessons completed";
+  $("learning-path-fill").style.width = percent + "%";
+  $("learning-path-bar").setAttribute("aria-valuenow", String(percent));
+  $("learning-path-next").textContent = completed === total && total
+    ? "Review: " + (next?.[1].label || "a lesson")
+    : "Continue: " + (next?.[1].label || "choose a lesson");
+  $("learning-path-next").disabled = !next;
+  $("learning-path-next").dataset.scene = next?.[0] || "";
+  $("learning-path-status").textContent = total
+    ? (completed === total ? "You have completed this level's guided lessons. Revisit any lesson to keep practising." : "Your next recommended lesson is ready. You can still choose any scene from the menu.")
+    : "No guided lessons are available for this level yet.";
+}
 function touchGoal() {
   const p = getGoalProgress();
   p.count += 1;
@@ -162,6 +260,132 @@ function recordMistake(userText, note) {
   state.session.mistakes += 1;
 }
 function getVocab() { return loadLS(LS.vocab, []); }
+/* ---------------- Local vocabulary review schedule ----------------
+   A deliberately simple learner-controlled schedule, not a validated
+   spaced-repetition algorithm. Review state stays on this device. */
+function getVocabReviewState() {
+  const raw = loadLS(LS.vocabReview, {});
+  const stateMap = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const words = new Set(getVocab().map((v) => v.word));
+  const clean = {};
+  for (const [word, item] of Object.entries(stateMap)) {
+    if (!words.has(word) || !item || typeof item !== "object") continue;
+    const nextAt = Number(item.nextAt);
+    const reviews = Number(item.reviews);
+    const interval = Number(item.interval);
+    clean[word] = {
+      nextAt: Number.isFinite(nextAt) && nextAt > 0 ? nextAt : 0,
+      reviews: Number.isSafeInteger(reviews) && reviews > 0 ? reviews : 0,
+      interval: [1, 3, 7, 14].includes(interval) ? interval : 0,
+      lastReviewed: typeof item.lastReviewed === "string" ? item.lastReviewed : "",
+    };
+  }
+  return clean;
+}
+function getDueVocabulary() {
+  const now = Date.now();
+  const review = getVocabReviewState();
+  return getVocab().filter((word) => !review[word.word] || review[word.word].nextAt <= now);
+}
+function recordVocabularyReview(word, remembered) {
+  const review = getVocabReviewState();
+  const previous = review[word] || { reviews: 0, interval: 0 };
+  const intervals = [1, 3, 7, 14];
+  const interval = remembered
+    ? intervals[Math.min(intervals.indexOf(previous.interval) + 1, intervals.length - 1)]
+    : 0;
+  const nextAt = remembered
+    ? Date.now() + interval * 24 * 60 * 60 * 1000
+    : Date.now() + 10 * 60 * 1000;
+  review[word] = {
+    reviews: previous.reviews + 1,
+    interval,
+    nextAt,
+    lastReviewed: new Date().toISOString(),
+  };
+  saveLS(LS.vocabReview, review);
+}
+function startVocabularyReview() {
+  const vocab = getVocab();
+  if (!vocab.length) {
+    alert("Save a few Arabic words or phrases to your vocabulary before starting a review.");
+    return;
+  }
+  quiz.type = "review";
+  quiz.items = shuffle(getDueVocabulary());
+  quiz.idx = 0;
+  quiz.score = 0;
+  showQuizArea();
+  $("quiz-word").classList.remove("quiz-word-en");
+  $("quiz-next").classList.add("hidden");
+  if (!quiz.items.length) {
+    $("quiz-progress").textContent = "Vocabulary review";
+    $("quiz-word").textContent = "";
+    $("quiz-options").innerHTML = "";
+    $("quiz-feedback").textContent = "";
+    $("quiz-done").classList.remove("hidden");
+    const next = Object.values(getVocabReviewState())
+      .map((item) => item.nextAt).filter((time) => time > Date.now()).sort((a, b) => a - b)[0];
+    $("quiz-done").textContent = next
+      ? "You are up to date. Your next scheduled review is " + new Date(next).toLocaleString() + "."
+      : "You are up to date. New saved words will appear here when they are due.";
+    return;
+  }
+  renderVocabularyReviewCard();
+}
+function renderVocabularyReviewCard() {
+  const item = quiz.items[quiz.idx];
+  $("quiz-progress").textContent = "Review " + (quiz.idx + 1) + " / " + quiz.items.length;
+  $("quiz-word").textContent = item.word;
+  $("quiz-feedback").textContent = "Try to remember the meaning before revealing it.";
+  $("quiz-feedback").className = "quiz-feedback";
+  $("quiz-options").innerHTML = "";
+  $("quiz-next").classList.add("hidden");
+  $("quiz-done").classList.add("hidden");
+  const reveal = document.createElement("button");
+  reveal.className = "quiz-option";
+  reveal.textContent = "👁 Reveal meaning";
+  reveal.addEventListener("click", () => {
+    if (reveal.dataset.revealed) return;
+    reveal.dataset.revealed = "1";
+    reveal.textContent = item.meaning;
+    reveal.classList.add("revealed");
+    $("quiz-feedback").textContent = item.sentence
+      ? "Example / transliteration: " + item.sentence
+      : "How well did you remember it?";
+    const actions = document.createElement("div");
+    actions.className = "review-rating-actions";
+    const again = document.createElement("button");
+    again.className = "quiz-option";
+    again.textContent = "Practise again · 10 min";
+    const remembered = document.createElement("button");
+    remembered.className = "quiz-option";
+    remembered.textContent = "I remembered · schedule next review";
+    const rate = (known) => {
+      recordVocabularyReview(item.word, known);
+      if (known) quiz.score += 1;
+      quiz.idx += 1;
+      if (quiz.idx < quiz.items.length) renderVocabularyReviewCard();
+      else finishVocabularyReview();
+    };
+    again.addEventListener("click", () => rate(false));
+    remembered.addEventListener("click", () => rate(true));
+    actions.append(again, remembered);
+    $("quiz-options").appendChild(actions);
+  });
+  $("quiz-options").appendChild(reveal);
+}
+function finishVocabularyReview() {
+  $("quiz-word").textContent = "";
+  $("quiz-options").innerHTML = "";
+  $("quiz-feedback").textContent = "";
+  $("quiz-done").classList.remove("hidden");
+  $("quiz-done").innerHTML =
+    '<p class="quiz-score">' + quiz.score + " / " + quiz.items.length + " remembered</p>" +
+    '<p class="quiz-msg">Review complete. Words marked “Practise again” return after 10 minutes; remembered words move through simple 1, 3, 7 and 14 day intervals.</p>';
+  $("quiz-next").classList.add("hidden");
+}
+
 function saveVocabWord(word, meaning, sentence) {
   const vocab = getVocab();
   const norm = word.trim();
@@ -193,6 +417,9 @@ function renderStudyLists() {
   }
   // vocabulary
   const vocab = getVocab();
+  const dueCount = getDueVocabulary().length;
+  const reviewButton = $("btn-vocab-review");
+  if (reviewButton) reviewButton.textContent = "🧠 Vocabulary review (" + dueCount + " due)";
   const vWrap = $("vocab-list");
   $("vocab-n").textContent = vocab.length;
   vWrap.innerHTML = "";
@@ -204,7 +431,8 @@ function renderStudyLists() {
       card.className = "mistake-card";
       card.innerHTML = `<div class="m-ar">${escapeHtml(v.word)}
           <button class="word-del" data-word="${escapeHtml(v.word)}" title="Remove">×</button></div>
-        <div class="m-note">${escapeHtml(v.meaning)}</div>`;
+        <div class="m-note">${escapeHtml(v.meaning)}</div>
+        ${v.sentence ? `<div class="m-example">${escapeHtml(v.sentence)}</div>` : ""}`;
       vWrap.appendChild(card);
     }
     vWrap.querySelectorAll(".word-del").forEach((b) =>
@@ -362,6 +590,7 @@ function showQuizArea() {
   $("study-lists").classList.add("hidden");
   $("btn-quiz-vocab").classList.add("hidden");
   $("btn-quiz-mistakes").classList.add("hidden");
+  $("btn-vocab-review").classList.add("hidden");
   $("btn-quiz-back").classList.remove("hidden");
   if (quiz.type === "vocab") $("quiz-word").classList.remove("quiz-word-en");
 }
@@ -370,6 +599,7 @@ function showStudyLists() {
   $("study-lists").classList.remove("hidden");
   $("btn-quiz-vocab").classList.remove("hidden");
   $("btn-quiz-mistakes").classList.remove("hidden");
+  $("btn-vocab-review").classList.remove("hidden");
   $("btn-quiz-back").classList.add("hidden");
   $("quiz-done").classList.add("hidden");
 }
@@ -434,14 +664,16 @@ function addMessage(msg, opts = {}) {
     const tbtn = document.createElement("button");
     tbtn.type = "button";
     tbtn.className = "translate-btn";
-    tbtn.textContent = "🌐 Translate";
+    tbtn.setAttribute("aria-label", "Show English translation");
+    tbtn.textContent = "🌐 English translation unavailable — tap to retry";
     tbtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       tbtn.disabled = true;
       tbtn.textContent = "Translating…";
       try {
         const en = await translateArabic(msg.ar);
-        msg.en = en;
+        if (!en || !en.trim()) throw new Error("The translation service returned an empty result.");
+        msg.en = en.trim();
         const enDiv = document.createElement("div");
         enDiv.className = "en";
         enDiv.textContent = en;
@@ -449,7 +681,7 @@ function addMessage(msg, opts = {}) {
         saveLS(LS.history, { scenario: state.scenario, messages: state.messages.slice(-40) });
       } catch {
         tbtn.disabled = false;
-        tbtn.textContent = "🌐 Retry translate";
+        tbtn.textContent = "⚠️ English translation unavailable — retry";
       }
     });
     bubble.appendChild(tbtn);
@@ -687,7 +919,7 @@ async function chatCompletion(messages, maxTokens = 400, temperature = 0.8) {
 }
 
 async function translateArabic(text) {
-  return chatCompletion(
+  const result = await chatCompletion(
     [
       { role: "system", content: "Translate the user's Arabic text into natural English. Reply with ONLY the English translation. No Arabic, no explanations, no quotes." },
       { role: "user", content: text },
@@ -695,6 +927,10 @@ async function translateArabic(text) {
     200,
     0.3
   );
+  if (typeof result !== "string" || !result.trim()) {
+    throw new Error("The translation service returned an empty result.");
+  }
+  return result.trim();
 }
 
 function sanitizeAI(raw) {
@@ -705,18 +941,11 @@ function sanitizeAI(raw) {
 }
 
 function parseAI(raw) {
-  raw = sanitizeAI(raw);
-  const out = { ar: "", en: "", tr: "", feedback: "none" };
-  const arM = raw.match(/AR\s*[:：]\s*([\s\S]*?)(?=\n\s*EN\s*[:：]|\n\s*TR\s*[:：]|\n\s*FEEDBACK\s*[:：]|$)/i);
-  const enM = raw.match(/EN\s*[:：]\s*([\s\S]*?)(?=\n\s*TR\s*[:：]|\n\s*FEEDBACK\s*[:：]|$)/i);
-  const trM = raw.match(/TR\s*[:：]\s*([\s\S]*?)(?=\n\s*EN\s*[:：]|\n\s*FEEDBACK\s*[:：]|$)/i);
-  const fbM = raw.match(/FEEDBACK\s*[:：]\s*([\s\S]*)$/i);
-  if (arM) out.ar = arM[1].trim();
-  if (enM) out.en = enM[1].trim();
-  if (trM) out.tr = trM[1].trim();
-  if (fbM) out.feedback = fbM[1].trim();
-  if (!out.ar) out.ar = raw.trim();
-  return out;
+  const parsed = window.HiwarTutorResponse?.parse(raw);
+  if (!parsed?.ok) {
+    throw new Error("The tutor returned a response we could not safely read. Please try again.");
+  }
+  return parsed;
 }
 
 function systemPrompt() {
@@ -727,19 +956,12 @@ function systemPrompt() {
     LEVEL_GUIDE[state.level],
     `Current role-play scenario: ${sc.label}. ${sc.brief}`,
     "Keep replies short (1-3 sentences), natural, and always end with a question to keep the conversation flowing.",
-    "ALWAYS respond in EXACTLY this plain-text format, nothing else:",
-    "AR: <your Arabic reply>",
-    "TR: <Latin transliteration of your reply, e.g. 'Sabah al-khayr! Kayf haluk?'>",
-    "EN: <English translation of your reply>",
-    "FEEDBACK: <if the user's last message had a grammar, vocabulary, or spelling mistake, briefly explain it in simple English and show the corrected Arabic; if it was correct or this is the first message, write: none>",
-    "",
-    "Example of your EXACT response format:",
-    "AR: صباح الخير! كيف حالك اليوم؟",
-    "TR: Sabah al-khayr! Kayf haluk al-yawm?",
-    "EN: Good morning! How are you today?",
-    "FEEDBACK: none",
-    "",
-    "Never use markdown, bold text, or extra labels. Always output all four lines (AR, TR, EN, FEEDBACK) on every reply.",
+    "The learner support language for this session is " + window.HiwarLearnerPreferences.label(state.settings.supportLanguage) + " (language code " + state.settings.supportLanguage + "). Keep Arabic as the learning language.",
+    "Return exactly one valid JSON object and no markdown or surrounding text.",
+    "Use this exact JSON shape: {\"schema_version\":1,\"arabic_text\":\"...\",\"support_translation\":\"...\",\"support_language\":\"en\",\"transliteration\":\"...\",\"feedback\":\"none\"}.",
+    "arabic_text must contain your Arabic reply. support_translation must translate that reply into English. support_language must be exactly en. transliteration is a Latin-script aid. feedback must be a short English correction or the word none.",
+    "Keep replies short (normally one to three sentences) and end with one manageable question. Do not include HTML.",
+    "Example JSON: {\"schema_version\":1,\"arabic_text\":\"صباح الخير! كيف حالك اليوم؟\",\"support_translation\":\"Good morning! How are you today?\",\"support_language\":\"en\",\"transliteration\":\"Sabah al-khayr! Kayfa haluka al-yawm?\",\"feedback\":\"none\"}",
   ].join("\n");
 }
 
@@ -781,7 +1003,7 @@ async function sendMessage(textOverride) {
   try {
     const reply = await callAI();
     removeTyping();
-    addMessage({ role: "assistant", ar: reply.ar, en: reply.en, tr: reply.tr, feedback: reply.feedback });
+    addMessage({ role: "assistant", ar: reply.ar, en: reply.en, tr: reply.tr, feedback: reply.feedback, supportLanguage: reply.supportLanguage });
     touchStreak();
     if (reply.feedback && reply.feedback.toLowerCase() !== "none") {
       recordMistake(text, reply.feedback);
@@ -789,6 +1011,7 @@ async function sendMessage(textOverride) {
     if (!reply.en && reply.ar) {
       try {
         const en = await translateArabic(reply.ar);
+        if (!en || !en.trim()) throw new Error("The translation service returned an empty result.");
         const last = state.messages[state.messages.length - 1];
         if (last && last.role === "assistant" && !last.en) {
           last.en = en;
@@ -879,6 +1102,7 @@ let repeatPhrase = null; // {ar, en, tr}
 
 async function fetchRepeatPhrase() {
   if (!hasAI()) { showKeyNotice(); return; }
+  repeatPhrase = null;
   const sc = SCENARIOS[state.scenario];
   $("repeat-phrase").textContent = "…";
   $("repeat-en").textContent = "";
@@ -895,10 +1119,12 @@ async function fetchRepeatPhrase() {
             "Give ONE short useful sentence (5-10 words)." +
               (state.level === "beginner" ? " Include full tashkeel (vocalization)." : "") +
               " Vary the topic each time.",
-            "Respond ONLY in this format:",
-            "AR: <Arabic sentence>",
-            "TR: <Latin transliteration>",
-            "EN: <English translation>",
+            "Return exactly one valid JSON object and no markdown.",
+            'Use this exact shape: {"schema_version":1,"arabic_text":"...","support_translation":"...","support_language":"en","transliteration":"...","feedback":"none"}.',
+            "arabic_text MUST contain a real Arabic-script sentence, not English or transliteration.",
+            "support_translation MUST be the English meaning of that Arabic sentence.",
+            "support_language must be exactly en. transliteration must use Latin letters.",
+            'Example: {"schema_version":1,"arabic_text":"أُرِيدُ كُوبًا مِنَ الْمَاءِ.","support_translation":"I would like a glass of water.","support_language":"en","transliteration":"Uridu kubban min al-ma.","feedback":"none"}.',
           ].join("\n") },
         { role: "user", content: previousPhrase ? "Give a NEW sentence, different from: " + previousPhrase.ar : "Give a sentence." },
       ],
@@ -906,6 +1132,9 @@ async function fetchRepeatPhrase() {
       1.0
     );
     const parsed = parseAI(raw);
+    if (!parsed.en || !/[A-Za-z]/.test(parsed.en)) {
+      throw new Error("The phrase generator did not provide an English translation. Please try again.");
+    }
     repeatPhrase = parsed;
     $("repeat-phrase").textContent = parsed.ar;
     $("repeat-en").textContent = state.translations && parsed.en ? parsed.en : "";
@@ -961,9 +1190,9 @@ function handleRepeatAttempt(saidText) {
   $("score-fill").style.width = Math.max(4, score) + "%";
   $("score-fill").style.background = score >= 80 ? "#22c55e" : score >= 50 ? "#f59e0b" : "#ef4444";
   $("repeat-verdict").textContent =
-    score >= 85 ? "🌟 Excellent pronunciation!" :
-    score >= 60 ? "💪 Close! Listen again and repeat." :
-    "🌱 Keep trying — tap 🔊 to hear it slowly.";
+    score >= 85 ? "🌟 Excellent transcript match!" :
+    score >= 60 ? "💪 Close transcript match — listen and try again." :
+    "🌱 Keep practising — listen again and repeat.";
   $("repeat-missed").textContent = missed.length ? "Words to work on: " + missed.join(" ") : "";
   $("repeat-result").classList.remove("hidden");
   touchStreak();
@@ -1224,18 +1453,21 @@ function trapFocus(e) {
 function openSettings() {
   $("set-goal").value = state.settings.goal;
   $("set-tts").checked = state.settings.tts;
+  $("set-support-language").value = state.settings.supportLanguage;
   openModal("modal-settings");
 }
 function saveSettingsFromModal() {
   state.settings.goal = Math.min(100, Math.max(1, parseInt($("set-goal").value, 10) || 10));
   state.settings.tts = $("set-tts").checked;
+  state.settings.supportLanguage = window.HiwarLearnerPreferences.normalizeLanguage($("set-support-language").value);
   saveSettings();
   renderGoalChip();
+  syncWelcomePreferences();
   closeModal("modal-settings");
 }
 
 /* ---------------- Backup & restore ---------------- */
-const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal];
+const BACKUP_KEYS = [LS.settings, LS.streak, LS.mistakes, LS.history, LS.vocab, LS.goal, LS.learningPath, LS.reflections, LS.vocabReview];
 
 function setDataStatus(text) {
   const el = $("data-status");
@@ -1367,6 +1599,8 @@ async function init() {
       x.classList.toggle("active", x.dataset.level === state.level)
     );
   }
+  syncWelcomePreferences();
+  renderLearningPath();
   renderStreak();
   renderGoalChip();
 
@@ -1453,10 +1687,12 @@ if (window.HiwarI18n) {
   // Study: quizzes + word save
   $("btn-quiz-vocab").addEventListener("click", startVocabQuiz);
   $("btn-quiz-mistakes").addEventListener("click", startMistakesQuiz);
+  $("btn-vocab-review").addEventListener("click", startVocabularyReview);
   $("btn-quiz-back").addEventListener("click", showStudyLists);
   $("quiz-next").addEventListener("click", () => {
     quiz.idx += 1;
     if (quiz.type === "vocab") renderVocabQuestion();
+    else if (quiz.type === "review") renderVocabularyReviewCard();
     else renderMistakesCard();
   });
   $("btn-word-save").addEventListener("click", () => {
@@ -1486,6 +1722,45 @@ if (window.HiwarI18n) {
   });
 
   // Controls
+  $("learning-path-next").addEventListener("click", (e) => {
+    const scene = e.currentTarget.dataset.scene;
+    if (!scene || !SCENARIOS[scene]) return;
+    state.scenario = scene;
+    $("scenario-select").value = scene;
+    startGuidedMode();
+  });
+
+  // Six-pillar shortcuts deliberately route only to existing, working features.
+  document.querySelectorAll("[data-learning-pillar]").forEach((button) => {
+    button.addEventListener("click", () => {
+      switch (button.dataset.learningPillar) {
+        case "learn":
+          $("learning-path-next").click();
+          break;
+        case "listen":
+          document.querySelector('.mode-btn[data-mode="repeat"]')?.click();
+          requestAnimationFrame(() => $("btn-repeat-play")?.focus());
+          break;
+        case "speak":
+          document.querySelector('.mode-btn[data-mode="chat"]')?.click();
+          $("btn-mic")?.focus();
+          showToast("Tap the microphone to speak. Availability depends on your browser.");
+          break;
+        case "understand":
+          openDictionary();
+          $("dict-search")?.focus();
+          break;
+        case "practise":
+          startGuidedMode();
+          break;
+        case "improve":
+          showStudyLists();
+          renderStudyLists();
+          openModal("modal-study");
+          break;
+      }
+    });
+  });
   $("scenario-select").addEventListener("change", (e) => {
     state.scenario = e.target.value;
     if (window.HiwarGuided && window.HiwarGuided.isActive()) window.HiwarGuided.start(state.scenario);
@@ -1497,6 +1772,8 @@ if (window.HiwarI18n) {
       b.classList.add("active");
       state.level = b.dataset.level;
       saveLS("hiwar_level", state.level);
+      syncWelcomePreferences();
+      renderLearningPath();
     })
   );
   $("dialect-select").addEventListener("change", (e) => {
@@ -1527,6 +1804,8 @@ if (window.HiwarI18n) {
   );
   $("btn-translation").addEventListener("click", () => {
     state.translations = !state.translations;
+    state.settings.showTranslations = state.translations;
+    saveSettings();
     const btn = $("btn-translation");
     btn.classList.toggle("on", state.translations);
     btn.querySelector(".toggle-text").textContent = state.translations ? "On" : "Off";
@@ -1536,6 +1815,8 @@ if (window.HiwarI18n) {
   });
   $("btn-translit").addEventListener("click", () => {
     state.translit = !state.translit;
+    state.settings.showTransliteration = state.translit;
+    saveSettings();
     const btn = $("btn-translit");
     btn.classList.toggle("on", state.translit);
     btn.querySelector(".toggle-text").textContent = state.translit ? "On" : "Off";
@@ -1562,6 +1843,7 @@ if (window.HiwarI18n) {
         x.classList.toggle("active", x.dataset.level === state.level)
       );
       saveLS("hiwar_level", state.level);
+      syncWelcomePreferences();
     })
   );
   document.querySelectorAll("#welcome-goal button").forEach((b) =>
@@ -1570,6 +1852,7 @@ if (window.HiwarI18n) {
       document.querySelectorAll("#welcome-goal button").forEach((x) => x.classList.toggle("on", x === b));
       saveSettings();
       renderGoalChip();
+      syncWelcomePreferences();
     })
   );
 

@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hiwar — Arabic Conversation Tutor</title>
-  <meta name="description" content="Hiwar (حوار): practice Arabic conversation with an AI tutor. Voice in, voice out, gentle corrections, real scenarios, listen & repeat, vocab and quizzes." />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#2dd4bf" media="(prefers-color-scheme: light)" />
+  <title>Hiwar (حوار) — Arabic Learning & Conversation</title>
+  <meta name="description" content="Hiwar (حوار) is an Arabic learning and conversation platform. Learn through guided lessons, listening, speaking practice, vocabulary, and supportive AI tutoring." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FBF9F4" />
   <meta name="application-name" content="Hiwar" />
   <meta name="author" content="Abdul Rahim Abubakar" />
   <meta name="keywords" content="learn Arabic, Arabic conversation, Arabic speaking practice, AI Arabic tutor, Modern Standard Arabic, Egyptian Arabic, Levantine Arabic, free Arabic app" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://hiwar-zynora1.vercel.app/" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" href="icons/icon-192.png" />
@@ -21,15 +19,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Hiwar" />
   <meta property="og:locale" content="en" />
-  <meta property="og:title" content="Hiwar — practice Arabic conversation with a patient AI tutor" />
-  <meta property="og:description" content="A judgment-free space to speak Arabic out loud: voice in, voice out, gentle corrections, real scenarios, listen and repeat, vocabulary and quizzes. Free, private, works offline." />
-  <meta property="og:url" content="https://hiwar-zynora1.vercel.app/" />
-  <meta property="og:image" content="https://hiwar-zynora1.vercel.app/icons/icon-512.png" />
+  <meta property="og:title" content="Hiwar (حوار) — Arabic Learning &amp; Conversation" />
+  <meta property="og:description" content="Learn Arabic with guided lessons, listening and speaking practice, vocabulary, revision and an optional AI tutor. Guided activities work offline; AI conversations are sent to the configured provider." />
   <meta property="og:image:alt" content="Hiwar app icon: the Arabic letter ha" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Hiwar — Arabic conversation tutor" />
-  <meta name="twitter:description" content="Speak Arabic with a patient AI tutor. Voice in and out, gentle corrections, real scenarios, free and offline." />
-  <meta name="twitter:image" content="https://hiwar-zynora1.vercel.app/icons/icon-512.png" />
+  <meta name="twitter:title" content="Hiwar (حوار) — Arabic Learning &amp; Conversation" />
+  <meta name="twitter:description" content="Learn Arabic through guided lessons, listening, speaking practice, vocabulary and revision. Optional AI tutoring requires an internet connection." />
 
   <!-- iOS home-screen install -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -43,6 +38,7 @@
   <link href="css/fonts.css" rel="stylesheet" />
   <script src="js/vendor/tailwind.js"></script>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/exercise-ui.css" />
 </head>
 <body class="min-h-screen">
   <a class="skip-link" href="#input">Skip to the message box</a>
@@ -51,13 +47,14 @@
   </noscript>
   <div id="app" class="min-h-screen flex flex-col">
     <!-- Header -->
-    <header class="topbar">
+    <header id="app-header" class="topbar">
       <div class="topbar-inner">
         <div class="flex items-center gap-3">
           <div class="logo-mark"><span class="arabic">ح</span></div>
           <div>
             <h1 class="text-lg font-bold tracking-tight leading-none">Hiwar</h1>
-            <p class="arabic text-sm leading-tight subtitle">تدرّب على المحادثة العربية</p>
+            <p class="arabic text-sm leading-tight subtitle">تعلّم العربية وتدرّب على المحادثة</p>
+            <p class="brand-attribution">By HAQQEOUS Technologies</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -77,7 +74,7 @@
     </header>
 
     <!-- Scenario + difficulty bar -->
-    <div class="controls-bar">
+    <div id="controls-bar" class="controls-bar">
       <div class="controls-inner">
         <div class="control-group">
           <label class="control-label">Scenario</label>
@@ -124,6 +121,123 @@
         <button id="btn-newchat" class="btn-ghost">New chat</button>
       </div>
     </div>
+
+    <!-- Local, device-only progress through guided lessons -->
+    <section id="learning-path" class="learning-path" aria-labelledby="learning-path-level">
+      <div class="learning-path-copy">
+        <div class="learning-path-heading">
+          <h2 id="learning-path-level">Intermediate learning path</h2>
+          <span id="learning-path-count">0 of 0 lessons completed</span>
+        </div>
+        <div id="learning-path-bar" class="learning-path-bar" role="progressbar" aria-label="Guided lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="learning-path-fill"></span>
+        </div>
+        <p id="learning-path-status" aria-live="polite">Your next recommended lesson is ready.</p>
+      </div>
+      <button id="learning-path-next" class="learning-path-next" type="button">Continue learning</button>
+    </section>
+
+    <!-- Stage 0 Arabic foundations pilot: preview-only until educator review -->
+    <section id="stage0-launch" class="stage0-launch" aria-labelledby="stage0-launch-title">
+      <div class="stage0-launch-copy">
+        <span class="stage0-eyebrow">START HERE · PRE-BEGINNER</span>
+        <h2 id="stage0-launch-title">Arabic foundations</h2>
+        <p>Explore a guided introduction to Arabic writing direction and letter shapes.</p>
+        <p id="stage0-launch-progress" class="stage0-launch-progress">A short, guided introduction to the Arabic script</p>
+      </div>
+      <div class="stage0-launch-action">
+        <span class="stage0-review-tag">Preview · educator review pending</span>
+        <button id="btn-stage0-open" class="stage0-open-btn" type="button">Explore foundations <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- Six learning pillars: quick access to existing working features -->
+    <section id="learning-pillars" class="learning-pillars" aria-labelledby="learning-pillars-title">
+      <div class="learning-pillars-heading">
+        <div>
+          <h2 id="learning-pillars-title">Explore the six learning pillars</h2>
+          <p>Choose what you want to work on today.</p>
+        </div>
+      </div>
+      <div class="learning-pillars-grid">
+        <button class="pillar-card" type="button" data-learning-pillar="learn">
+          <span class="pillar-icon" aria-hidden="true">🌱</span>
+          <span class="pillar-title">Learn</span>
+          <span class="pillar-description">Continue your level-based guided learning path.</span>
+        </button>
+        <button class="pillar-card" type="button" data-learning-pillar="listen">
+          <span class="pillar-icon" aria-hidden="true">🎧</span>
+          <span class="pillar-title">Listen</span>
+          <span class="pillar-description">Generate an Arabic phrase, listen and replay it. Tutor connection required.</span>
+        </button>
+        <button class="pillar-card" type="button" data-learning-pillar="speak">
+          <span class="pillar-icon" aria-hidden="true">🎙️</span>
+          <span class="pillar-title">Speak</span>
+          <span class="pillar-description">Use voice input where your browser supports it.</span>
+        </button>
+        <button class="pillar-card" type="button" data-learning-pillar="understand">
+          <span class="pillar-icon" aria-hidden="true">📖</span>
+          <span class="pillar-title">Understand</span>
+          <span class="pillar-description">Explore Arabic words in the built-in dictionary.</span>
+        </button>
+        <button class="pillar-card" type="button" data-learning-pillar="practise">
+          <span class="pillar-icon" aria-hidden="true">🧩</span>
+          <span class="pillar-title">Practise</span>
+          <span class="pillar-description">Work through guided, scenario-based conversations.</span>
+        </button>
+        <button class="pillar-card" type="button" data-learning-pillar="improve">
+          <span class="pillar-icon" aria-hidden="true">📈</span>
+          <span class="pillar-title">Improve</span>
+          <span class="pillar-description">Review saved vocabulary, mistakes and quizzes.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 0 structured lesson preview; reviewed activities remain locked -->
+    <section id="stage0-player" class="stage0-player hidden" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1" aria-labelledby="stage0-player-title" aria-describedby="stage0-review-banner">
+      <div class="stage0-player-top">
+        <div>
+          <p class="stage0-eyebrow">HIWAR · STAGE 0</p>
+          <h2 id="stage0-player-title">Arabic Writing Direction and Letter Shapes</h2>
+          <p class="stage0-player-subtitle">A pre-beginner learning preview</p>
+        </div>
+        <button id="btn-stage0-close" class="stage0-close-btn" type="button">← Return to Hiwar</button>
+      </div>
+      <div id="stage0-review-banner" class="stage0-review-banner" role="status">
+        <strong>Preview only — not yet an approved lesson</strong>
+        <span>Arabic examples and learning activities are held back until a qualified Arabic educator reviews them.</span>
+      </div>
+      <div class="stage0-progress-row">
+        <span id="stage0-step-count">Step 1 of 5</span>
+        <span id="stage0-visited">0 of 5 steps explored in preview</span>
+      </div>
+      <div id="stage0-progress" class="stage0-progress" role="progressbar" aria-label="Lesson preview progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+        <span id="stage0-progress-fill"></span>
+      </div>
+      <article class="stage0-step-card">
+        <p class="stage0-card-kicker">YOUR LEARNING JOURNEY</p>
+        <h3 id="stage0-step-title" tabindex="-1">Discover the writing direction</h3>
+        <p id="stage0-step-purpose"></p>
+        <div class="stage0-learner-task">
+          <span class="stage0-card-kicker">WHAT YOU WILL EXPLORE</span>
+          <p id="stage0-learner-action"></p>
+        </div>
+        <div class="stage0-locked-content">
+          <span class="stage0-lock-icon" aria-hidden="true">🔒</span>
+          <div>
+            <strong>Learning activity not released</strong>
+            <p id="stage0-activity-lock">This activity is not available yet. Its Arabic examples, instructions and answer key must be reviewed before it can be used.</p>
+            <span id="stage0-content-slot" class="stage0-content-status">Content status: awaiting educator review</span>
+          </div>
+        </div>
+      </article>
+      <p id="stage0-status" class="stage0-status" role="status" aria-live="polite">Preview only. Exploring these steps does not count as completing the Arabic lesson.</p>
+      <div class="stage0-navigation">
+        <button id="stage0-prev" class="stage0-nav-secondary" type="button" disabled>Previous</button>
+        <button id="stage0-next" class="stage0-nav-primary" type="button">Next step</button>
+      </div>
+      <p class="stage0-data-note">Your preview position is saved on this device only. It is separate from completed lesson progress.</p>
+    </section>
 
     <!-- Chat -->
     <main id="chat" class="chat flex-1" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with the tutor"></main>
@@ -236,6 +350,16 @@
         <button class="modal-close" aria-label="Close" data-close="modal-settings">×</button>
       </div>
       <div class="modal-body">
+        <label class="field-label" for="set-support-language">Arabic learning support language</label>
+        <select id="set-support-language" aria-describedby="support-language-note">
+          <option value="en">English — currently supported</option>
+          <option value="ha" disabled>Hausa — planned, not yet reviewed</option>
+          <option value="tw" disabled>Twi — planned, not yet reviewed</option>
+          <option value="fr" disabled>French — planned, not yet reviewed</option>
+          <option value="es" disabled>Spanish — planned, not yet reviewed</option>
+          <option value="ur" disabled>Urdu — planned, not yet reviewed</option>
+        </select>
+        <p id="support-language-note" class="modal-note">This is separate from the app interface language. More languages will be enabled only after translation and learning-quality review.</p>
         <label class="field-label">Daily goal (practice steps per day)</label>
         <input id="set-goal" type="number" min="1" max="100" value="10" />
         <label class="check-label"><input id="set-tts" type="checkbox" checked /> Auto-speak assistant replies aloud</label>
@@ -264,7 +388,7 @@
         </div>
         <p id="data-status" class="data-status" role="status" aria-live="polite"></p>
 
-        <p class="app-version">Hiwar <span id="app-version">2.0.0</span> · free for the Ummah · no accounts, no tracking</p>
+        <p class="app-version">Hiwar <span id="app-version">3.6.1</span> · no learner account required · no advertising analytics</p>
       </div>
     </div>
   </div>
@@ -280,6 +404,7 @@
         <div class="study-actions">
           <button id="btn-quiz-vocab" class="study-btn">🎯 Vocabulary quiz</button>
           <button id="btn-quiz-mistakes" class="study-btn">🔁 Mistakes flashcards</button>
+          <button id="btn-vocab-review" class="study-btn">🧠 Vocabulary review</button>
           <button id="btn-quiz-back" class="study-btn hidden">← Back</button>
         </div>
 
@@ -341,7 +466,7 @@
         <button class="modal-close" aria-label="Close" data-close="modal-welcome">×</button>
       </div>
       <div class="modal-body">
-        <p class="welcome-lead">Speak Arabic out loud, make mistakes, and get gentle corrections. No account, nothing uploaded, works offline.</p>
+        <p class="welcome-lead">Learn Arabic through guided practice, listening, speaking and vocabulary. No account is required. Your practice data stays on this device; if you use the AI tutor, your messages are sent to Hiwar’s server and its configured AI provider. Guided activities work offline.</p>
         <div class="welcome-choices">
           <button id="btn-welcome-guided" class="welcome-choice primary" type="button">
             <b>Start free practice</b>
@@ -374,8 +499,18 @@
   </div>
 
   <script src="js/i18n.js"></script>
+  <script src="js/learner-preferences.js"></script>
   <script src="js/dictionary.js"></script>
   <script src="js/guided.js"></script>
+  <script src="js/tutor-response.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/exercise-ui.js"></script>
+  <script src="js/lesson-release.js"></script>
+  <script src="js/lesson-progress.js"></script>
+  <script src="js/lesson-runner.js"></script>
+  <script src="js/lesson-review.js"></script>
+  <script src="js/lesson-review-store.js"></script>
+  <script src="js/stage0.js"></script>
 </body>
 </html>

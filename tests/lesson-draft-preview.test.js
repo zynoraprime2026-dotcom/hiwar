@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const Preview=require("../js/lesson-draft-preview.js");
+const Authoring=require("../js/lesson-authoring.js");
+const ExerciseAuthoring=require("../js/exercise-authoring.js");
+const Exercises=require("../js/exercises.js");
+const source=require("../docs/lessons/stage-0-writing-direction-and-letter-shapes.json");
+function draftWithExercises(){const draft=Authoring.createDraft(source);draft.exercises.push(ExerciseAuthoring.create("recognition",[]));return draft}
+test("loads only a valid locally saved Hiwar draft",()=>{const draft=Authoring.createDraft(source),storage={getItem:key=>key===Preview.STORAGE_KEY?JSON.stringify(draft):null};assert.deepEqual(Preview.loadDraft(storage,Authoring),draft);assert.throws(()=>Preview.loadDraft({getItem:()=>null},Authoring),/No saved lesson draft/);assert.throws(()=>Preview.loadDraft({getItem:()=>"{"},Authoring),/not valid JSON/);});
+test("preview state starts at overview and keeps exercise attempts in memory",()=>{const draft=draftWithExercises(),state=Preview.createState(draft,Authoring,Exercises);assert.equal(state.screen,"overview");assert.equal(state.session.exercises[0].attempts,0);assert.equal(Preview.progress(state).total,1);assert.equal(Preview.progress(state).completed,0);});
+test("lesson preview navigates through steps then into activities",()=>{const draft=draftWithExercises(),state=Preview.start(Preview.createState(draft,Authoring,Exercises));assert.equal(state.screen,"steps");assert.equal(state.stepIndex,0);Preview.previousStep(state);assert.equal(state.stepIndex,0);for(let i=1;i<draft.lesson_flow.length;i++)Preview.nextStep(state);assert.equal(state.stepIndex,draft.lesson_flow.length-1);Preview.nextStep(state);assert.equal(state.screen,"activities");assert.equal(state.exerciseIndex,0);});
+test("activity preview advances and ends with an honest temporary summary",()=>{const draft=draftWithExercises(),state=Preview.createState(draft,Authoring,Exercises);Preview.start(state);state.screen="activities";const exercise=state.session.exercises[0];Exercises.submitAnswer(state.session,exercise.id,exercise.answerId);assert.equal(Preview.progress(state).completed,1);Preview.nextExercise(state);assert.equal(state.screen,"complete");assert.equal(Preview.progress(state).attempts,1);});
+test("preview does not alter the source draft or create persisted progress",()=>{const draft=draftWithExercises(),before=JSON.stringify(draft),state=Preview.createState(draft,Authoring,Exercises);Preview.start(state);assert.equal(JSON.stringify(draft),before);assert.equal(Preview.STORAGE_KEY,"hiwar:lesson-authoring:draft:v1");});
