@@ -94,3 +94,15 @@ test("accepts Arabic script with a distinct English translation", () => {
   assert.equal(result.ar, "صَبَاحُ الْخَيْرِ!");
   assert.equal(result.en, "Good morning!");
 });
+
+
+test("accepts a complete JSON code fence from compatible AI providers", () => {
+  const result = parse('```json\\n{"schema_version":1,"arabic_text":"مَرْحَبًا","support_translation":"Hello","support_language":"en","transliteration":"Marhaban","feedback":"none"}\\n```');
+  assert.equal(result.ok, true);
+  assert.equal(result.ar, "مَرْحَبًا");
+  assert.equal(result.en, "Hello");
+});
+
+test("rejects JSON mixed with arbitrary explanatory text", () => {
+  assert.equal(parse('Here is the phrase: {"schema_version":1,"arabic_text":"مرحبا","support_translation":"Hello","support_language":"en"}').ok, false);
+});
