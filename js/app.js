@@ -1102,6 +1102,7 @@ let repeatPhrase = null; // {ar, en, tr}
 
 async function fetchRepeatPhrase() {
   if (!hasAI()) { showKeyNotice(); return; }
+  repeatPhrase = null;
   const sc = SCENARIOS[state.scenario];
   $("repeat-phrase").textContent = "…";
   $("repeat-en").textContent = "";
@@ -1131,6 +1132,9 @@ async function fetchRepeatPhrase() {
       1.0
     );
     const parsed = parseAI(raw);
+    if (!parsed.en || !/[A-Za-z]/.test(parsed.en)) {
+      throw new Error("The phrase generator did not provide an English translation. Please try again.");
+    }
     repeatPhrase = parsed;
     $("repeat-phrase").textContent = parsed.ar;
     $("repeat-en").textContent = state.translations && parsed.en ? parsed.en : "";
