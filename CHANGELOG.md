@@ -1,3 +1,13 @@
+## [3.6.1] — 2027-01-02
+
+### Fixed
+- Listen & Repeat now requests a versioned structured Arabic phrase response.
+- Arabic response fields are rejected unless they contain Arabic script; English-only output can no longer be displayed as an Arabic phrase.
+- Phrase generation requires a distinct English translation and gives a clear retry message when the response is incomplete.
+
+### Tests
+- Added regression coverage for English duplicated into Arabic fields, unlabelled English responses and valid Arabic/English phrase pairs.
+
 # Changelog
 
 All notable changes to Hiwar are recorded here. The format follows
