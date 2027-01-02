@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "3.5.3";
+const APP_VERSION = "3.6.0";
 
 const LS = {
   settings: "hiwar_settings",
@@ -31,6 +31,9 @@ const state = {
     model: "openai/gpt-4o-mini",
     tts: true,
     goal: 10,
+    supportLanguage: "en",
+    showTranslations: true,
+    showTransliteration: false,
   },
   scenario: "greetings",
   level: "intermediate",
@@ -100,7 +103,11 @@ function saveLS(key, value) {
 
 function loadSettings() {
   const s = loadLS(LS.settings, null);
-  if (s) Object.assign(state.settings, s);
+  if (s && typeof s === "object" && !Array.isArray(s)) Object.assign(state.settings, s);
+  const preferences = window.HiwarLearnerPreferences?.normalize(state.settings);
+  if (preferences) Object.assign(state.settings, preferences);
+  state.translations = state.settings.showTranslations;
+  state.translit = state.settings.showTransliteration;
 }
 function saveSettings() { saveLS(LS.settings, state.settings); }
 
@@ -943,7 +950,7 @@ function systemPrompt() {
     LEVEL_GUIDE[state.level],
     `Current role-play scenario: ${sc.label}. ${sc.brief}`,
     "Keep replies short (1-3 sentences), natural, and always end with a question to keep the conversation flowing.",
-    "The learner support language for this session is English (language code en). Keep Arabic as the learning language.",
+    "The learner support language for this session is " + window.HiwarLearnerPreferences.label(state.settings.supportLanguage) + " (language code " + state.settings.supportLanguage + "). Keep Arabic as the learning language.",
     "Return exactly one valid JSON object and no markdown or surrounding text.",
     "Use this exact JSON shape: {\"schema_version\":1,\"arabic_text\":\"...\",\"support_translation\":\"...\",\"support_language\":\"en\",\"transliteration\":\"...\",\"feedback\":\"none\"}.",
     "arabic_text must contain your Arabic reply. support_translation must translate that reply into English. support_language must be exactly en. transliteration is a Latin-script aid. feedback must be a short English correction or the word none.",
@@ -990,7 +997,7 @@ async function sendMessage(textOverride) {
   try {
     const reply = await callAI();
     removeTyping();
-    addMessage({ role: "assistant", ar: reply.ar, en: reply.en, tr: reply.tr, feedback: reply.feedback });
+    addMessage({ role: "assistant", ar: reply.ar, en: reply.en, tr: reply.tr, feedback: reply.feedback, supportLanguage: reply.supportLanguage });
     touchStreak();
     if (reply.feedback && reply.feedback.toLowerCase() !== "none") {
       recordMistake(text, reply.feedback);
@@ -1433,11 +1440,13 @@ function trapFocus(e) {
 function openSettings() {
   $("set-goal").value = state.settings.goal;
   $("set-tts").checked = state.settings.tts;
+  $("set-support-language").value = state.settings.supportLanguage;
   openModal("modal-settings");
 }
 function saveSettingsFromModal() {
   state.settings.goal = Math.min(100, Math.max(1, parseInt($("set-goal").value, 10) || 10));
   state.settings.tts = $("set-tts").checked;
+  state.settings.supportLanguage = window.HiwarLearnerPreferences.normalizeLanguage($("set-support-language").value);
   saveSettings();
   renderGoalChip();
   syncWelcomePreferences();
@@ -1782,6 +1791,8 @@ if (window.HiwarI18n) {
   );
   $("btn-translation").addEventListener("click", () => {
     state.translations = !state.translations;
+    state.settings.showTranslations = state.translations;
+    saveSettings();
     const btn = $("btn-translation");
     btn.classList.toggle("on", state.translations);
     btn.querySelector(".toggle-text").textContent = state.translations ? "On" : "Off";
@@ -1791,6 +1802,8 @@ if (window.HiwarI18n) {
   });
   $("btn-translit").addEventListener("click", () => {
     state.translit = !state.translit;
+    state.settings.showTransliteration = state.translit;
+    saveSettings();
     const btn = $("btn-translit");
     btn.classList.toggle("on", state.translit);
     btn.querySelector(".toggle-text").textContent = state.translit ? "On" : "Off";
