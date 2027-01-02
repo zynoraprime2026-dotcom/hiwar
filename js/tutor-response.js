@@ -4,6 +4,15 @@
 
   const MAX_FIELD_LENGTH = 1600;
 
+  function hasArabicLetters(value) {
+    return typeof value === "string" &&
+      /[\\u0621-\\u064A\\u066E-\\u06D3\\u0750-\\u077F\\u08A0-\\u08FF]/.test(value);
+  }
+
+  function hasLatinLetters(value) {
+    return typeof value === "string" && /[A-Za-z]/.test(value);
+  }
+
   function text(value, max = MAX_FIELD_LENGTH) {
     return typeof value === "string" && value.trim().length > 0 && value.length <= max
       ? value.trim()
@@ -21,7 +30,8 @@
     const language = text(value.support_language, 16).toLowerCase();
     const tr = value.transliteration == null ? "" : text(value.transliteration);
     const feedback = value.feedback == null || value.feedback === "" ? "none" : text(value.feedback, 1000);
-    if (value.schema_version !== 1 || !ar || !en || language !== "en" ||
+    if (value.schema_version !== 1 || !ar || !hasArabicLetters(ar) ||
+        !en || !hasLatinLetters(en) || language !== "en" ||
         (value.transliteration != null && !tr) ||
         (value.feedback != null && value.feedback !== "" && !feedback)) {
       return { ok: false, reason: "invalid_fields" };
@@ -41,7 +51,9 @@
     if (trM) out.tr = trM[1].trim();
     if (fbM) out.feedback = fbM[1].trim() || "none";
     if (!out.ar && !/^\s*\{/.test(clean)) out.ar = clean;
-    if (!out.ar || out.ar.length > MAX_FIELD_LENGTH || out.en.length > MAX_FIELD_LENGTH ||
+    if (!out.ar || !hasArabicLetters(out.ar) ||
+        (out.en && !hasLatinLetters(out.en)) ||
+        out.ar.length > MAX_FIELD_LENGTH || out.en.length > MAX_FIELD_LENGTH ||
         out.tr.length > MAX_FIELD_LENGTH || out.feedback.length > 1000) {
       return { ok: false, reason: "invalid_legacy_response" };
     }
