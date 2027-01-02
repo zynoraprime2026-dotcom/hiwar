@@ -9,7 +9,7 @@
 "use strict";
 
 /* ---------------- State ---------------- */
-const APP_VERSION = "3.6.0";
+const APP_VERSION = "3.6.1";
 
 const LS = {
   settings: "hiwar_settings",
@@ -1118,10 +1118,12 @@ async function fetchRepeatPhrase() {
             "Give ONE short useful sentence (5-10 words)." +
               (state.level === "beginner" ? " Include full tashkeel (vocalization)." : "") +
               " Vary the topic each time.",
-            "Respond ONLY in this format:",
-            "AR: <Arabic sentence>",
-            "TR: <Latin transliteration>",
-            "EN: <English translation>",
+            "Return exactly one valid JSON object and no markdown.",
+            'Use this exact shape: {"schema_version":1,"arabic_text":"...","support_translation":"...","support_language":"en","transliteration":"...","feedback":"none"}.',
+            "arabic_text MUST contain a real Arabic-script sentence, not English or transliteration.",
+            "support_translation MUST be the English meaning of that Arabic sentence.",
+            "support_language must be exactly en. transliteration must use Latin letters.",
+            'Example: {"schema_version":1,"arabic_text":"أُرِيدُ كُوبًا مِنَ الْمَاءِ.","support_translation":"I would like a glass of water.","support_language":"en","transliteration":"Uridu kubban min al-ma.","feedback":"none"}.',
           ].join("\n") },
         { role: "user", content: previousPhrase ? "Give a NEW sentence, different from: " + previousPhrase.ar : "Give a sentence." },
       ],
