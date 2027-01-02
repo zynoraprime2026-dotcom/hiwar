@@ -847,3 +847,11 @@ if (!/learner-preferences\.js/.test(sw)) errors.push("sw.js: learner preferences
 if (!/unknown or unvalidated support languages safely fall back/.test(preferenceTests)) {
   errors.push("learner preferences: unsupported-language fallback test is required");
 }
+
+
+/* 34. Assistant replies must never silently lose their English translation */
+if (!/English translation unavailable — tap to retry/.test(appSrc) ||
+    !/translation service returned an empty result/i.test(appSrc) ||
+    !/English translation unavailable — retry/.test(appSrc)) {
+  errors.push("translations: missing or empty English translations must remain visible and retryable");
+}
