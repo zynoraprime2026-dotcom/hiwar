@@ -664,14 +664,16 @@ function addMessage(msg, opts = {}) {
     const tbtn = document.createElement("button");
     tbtn.type = "button";
     tbtn.className = "translate-btn";
-    tbtn.textContent = "🌐 Translate";
+    tbtn.setAttribute("aria-label", "Show English translation");
+    tbtn.textContent = "🌐 English translation unavailable — tap to retry";
     tbtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       tbtn.disabled = true;
       tbtn.textContent = "Translating…";
       try {
         const en = await translateArabic(msg.ar);
-        msg.en = en;
+        if (!en || !en.trim()) throw new Error("The translation service returned an empty result.");
+        msg.en = en.trim();
         const enDiv = document.createElement("div");
         enDiv.className = "en";
         enDiv.textContent = en;
@@ -679,7 +681,7 @@ function addMessage(msg, opts = {}) {
         saveLS(LS.history, { scenario: state.scenario, messages: state.messages.slice(-40) });
       } catch {
         tbtn.disabled = false;
-        tbtn.textContent = "🌐 Retry translate";
+        tbtn.textContent = "⚠️ English translation unavailable — retry";
       }
     });
     bubble.appendChild(tbtn);
@@ -917,7 +919,7 @@ async function chatCompletion(messages, maxTokens = 400, temperature = 0.8) {
 }
 
 async function translateArabic(text) {
-  return chatCompletion(
+  const result = await chatCompletion(
     [
       { role: "system", content: "Translate the user's Arabic text into natural English. Reply with ONLY the English translation. No Arabic, no explanations, no quotes." },
       { role: "user", content: text },
@@ -925,6 +927,10 @@ async function translateArabic(text) {
     200,
     0.3
   );
+  if (typeof result !== "string" || !result.trim()) {
+    throw new Error("The translation service returned an empty result.");
+  }
+  return result.trim();
 }
 
 function sanitizeAI(raw) {
@@ -1005,6 +1011,7 @@ async function sendMessage(textOverride) {
     if (!reply.en && reply.ar) {
       try {
         const en = await translateArabic(reply.ar);
+        if (!en || !en.trim()) throw new Error("The translation service returned an empty result.");
         const last = state.messages[state.messages.length - 1];
         if (last && last.role === "assistant" && !last.en) {
           last.en = en;
