@@ -2,7 +2,7 @@
 
 **Product:** Hiwar (حوار)  
 **Parent:** HAQQEOUS Technologies  
-**Status:** Approved product direction; implementation not yet started  
+**Status:** Approved product direction; first response-contract adapter implemented; language preference and UI milestones remain pending  
 **Decision date:** 2 January 2027  
 **Scope:** AI conversation, translation support, listening and speaking
 
@@ -90,7 +90,7 @@ Move away from relying indefinitely on a single free-text AR/TR/EN/FEEDBACK bloc
 
 Use a versioned schema and validate every response before rendering. A malformed or partial response must fail gracefully. Do not trust model output as HTML; render text safely.
 
-The existing plain-text parser can remain during the first design stage. A schema migration requires tests and a separate implementation review.
+The browser now has a bounded version-1 JSON response adapter for the English support-language baseline, plus a compatibility parser for the existing AR/TR/EN/FEEDBACK text format. Unsupported support-language tags and malformed structured responses are rejected rather than mislabeled. This is only the response-contract foundation: a learner-selectable support-language preference, independent UI controls, and per-message translation recovery remain pending.
 
 ## 5. Provider-independent architecture
 
@@ -163,7 +163,7 @@ This baseline means Hiwar already has English translation display and Arabic voi
 - Keep guided learning useful when AI or speech services are unavailable.
 - Do not add accounts, cross-device synchronisation, new databases or paid infrastructure as part of this specification.
 
-## 10. Out of scope for this decision
+## 10. Implementation progress — first response-contract milestone\n\n- Added `js/tutor-response.js`, shared by the browser and Node tests.\n- The version-1 contract validates Arabic text, English translation, support-language tag, optional transliteration and feedback with field-size bounds.\n- The legacy AR/TR/EN/FEEDBACK parser remains available for provider compatibility.\n- The app now asks the tutor for the structured English response and fails safely when a structured response is malformed or uses an unsupported language tag.\n- The adapter is loaded before the app and included in the offline service-worker asset list.\n- Automated tests cover valid structured responses, invalid language tags, malformed/incomplete payloads, legacy compatibility and length limits.\n- This milestone does not yet add a support-language selector or change the current learner preference UI.\n\n## 11. Out of scope for this decision
 
 This product decision does not authorise:
 - Production deployment, public launch, domain changes or PR merge.
@@ -172,7 +172,7 @@ This product decision does not authorise:
 - Publishing unreviewed Arabic curriculum content.
 - Claims of educator approval, certified proficiency or validated pronunciation scoring.
 
-## 11. Acceptance criteria for the first implementation milestone
+## 12. Acceptance criteria for the first implementation milestone
 
 - English remains the initial support language.
 - Translation visibility defaults to on.
