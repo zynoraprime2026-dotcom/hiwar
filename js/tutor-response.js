@@ -61,13 +61,13 @@
   }
 
   function parse(raw) {
-    let source = String(raw ?? "").replace(/^\\uFEFF/, "").trim();
+    let source = String(raw ?? "").replace(/^\uFEFF/, "").trim();
     if (!source) return { ok: false, reason: "empty_response" };
 
     // Some compatible AI models wrap otherwise-valid JSON in a Markdown
     // code fence despite the prompt. Accept only a single complete JSON fence;
     // do not extract JSON from arbitrary surrounding prose.
-    const fenced = source.match(/^\x60\x60\x60(?:json)?\\s*\\r?\\n([\\s\\S]*?)\\r?\\n\x60\x60\x60$/i);
+    const fenced = source.match(/^\x60\x60\x60(?:json)?\s*\r?\n([\s\S]*?)\r?\n\x60\x60\x60$/i);
     if (fenced) source = fenced[1].trim();
 
     if (source.startsWith("{")) return parseStructured(source) || { ok: false, reason: "invalid_json" };
