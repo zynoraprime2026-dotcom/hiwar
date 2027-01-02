@@ -71,17 +71,36 @@
     };
   }
 
-  function load(storage, lessonId, contentVersion) {
-    if (!storage || typeof storage.getItem !== "function") return null;
-    try {
-      const all = JSON.parse(storage.getItem(STORAGE_KEY) || "{}");
-      const record = all[lessonId + "@" + contentVersion];
-      if (!record) return null;
-      validateRecord(record);
-      return record;
-    } catch (_) {
-      return null;
+  function loadResult(storage, lessonId, contentVersion) {
+    if (!storage || typeof storage.getItem !== "function") {
+      return { status: "unavailable", record: null, message: "Browser storage is unavailable." };
     }
+    let raw;
+    try { raw = storage.getItem(STORAGE_KEY); }
+    catch (_) {
+      return { status: "unavailable", record: null, message: "Browser storage could not be read. Existing learning data has not been changed." };
+    }
+    if (raw === null || raw === "") return { status: "missing", record: null, message: "No saved progress exists for this lesson version." };
+    let all;
+    try {
+      all = JSON.parse(raw);
+      assert(all && typeof all === "object" && !Array.isArray(all), "Invalid progress store.");
+    } catch (_) {
+      return { status: "corrupt", record: null, message: "Saved progress data could not be validated. The original browser data has been left untouched." };
+    }
+    const record = all[lessonId + "@" + contentVersion];
+    if (!record) return { status: "missing", record: null, message: "No saved progress exists for this lesson version." };
+    try {
+      validateRecord(record);
+      assert(record.lessonId === lessonId && record.contentVersion === contentVersion, "Progress identity mismatch.");
+      return { status: "found", record: JSON.parse(JSON.stringify(record)), message: "Saved progress loaded." };
+    } catch (_) {
+      return { status: "corrupt", record: null, message: "Saved progress for this lesson version is invalid. The original browser data has been left untouched." };
+    }
+  }
+
+  function load(storage, lessonId, contentVersion) {
+    return loadResult(storage, lessonId, contentVersion).record;
   }
 
   function save(storage, record) {
@@ -93,5 +112,5 @@
     return true;
   }
 
-  return Object.freeze({ STORAGE_KEY, createRecord, validateRecord, recordResult, getSummary, load, save });
+  return Object.freeze({ STORAGE_KEY, createRecord, validateRecord, recordResult, getSummary, load, loadResult, save });
 });
