@@ -6,7 +6,7 @@
 
   function hasArabicLetters(value) {
     return typeof value === "string" &&
-      /[\\u0621-\\u064A\\u066E-\\u06D3\\u0750-\\u077F\\u08A0-\\u08FF]/.test(value);
+      /[ء-يٮ-ۓݐ-ݿࢠ-ࣿ]/.test(value);
   }
 
   function hasLatinLetters(value) {
