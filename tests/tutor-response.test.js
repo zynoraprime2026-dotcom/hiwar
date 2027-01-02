@@ -56,3 +56,41 @@ test("keeps plain Arabic fallback but rejects oversized legacy fields", () => {
   assert.equal(parse("أهلاً وسهلاً").ar, "أهلاً وسهلاً");
   assert.equal(parse("x".repeat(1700)).ok, false);
 });
+
+
+test("rejects English repeated in the Arabic field of a structured response", () => {
+  const result = parse(JSON.stringify({
+    schema_version: 1,
+    arabic_text: "Good morning! How are you?",
+    support_translation: "Good morning! How are you?",
+    support_language: "en",
+    transliteration: "Good morning! How are you?",
+    feedback: "none",
+  }));
+  assert.equal(result.ok, false);
+});
+
+test("rejects legacy phrase responses that put English in the AR field", () => {
+  const result = parse([
+    "AR: Good morning!",
+    "TR: Good morning!",
+    "EN: Good morning!",
+    "FEEDBACK: none",
+  ].join("\\n"));
+  assert.equal(result.ok, false);
+});
+
+test("rejects an unlabelled English response instead of treating it as Arabic", () => {
+  assert.equal(parse("Good morning, how are you?").ok, false);
+});
+
+test("accepts Arabic script with a distinct English translation", () => {
+  const result = parse([
+    "AR: صَبَاحُ الْخَيْرِ!",
+    "TR: Sabah al-khayr!",
+    "EN: Good morning!",
+  ].join("\\n"));
+  assert.equal(result.ok, true);
+  assert.equal(result.ar, "صَبَاحُ الْخَيْرِ!");
+  assert.equal(result.en, "Good morning!");
+});
