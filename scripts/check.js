@@ -765,7 +765,7 @@ if (!authoringRecoveryUi.includes("recoveryRequired=true") || !authoringRecovery
 const tutorResponseSource = read("js/tutor-response.js");
 const tutorResponseTests = read("tests/tutor-response.test.js");
 const tutorAppSource = read("js/app.js");
-if (!index.includes('js/tutor-response.js') ||
+if (!html.includes('js/tutor-response.js') ||
     !sw.includes('"./js/tutor-response.js"') ||
     !tutorAppSource.includes("window.HiwarTutorResponse?.parse(raw)")) {
   errors.push("tutor response: browser adapter must load before the app and be available offline");
