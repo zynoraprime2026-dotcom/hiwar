@@ -767,3 +767,34 @@ if (errors.length) {
   process.exit(1);
 }
 console.log("✔ Educator review workspace regression checks passed.");
+
+
+/* 32. Local storage recovery distinguishes absent, corrupt and inaccessible data. */
+const reviewStoreSource = read("js/lesson-review-store.js");
+const progressSource = read("js/lesson-progress.js");
+const runnerSource = read("js/lesson-runner.js");
+const recoveryTests = read("tests/lesson-review-store.test.js") + read("tests/lesson-progress.test.js") + read("tests/lesson-runner.test.js");
+const recoveryDoc = read("docs/LOCAL-STORAGE-RECOVERY.md");
+for (const [name, source] of [["review store", reviewStoreSource], ["lesson progress", progressSource]]) {
+  if (!source.includes("function loadResult(") ||
+      !source.includes('"found"') || !source.includes('"missing"') ||
+      !source.includes('"corrupt"') || !source.includes('"unavailable"')) {
+    errors.push(name + ": recovery-aware loadResult must distinguish all four storage outcomes");
+  }
+}
+if (!runnerSource.includes("progress.loadResult(") ||
+    !runnerSource.includes('loaded.status !== "corrupt"') ||
+    !runnerSource.includes('loaded.status !== "unavailable"')) {
+  errors.push("lesson runner: corrupt or inaccessible progress must disable persistence instead of overwriting saved data");
+}
+for (const phrase of ["distinguishes missing, unavailable and corrupt", "never overwritten", "left untouched"]) {
+  if (!recoveryTests.includes(phrase)) errors.push("local storage recovery tests: missing coverage for " + phrase);
+}
+if (!recoveryDoc.includes("A read failure never clears") ||
+    !recoveryDoc.includes("will not overwrite the original value")) {
+  errors.push("local storage recovery: preservation rules must be documented");
+}
+if (!read("js/educator-review-ui.js").includes("Store.loadResult(") ||
+    !read("js/educator-review-ui.js").includes("reviewStorageBlocked")) {
+  errors.push("educator review UI: must block replacement when saved review data is corrupt or unavailable");
+}
