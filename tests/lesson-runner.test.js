@@ -86,3 +86,23 @@ test("runner does not claim approval or connect itself to the Stage 0 preview", 
   assert.doesNotMatch(stage0, /HiwarLessonRunner/);
   assert.match(source, /persistenceAvailable/);
 });
+
+test("corrupt or unavailable saved progress is never overwritten by a new session", () => {
+  const lesson = approvedLesson();
+  const corrupt = storage();
+  corrupt.setItem(Progress.STORAGE_KEY, "{broken");
+  const before = corrupt.getItem(Progress.STORAGE_KEY);
+  const runner = Runner.startLesson(lesson, { releaseGate: Gate, engine: Engine, progress: Progress, storage: corrupt });
+  assert.equal(runner.getPersistenceStatus().status, "corrupt");
+  assert.equal(runner.getPersistenceStatus().available, false);
+  assert.equal(runner.save(), false);
+  assert.equal(corrupt.getItem(Progress.STORAGE_KEY), before);
+
+  const unavailable = {
+    getItem() { throw Error("storage blocked"); },
+    setItem() { throw Error("must not write"); }
+  };
+  const offline = Runner.startLesson(lesson, { releaseGate: Gate, engine: Engine, progress: Progress, storage: unavailable });
+  assert.equal(offline.getPersistenceStatus().status, "unavailable");
+  assert.equal(offline.save(), false);
+});
