@@ -855,3 +855,27 @@ if (!/English translation unavailable — tap to retry/.test(appSrc) ||
     !/English translation unavailable — retry/.test(appSrc)) {
   errors.push("translations: missing or empty English translations must remain visible and retryable");
 }
+
+
+/* 35. Listen phrase generation must never accept English as Arabic. */
+const phraseParser = read("js/tutor-response.js");
+const phraseTests = read("tests/tutor-response.test.js");
+const phraseApp = read("js/app.js");
+if (!phraseParser.includes("function hasArabicLetters(") ||
+    !phraseParser.includes("!hasArabicLetters(ar)") ||
+    !phraseParser.includes("!hasArabicLetters(out.ar)")) {
+  errors.push("Listen phrase generation: Arabic fields must be validated for Arabic script");
+}
+if (!phraseApp.includes("arabic_text") ||
+    !phraseApp.includes("MUST contain a real Arabic-script sentence") ||
+    !phraseApp.includes("did not provide an English translation")) {
+  errors.push("Listen phrase generation: prompt and required English translation validation are missing");
+}
+for (const phrase of [
+  "rejects English repeated in the Arabic field",
+  "rejects legacy phrase responses",
+  "unlabelled English response",
+  "accepts Arabic script with a distinct English translation",
+]) {
+  if (!phraseTests.includes(phrase)) errors.push("Listen phrase tests: missing regression case " + phrase);
+}
