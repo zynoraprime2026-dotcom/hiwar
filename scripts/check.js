@@ -761,6 +761,27 @@ if (!authoringRecoveryUi.includes("recoveryRequired=true") || !authoringRecovery
   errors.push("lesson authoring recovery: preserve unreadable saved drafts and require explicit confirmation before replacement");
 }
 
+/* 33. Tutor responses are versioned, bounded and backward-compatible. */
+const tutorResponseSource = read("js/tutor-response.js");
+const tutorResponseTests = read("tests/tutor-response.test.js");
+const tutorAppSource = read("js/app.js");
+if (!index.includes('js/tutor-response.js') ||
+    !sw.includes('"./js/tutor-response.js"') ||
+    !tutorAppSource.includes("window.HiwarTutorResponse?.parse(raw)")) {
+  errors.push("tutor response: browser adapter must load before the app and be available offline");
+}
+for (const phrase of ["schema_version", "arabic_text", "support_translation", "support_language", 'language !== "en"', "function parseLegacy("]) {
+  if (!tutorResponseSource.includes(phrase)) errors.push("tutor response: missing contract validation or legacy compatibility for " + phrase);
+}
+for (const phrase of ["versioned English structured tutor response", "unsupported or mismatched", "existing AR/TR/EN/FEEDBACK", "malformed and incomplete"]) {
+  if (!tutorResponseTests.includes(phrase)) errors.push("tutor response tests: missing case " + phrase);
+}
+if (!tutorAppSource.includes("Return exactly one valid JSON object") ||
+    !tutorAppSource.includes("support_language") ||
+    !tutorAppSource.includes("could not safely read")) {
+  errors.push("tutor response: prompt and malformed-response recovery must be explicit");
+}
+
 if (errors.length) {
   console.error("\n✖ " + errors.length + " problem(s) found:\n");
   for (const err of errors) console.error("  • " + err);
