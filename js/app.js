@@ -945,7 +945,7 @@ function systemPrompt() {
     "Keep replies short (1-3 sentences), natural, and always end with a question to keep the conversation flowing.",
     "The learner support language for this session is English (language code en). Keep Arabic as the learning language.",
     "Return exactly one valid JSON object and no markdown or surrounding text.",
-    "Use this versioned schema: {\\\"schema_version\\\":1,\\\"arabic_text\\\":string,\\\"support_translation\\\":string,\\\"support_language\\\":\\\"en\\\",\\\"transliteration\\\":string,\\\"feedback\\\":string}.",
+    "Use this exact JSON shape: {\\\"schema_version\\\":1,\\\"arabic_text\\\":\\\"...\\\",\\\"support_translation\\\":\\\"...\\\",\\\"support_language\\\":\\\"en\\\",\\\"transliteration\\\":\\\"...\\\",\\\"feedback\\\":\\\"none\\\"}.",
     "arabic_text must contain your Arabic reply. support_translation must translate that reply into English. support_language must be exactly en. transliteration is a Latin-script aid. feedback must be a short English correction or the word none.",
     "Keep replies short (normally one to three sentences) and end with one manageable question. Do not include HTML.",
     "Example JSON: {\\\"schema_version\\\":1,\\\"arabic_text\\\":\\\"صباح الخير! كيف حالك اليوم؟\\\",\\\"support_translation\\\":\\\"Good morning! How are you today?\\\",\\\"support_language\\\":\\\"en\\\",\\\"transliteration\\\":\\\"Sabah al-khayr! Kayfa haluka al-yawm?\\\",\\\"feedback\\\":\\\"none\\\"}",
