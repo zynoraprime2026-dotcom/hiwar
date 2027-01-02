@@ -48,3 +48,26 @@ test("corrupt saved data fails closed without throwing into the learner flow", (
   const storage = { getItem: () => "{bad json", setItem() {} };
   assert.equal(Progress.load(storage, "lesson", "v1"), null);
 });
+
+test("loadResult distinguishes missing, unavailable and corrupt progress without changing storage", () => {
+  const storage = memoryStorage();
+  assert.equal(Progress.loadResult(storage, "lesson", "v1").status, "missing");
+  const blocked = { getItem() { throw Error("blocked"); }, setItem() { throw Error("must not write"); } };
+  assert.equal(Progress.loadResult(blocked, "lesson", "v1").status, "unavailable");
+  storage.setItem(Progress.STORAGE_KEY, "{broken");
+  const before = storage.getItem(Progress.STORAGE_KEY);
+  const result = Progress.loadResult(storage, "lesson", "v1");
+  assert.equal(result.status, "corrupt");
+  assert.equal(storage.getItem(Progress.STORAGE_KEY), before);
+  assert.match(result.message, /left untouched/);
+});
+
+test("loadResult returns only validated progress for the exact lesson version", () => {
+  const storage = memoryStorage();
+  const record = Progress.createRecord("lesson", "v1", ["exercise"]);
+  Progress.save(storage, record);
+  const result = Progress.loadResult(storage, "lesson", "v1");
+  assert.equal(result.status, "found");
+  assert.deepEqual(result.record, record);
+  assert.equal(Progress.loadResult(storage, "lesson", "v2").status, "missing");
+});
