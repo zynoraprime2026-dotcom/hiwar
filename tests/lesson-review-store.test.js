@@ -33,3 +33,24 @@ test("loaded review data is returned as a copy", () => {
  loaded.reviewer.name="Changed";
  assert.equal(Store.load(storage,"lesson-a","1.0.0",Review).reviewer.name,"Test educator");
 });
+
+test("loadResult distinguishes missing, unavailable and corrupt data without changing the stored value", () => {
+ const storage=memory();
+ assert.equal(Store.loadResult(storage,"lesson-a","1.0.0",Review).status,"missing");
+ const blocked={getItem(){throw Error("blocked")},setItem(){throw Error("must not write")}};
+ assert.equal(Store.loadResult(blocked,"lesson-a","1.0.0",Review).status,"unavailable");
+ storage.setItem(Store.KEY,"{broken");
+ const before=storage.getItem(Store.KEY);
+ const result=Store.loadResult(storage,"lesson-a","1.0.0",Review);
+ assert.equal(result.status,"corrupt");
+ assert.equal(storage.getItem(Store.KEY),before);
+ assert.match(result.message,/left untouched/);
+});
+test("loadResult returns a validated copy for a matching review", () => {
+ const storage=memory(), review=makeReview();
+ Store.save(storage,review,Review);
+ const result=Store.loadResult(storage,"lesson-a","1.0.0",Review);
+ assert.equal(result.status,"found");
+ assert.notEqual(result.record,review);
+ assert.equal(result.record.content_version,"1.0.0");
+});
