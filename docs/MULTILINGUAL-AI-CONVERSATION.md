@@ -2,7 +2,7 @@
 
 **Product:** Hiwar (حوار)  
 **Parent:** HAQQEOUS Technologies  
-**Status:** Approved product direction; first response-contract adapter implemented; language preference and UI milestones remain pending  
+**Status:** Approved product direction; response adapter and English support-language preference foundation implemented  
 **Decision date:** 2 January 2027  
 **Scope:** AI conversation, translation support, listening and speaking
 
@@ -185,3 +185,15 @@ This product decision does not authorise:
 - Existing conversation history remains readable and safe during the response-contract migration.
 - Automated tests cover preference defaults, persistence, parser/schema validation, UI rendering and provider failure.
 - No production release or paid provider is introduced by the milestone.
+
+
+## 13. Implementation progress — support-language preference foundation (3.6.0)
+
+- Added a tested learner-preference module for support language, translation visibility and transliteration visibility.
+- English is the only enabled support language in this release. Hausa, Twi, French, Spanish and Urdu are visible as planned candidates but remain disabled and explicitly unvalidated.
+- The support-language preference is stored in the existing local settings object; no account, database or sync service was introduced.
+- Translation and transliteration visibility are persisted independently, with translation on and transliteration off as safe first-run defaults.
+- The selected support-language code and label are passed into tutor system instructions. The current response contract remains English-only until another language is reviewed.
+- Existing conversation records remain readable through the existing English translation field.
+- Automated tests cover defaults, independent visibility preferences and safe fallback for unsupported language codes.
+- This is a preference and orchestration foundation, not multilingual translation availability. No additional language is claimed as supported.
