@@ -350,6 +350,16 @@
         <button class="modal-close" aria-label="Close" data-close="modal-settings">×</button>
       </div>
       <div class="modal-body">
+        <label class="field-label" for="set-support-language">Arabic learning support language</label>
+        <select id="set-support-language" aria-describedby="support-language-note">
+          <option value="en">English — currently supported</option>
+          <option value="ha" disabled>Hausa — planned, not yet reviewed</option>
+          <option value="tw" disabled>Twi — planned, not yet reviewed</option>
+          <option value="fr" disabled>French — planned, not yet reviewed</option>
+          <option value="es" disabled>Spanish — planned, not yet reviewed</option>
+          <option value="ur" disabled>Urdu — planned, not yet reviewed</option>
+        </select>
+        <p id="support-language-note" class="modal-note">This is separate from the app interface language. More languages will be enabled only after translation and learning-quality review.</p>
         <label class="field-label">Daily goal (practice steps per day)</label>
         <input id="set-goal" type="number" min="1" max="100" value="10" />
         <label class="check-label"><input id="set-tts" type="checkbox" checked /> Auto-speak assistant replies aloud</label>
@@ -489,6 +499,7 @@
   </div>
 
   <script src="js/i18n.js"></script>
+  <script src="js/learner-preferences.js"></script>
   <script src="js/dictionary.js"></script>
   <script src="js/guided.js"></script>
   <script src="js/tutor-response.js"></script>
