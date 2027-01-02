@@ -928,18 +928,11 @@ function sanitizeAI(raw) {
 }
 
 function parseAI(raw) {
-  raw = sanitizeAI(raw);
-  const out = { ar: "", en: "", tr: "", feedback: "none" };
-  const arM = raw.match(/AR\s*[:：]\s*([\s\S]*?)(?=\n\s*EN\s*[:：]|\n\s*TR\s*[:：]|\n\s*FEEDBACK\s*[:：]|$)/i);
-  const enM = raw.match(/EN\s*[:：]\s*([\s\S]*?)(?=\n\s*TR\s*[:：]|\n\s*FEEDBACK\s*[:：]|$)/i);
-  const trM = raw.match(/TR\s*[:：]\s*([\s\S]*?)(?=\n\s*EN\s*[:：]|\n\s*FEEDBACK\s*[:：]|$)/i);
-  const fbM = raw.match(/FEEDBACK\s*[:：]\s*([\s\S]*)$/i);
-  if (arM) out.ar = arM[1].trim();
-  if (enM) out.en = enM[1].trim();
-  if (trM) out.tr = trM[1].trim();
-  if (fbM) out.feedback = fbM[1].trim();
-  if (!out.ar) out.ar = raw.trim();
-  return out;
+  const parsed = window.HiwarTutorResponse?.parse(raw);
+  if (!parsed?.ok) {
+    throw new Error("The tutor returned a response we could not safely read. Please try again.");
+  }
+  return parsed;
 }
 
 function systemPrompt() {
@@ -950,19 +943,12 @@ function systemPrompt() {
     LEVEL_GUIDE[state.level],
     `Current role-play scenario: ${sc.label}. ${sc.brief}`,
     "Keep replies short (1-3 sentences), natural, and always end with a question to keep the conversation flowing.",
-    "ALWAYS respond in EXACTLY this plain-text format, nothing else:",
-    "AR: <your Arabic reply>",
-    "TR: <Latin transliteration of your reply, e.g. 'Sabah al-khayr! Kayf haluk?'>",
-    "EN: <English translation of your reply>",
-    "FEEDBACK: <if the user's last message had a grammar, vocabulary, or spelling mistake, briefly explain it in simple English and show the corrected Arabic; if it was correct or this is the first message, write: none>",
-    "",
-    "Example of your EXACT response format:",
-    "AR: صباح الخير! كيف حالك اليوم؟",
-    "TR: Sabah al-khayr! Kayf haluk al-yawm?",
-    "EN: Good morning! How are you today?",
-    "FEEDBACK: none",
-    "",
-    "Never use markdown, bold text, or extra labels. Always output all four lines (AR, TR, EN, FEEDBACK) on every reply.",
+    "The learner support language for this session is English (language code en). Keep Arabic as the learning language.",
+    "Return exactly one valid JSON object and no markdown or surrounding text.",
+    "Use this versioned schema: {\\\"schema_version\\\":1,\\\"arabic_text\\\":string,\\\"support_translation\\\":string,\\\"support_language\\\":\\\"en\\\",\\\"transliteration\\\":string,\\\"feedback\\\":string}.",
+    "arabic_text must contain your Arabic reply. support_translation must translate that reply into English. support_language must be exactly en. transliteration is a Latin-script aid. feedback must be a short English correction or the word none.",
+    "Keep replies short (normally one to three sentences) and end with one manageable question. Do not include HTML.",
+    "Example JSON: {\\\"schema_version\\\":1,\\\"arabic_text\\\":\\\"صباح الخير! كيف حالك اليوم؟\\\",\\\"support_translation\\\":\\\"Good morning! How are you today?\\\",\\\"support_language\\\":\\\"en\\\",\\\"transliteration\\\":\\\"Sabah al-khayr! Kayfa haluka al-yawm?\\\",\\\"feedback\\\":\\\"none\\\"}",
   ].join("\n");
 }
 
