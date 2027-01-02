@@ -120,3 +120,8 @@ The current application already displays English translations by default, suppor
 The recommended sequence is to add a support-language preference, define and validate a versioned tutor response contract, improve bilingual message rendering and missing-translation recovery, strengthen voice controls and fallbacks, and only then expand support languages. Keep AI and speech providers replaceable. Do not add paid real-time speech, accounts, new databases or cross-device sync without separate review and approval.
 
 See [Multilingual AI Conversation specification](MULTILINGUAL-AI-CONVERSATION.md) for behaviour, architecture, quality gates, cost/privacy safeguards and acceptance criteria. This direction does not authorize production deployment, public launch, merge, paid services or publication of unreviewed Arabic content.
+
+
+## 10. Technology horizon and 2027–2030 readiness
+
+Hiwar's longer-term direction is a multilingual, voice-first, adaptive Arabic-learning platform. The roadmap prepares for real-time speech-to-speech AI, broader multilingual translation, stronger speech recognition and synthesis, optional on-device AI, bounded adaptive learning agents, and later multimodal learning. These are technology signals to evaluate, not commitments to adopt every provider release. The learning experience and curriculum remain Hiwar-controlled; AI and speech providers remain replaceable. Adoption must be evidence-led, Arabic-quality-reviewed, affordable, privacy-preserving and tested on representative devices. See [Technology Horizon and 2027 Readiness Roadmap](TECHNOLOGY-HORIZON-2027.md).
