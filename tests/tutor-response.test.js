@@ -76,7 +76,7 @@ test("rejects legacy phrase responses that put English in the AR field", () => {
     "TR: Good morning!",
     "EN: Good morning!",
     "FEEDBACK: none",
-  ].join("\\n"));
+  ].join("\n"));
   assert.equal(result.ok, false);
 });
 
@@ -89,7 +89,7 @@ test("accepts Arabic script with a distinct English translation", () => {
     "AR: صَبَاحُ الْخَيْرِ!",
     "TR: Sabah al-khayr!",
     "EN: Good morning!",
-  ].join("\\n"));
+  ].join("\n"));
   assert.equal(result.ok, true);
   assert.equal(result.ar, "صَبَاحُ الْخَيْرِ!");
   assert.equal(result.en, "Good morning!");
