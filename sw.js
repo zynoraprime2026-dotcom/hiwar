@@ -6,6 +6,7 @@ const ASSETS = [
   "./css/style.css",
   "./css/exercise-ui.css",
   "./js/i18n.js",
+  "./js/tutor-response.js",
   "./js/app.js",
   "./js/exercises.js",
   "./js/exercise-authoring.js",
