@@ -33,8 +33,11 @@
 
     const session = engine.createSession(lesson.exercises);
     const storage = options.storage || (typeof globalThis !== "undefined" ? globalThis.localStorage : null);
-    let record = progress.load(storage, lesson.lesson_id, lesson.content_version);
-    if (record) {
+    assert(typeof progress.loadResult === "function", "Lesson progress recovery status is unavailable.");
+    const loaded = progress.loadResult(storage, lesson.lesson_id, lesson.content_version);
+    let record = loaded.record;
+    let persistenceAvailable = !!storage && loaded.status !== "corrupt" && loaded.status !== "unavailable";
+    if (loaded.status === "found" && record) {
       const savedIds = Object.keys(record.activities || {}).sort();
       const currentIds = [...exerciseIds].sort();
       assert(savedIds.length === currentIds.length && savedIds.every((id, index) => id === currentIds[index]),
@@ -49,8 +52,6 @@
     } else {
       record = progress.createRecord(lesson.lesson_id, lesson.content_version, exerciseIds);
     }
-
-    let persistenceAvailable = !!storage;
     function persist() {
       if (!persistenceAvailable) return false;
       try {
@@ -88,6 +89,7 @@
     return Object.freeze({
       session,
       getProgress: () => progress.getSummary(record),
+      getPersistenceStatus: () => ({ available: persistenceAvailable, status: loaded.status, message: loaded.message }),
       renderExercise,
       save: persist
     });
