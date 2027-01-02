@@ -819,3 +819,31 @@ if (!read("js/educator-review-ui.js").includes("Store.loadResult(") ||
     !read("js/educator-review-ui.js").includes("reviewStorageBlocked")) {
   errors.push("educator review UI: must block replacement when saved review data is corrupt or unavailable");
 }
+
+
+/* 33. Multilingual learner preferences remain explicit, local and validated */
+const preferenceSource = read("js/learner-preferences.js");
+const preferenceTests = read("tests/learner-preferences.test.js");
+if (!exists("js/learner-preferences.js") || !exists("tests/learner-preferences.test.js")) {
+  errors.push("learner preferences: module and regression tests are required");
+}
+if (!html.includes('id="set-support-language"') ||
+    !html.includes("Hausa — planned, not yet reviewed") ||
+    !html.includes("Twi — planned, not yet reviewed")) {
+  errors.push("learner preferences: only reviewed support languages may be enabled");
+}
+if (!/supportLanguage: "en"/.test(preferenceSource) ||
+    !/showTranslations: true/.test(preferenceSource) ||
+    !/showTransliteration: false/.test(preferenceSource)) {
+  errors.push("learner preferences: safe defaults are required");
+}
+if (!/HiwarLearnerPreferences/.test(appSrc) ||
+    !/state.settings.supportLanguage/.test(appSrc) ||
+    !/state.settings.showTranslations/.test(appSrc) ||
+    !/state.settings.showTransliteration/.test(appSrc)) {
+  errors.push("learner preferences: app must persist and pass validated preferences");
+}
+if (!/learner-preferences\.js/.test(sw)) errors.push("sw.js: learner preferences must be precached");
+if (!/unknown or unvalidated support languages safely fall back/.test(preferenceTests)) {
+  errors.push("learner preferences: unsupported-language fallback test is required");
+}
